@@ -35,16 +35,27 @@
   wheel.addEventListener('click', e => { if (moved > 5) e.preventDefault(); }, true);
   cards.forEach((c, i) => c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; let k = ((i - aim) % n + n) % n; if (k > n / 2) k -= n; turn(aim + k); wheel.scrollLeft = 0; }));
 
-  // reviews: a deck of cards
-  const qs = $$('.quote'); let q = 0;
-  const trim = a => { if (a.dataset.open) return; const b = $('.q-body', a), m = $('.q-more', a); b.classList.add('cut'); m.hidden = b.scrollHeight <= b.clientHeight + 4; };
-  const deal = i => { qs[q].hidden = true; q = (i + qs.length) % qs.length; qs[q].hidden = false; trim(qs[q]); };
-  $$('.q-nav .arw').forEach(b => b.onclick = () => deal(q + +b.dataset.dir));
-  $$('.q-more').forEach(b => b.onclick = () => { const a = b.closest('.quote'); a.dataset.open = 1; $('.q-body', a).classList.remove('cut'); b.hidden = true; });
-  trim(qs[0]); document.fonts?.ready.then(() => trim(qs[q]));
-  // portraits float either side of the deck
-  const spots = [[-19, 2, 118], [-25, 44, 88], [-16, 74, 132], [107, 6, 132], [116, 48, 92], [106, 78, 112]];
-  $$('.face').forEach((f, i) => { const s = spots[i]; if (!s) return f.remove(); f.style.cssText = `left:${s[0]}%;top:${s[1]}%;width:${s[2]}px;height:${s[2]}px`; f.onclick = () => deal(+f.dataset.i); });
+  // reviews: a row you can swipe, drag or step through. The middle card of three is the one in focus
+  const row = $('.q-row'), qs = $$('.quote'), full = $('.q-full'), bar = $('.q-bar i');
+  let goal = 0, pull = null, idle;
+  const pace = () => qs[1].offsetLeft - qs[0].offsetLeft, seats = () => Math.max(1, Math.round((row.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft)) / pace() - .2));
+  const tail = () => qs.length - seats();
+  const mark = () => { const s = seats(), i = Math.round(row.scrollLeft / pace()), end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4, f = s > 2 ? i + 1 : end && s === 1 ? qs.length - 1 : i;
+    qs.forEach((a, j) => a.classList.toggle('on', j === f)); bar.style.transform = `scaleX(${Math.min(1, (i + s) / qs.length)})`; clearTimeout(idle); idle = setTimeout(() => goal = i, 160); };
+  const slide = i => { goal = i; row.scrollTo({ left: i * pace(), behavior: calm ? 'auto' : 'smooth' }); };
+  const trim = () => qs.forEach(a => { const b = $('.q-body', a), r = $('footer span', a); $('.q-more', a).hidden = b.scrollHeight <= b.clientHeight + 4 && r.scrollHeight <= r.clientHeight + 4; });
+  row.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', () => { trim(); mark(); }); trim(); mark(); document.fonts?.ready.then(() => { trim(); mark(); });
+  $$('.q-nav .arw').forEach(b => b.onclick = () => { const e = tail(), t = goal + +b.dataset.dir; slide(t < 0 ? e : t > e ? 0 : t); });
+  row.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && e.target === row) { e.preventDefault(); slide(Math.max(0, Math.min(tail(), goal + k))); } };
+  row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) pull = { x: e.clientX, l: row.scrollLeft, d: 0 }; });
+  addEventListener('pointermove', e => { if (!pull) return; pull.d = e.clientX - pull.x; if (Math.abs(pull.d) > 5) { row.classList.add('drag'); row.scrollLeft = pull.l - pull.d; } });
+  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (!pull) return; const { d, l } = pull; pull = null; if (Math.abs(d) <= 5) return;
+    const from = Math.round(l / pace()), to = Math.round(row.scrollLeft / pace()); slide(Math.max(0, Math.min(tail(), to === from && Math.abs(d) > 40 ? from - Math.sign(d) : to)));
+    setTimeout(() => row.classList.remove('drag'), calm ? 0 : 600); }));
+  // the whole review opens over the page, so the row keeps its height
+  const lock = on => document.body.style.overflow = on ? 'hidden' : '';
+  $$('.q-more').forEach(b => b.onclick = () => { const a = b.closest('.quote'), box = $('.q-in', full); box.replaceChildren($('.q-m', a).cloneNode(true), $('.q-body', a).cloneNode(true), $('footer', a).cloneNode(true)); full.showModal(); box.scrollTop = 0; lock(true); });
+  $('.q-x').onclick = () => full.close(); full.onclick = e => e.target === full && full.close(); full.addEventListener('close', () => lock(false));
 
   // destinations: list and map speak to each other
   const map = $('.africa'), tag = $('.snap');
@@ -113,7 +124,7 @@
 
   // quiet entrance for blocks below the fold
   if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.hd,.deck,.about h2,.about-b>*,.vrow,.prop,.post,.pod-h,.ep,.give-t').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
+    $$('.hd,.q-row,.about h2,.about-b>*,.vrow,.prop,.post,.pod-h,.ep,.give-t').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
 
   // newsletter: connect to Mailchimp when the theme goes live
   $('.give form').onsubmit = e => e.preventDefault();
