@@ -77,16 +77,29 @@
   // about: the memory fills in as you read it
   const say = $('.say'); say.innerHTML = say.textContent.split(' ').map(w => `<span class="off">${w}</span>`).join(' ');
   const words = $$('span', say);
-  // photo strip: drifts on its own, rests under the cursor, can be dragged
-  const reel = $('.reel'), strip = $('.reel-t'); strip.append(...[...strip.children].map(n => { const c = n.cloneNode(true); c.firstChild.alt = ''; return c; }));
-  let rx = 0, grab = null, hover = false, seen = false, last = 0;
-  const drift = t => { const half = strip.scrollWidth / 2, dt = Math.min(50, t - last); last = t;
-    if (!grab && !hover && !calm) rx -= dt * .045; rx = ((rx % half) - half) % half; strip.style.transform = `translateX(${rx}px)`; if (seen) requestAnimationFrame(drift); };
-  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !seen) { seen = true; last = performance.now(); requestAnimationFrame(drift); } seen = v; }).observe(reel);
-  reel.onpointerenter = e => hover = e.pointerType === 'mouse'; reel.onpointerleave = () => hover = false;
-  reel.onpointerdown = e => grab = { x: e.clientX, rx };
-  addEventListener('pointermove', e => { if (grab) rx = grab.rx + e.clientX - grab.x; });
-  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => grab = null));
+  // strips that drift on their own, rest under the cursor and can be dragged: about photos and the two rows of properties
+  const drift = (box, strip, way, speed) => {
+    const set = [...strip.children], gap = parseFloat(getComputedStyle(set[0]).marginRight);
+    const wide = () => set.reduce((w, n) => w + n.offsetWidth + parseFloat(getComputedStyle(n).marginRight), 0);
+    const fill = () => { while (strip.children.length < set.length * (Math.ceil(innerWidth / wide()) + 1)) set.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(i => i.alt = ''); if (c.href) c.tabIndex = -1; strip.append(c); }); };
+    let x = 0, span = 0, grab = null, held = 0, rest = false, seen = false, last = 0;
+    const size = () => { fill(); span = wide(); };
+    const step = t => { const dt = Math.min(50, t - last); last = t;
+      if (!grab && !rest && !calm) x += way * dt * speed; x = ((x % span) - span) % span; strip.style.transform = `translate3d(${x}px,0,0)`; if (seen) requestAnimationFrame(step); };
+    size(); addEventListener('resize', size);
+    // photos load together a little before the strip scrolls into view, so none arrives blank
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); $$('img', strip).forEach(i => i.loading = 'eager'); } }), { rootMargin: '1200px 0px' }).observe(box);
+    new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !seen) { seen = true; last = performance.now(); requestAnimationFrame(step); } seen = v; }).observe(box);
+    box.addEventListener('pointerenter', e => rest = e.pointerType === 'mouse'); box.addEventListener('pointerleave', () => rest = false);
+    box.addEventListener('pointerdown', e => { grab = { at: e.clientX, x }; held = 0; });
+    addEventListener('pointermove', e => { if (!grab) return; const d = e.clientX - grab.at; held = Math.max(held, Math.abs(d)); x = grab.x + d; });
+    ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => grab = null));
+    box.addEventListener('click', e => { if (held > 5) e.preventDefault(); }, true);
+    box.addEventListener('focusin', e => { box.scrollLeft = 0; if (!e.target.matches(':focus-visible')) return; rest = true; x = gap - e.target.offsetLeft; });
+    box.addEventListener('focusout', () => rest = false);
+  };
+  drift($('.reel'), $('.reel-t'), -1, .045);
+  $$('.belt').forEach(b => drift(b, b.firstElementChild, +b.dataset.dir, .04));
   const read = () => {
     const r = say.getBoundingClientRect(), p = calm ? 1 : (innerHeight * .86 - r.top) / (r.height + innerHeight * .3);
     words.forEach((w, i) => w.classList.toggle('off', i / words.length > p));
@@ -124,7 +137,7 @@
 
   // quiet entrance for blocks below the fold
   if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.hd,.q-row,.about h2,.about-b>*,.vrow,.prop,.post,.pod-h,.ep,.give-t').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
+    $$('.hd,.q-row,.about h2,.about-b>*,.vrow,.belts,.post,.pod-h,.ep,.give-t').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
 
   // newsletter: connect to Mailchimp when the theme goes live
   $('.give form').onsubmit = e => e.preventDefault();
