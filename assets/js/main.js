@@ -43,7 +43,7 @@
   const mark = () => { const s = seats(), i = Math.round(row.scrollLeft / pace()), end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4, f = s > 2 ? i + 1 : end && s === 1 ? qs.length - 1 : i;
     qs.forEach((a, j) => a.classList.toggle('on', j === f)); bar.style.transform = `scaleX(${Math.min(1, (i + s) / qs.length)})`; clearTimeout(idle); idle = setTimeout(() => goal = i, 160); };
   const slide = i => { goal = i; row.scrollTo({ left: i * pace(), behavior: calm ? 'auto' : 'smooth' }); };
-  const trim = () => qs.forEach(a => { const b = $('.q-body', a), r = $('footer span', a); $('.q-more', a).hidden = b.scrollHeight <= b.clientHeight + 4 && r.scrollHeight <= r.clientHeight + 4; });
+  const trim = () => qs.forEach(a => { const b = $('.q-body', a), r = $('.q-role', a); $('.q-more', a).hidden = b.scrollHeight <= b.clientHeight + 4 && r.scrollHeight <= r.clientHeight + 4; });
   row.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', () => { trim(); mark(); }); trim(); mark(); document.fonts?.ready.then(() => { trim(); mark(); });
   $$('.q-nav .arw').forEach(b => b.onclick = () => { const e = tail(), t = goal + +b.dataset.dir; slide(t < 0 ? e : t > e ? 0 : t); });
   row.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && e.target === row) { e.preventDefault(); slide(Math.max(0, Math.min(tail(), goal + k))); } };
@@ -54,7 +54,7 @@
     setTimeout(() => row.classList.remove('drag'), calm ? 0 : 600); }));
   // the whole review opens over the page, so the row keeps its height
   const lock = on => document.body.style.overflow = on ? 'hidden' : '';
-  $$('.q-more').forEach(b => b.onclick = () => { const a = b.closest('.quote'), box = $('.q-in', full); box.replaceChildren($('.q-m', a).cloneNode(true), $('.q-body', a).cloneNode(true), $('footer', a).cloneNode(true)); full.showModal(); box.scrollTop = 0; lock(true); });
+  $$('.q-more').forEach(b => b.onclick = () => { const a = b.closest('.quote'), box = $('.q-in', full); box.replaceChildren($('.q-who', a).cloneNode(true), $('.q-body', a).cloneNode(true)); full.showModal(); box.scrollTop = 0; lock(true); });
   $('.q-x').onclick = () => full.close(); full.onclick = e => e.target === full && full.close(); full.addEventListener('close', () => lock(false));
 
   // destinations: list and map speak to each other
