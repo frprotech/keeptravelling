@@ -1,17 +1,14 @@
 /* Properties page. Uses style.css for tokens, tours.css for the video panel and pages, destinations.css for the search bar and the two people */
 
-/* the orange wall needs a light ground behind the orange logo */
-.top:not(.solid):not(.open) .brand{background:#fff;border-radius:16px;padding:5px 12px 5px 10px}.top:not(.solid) .nav a::after{background:#fff}
-
 /* hero: the wall behind a reception desk, one key for every country */
-.rack{--w:min(9.700vw,15.300svh,212px);--drop:calc(var(--w)*.64);position:relative;margin:var(--in);min-height:min(calc(100svh - 24px),60vw);border-radius:var(--R);overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(70% 90% at 12% 0,#ff8a3d,transparent 70%),radial-gradient(60% 80% at 100% 100%,#dd5510,transparent 75%),var(--orange);display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(100px,13svh,132px)}
+.rack{--w:min(9.700vw,15.300svh,212px);--drop:calc(var(--w)*.64);position:relative;margin:var(--in);min-height:min(calc(100svh - 24px),60vw);border-radius:var(--R);overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(70% 90% at 12% 0,#2f8c8b,transparent 70%),radial-gradient(60% 80% at 100% 100%,#124b4e,transparent 75%),#1f6d6e;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(100px,13svh,132px)}
 .r-h{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:0 calc(var(--pad) - var(--in))}
 .rack h1{font-weight:inherit;line-height:1}
 .r-a{display:block;font-size:clamp(24px,min(3.050vw,5.400svh),48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em;margin:0 0 .22em .1em}
 .r-b{display:block;font-size:min(11.800vw,21.500svh,210px);font-weight:680;font-stretch:110%;letter-spacing:-.06em;line-height:.8;margin-left:-.05em;padding-bottom:.1em}
 .r-h p{max-width:19.500em;font-size:17px;line-height:1.5;font-weight:500;margin-bottom:calc(min(11.800vw,21.500svh,210px)*.155)}.r-h p a{text-decoration:underline 2px var(--yellow);text-underline-offset:5px}
 .rail{position:relative;margin-top:clamp(18px,3.400svh,40px)}
-.rail::before{content:"";position:absolute;left:0;right:0;top:0;height:32px;background:linear-gradient(#ff9a56,#f5772f 12%,#ec6419 82%,#c94c08);box-shadow:0 12px 18px -6px rgba(118,38,0,.5),0 2px 2px rgba(118,38,0,.35)}
+.rail::before{content:"";position:absolute;left:0;right:0;top:0;height:32px;background:linear-gradient(#ff9a56,#f5772f 12%,#ec6419 82%,#c94c08);box-shadow:0 12px 18px -6px rgba(2,28,30,.55),0 2px 2px rgba(2,28,30,.35)}
 .keys{position:relative;display:flex;padding:13px min(calc(var(--pad)*.45),150px) 0;height:calc(var(--w)*2.420 + var(--drop) + 46px)}
 .keys li{position:relative;flex:1}
 .hook{position:absolute;left:50%;top:0;width:21px;height:35px;margin-left:-10.500px;overflow:visible;pointer-events:none;z-index:2}
@@ -19,7 +16,7 @@
 .key{--k:calc(var(--w)/360);--cord:0px;position:absolute;left:50%;top:25px;width:var(--w);margin-left:calc(var(--w)/-2 + 4px);display:block;transform-origin:50% 2px;transform:rotate(var(--a,0deg));-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .keys li:nth-child(even){z-index:1}.keys li:nth-child(even) .key{--cord:var(--drop)}
 .cord{position:absolute;left:50%;top:0;width:9px;height:calc(var(--cord) + 6px);margin-left:-4.500px;border:solid #3a2417;border-width:0 2px;border-radius:5px 5px 0 0/60% 60% 0 0;opacity:0}.keys li:nth-child(even) .cord{opacity:1}
-.key img{width:100%;height:auto;margin-top:calc(var(--cord) - var(--rim)*var(--k)*.5);filter:drop-shadow(calc(var(--w)*.06) calc(var(--w)*.1) calc(var(--w)*.045) rgba(112,36,0,.46));pointer-events:none}
+.key img{width:100%;height:auto;margin-top:calc(var(--cord) - var(--rim)*var(--k)*.5);filter:drop-shadow(calc(var(--w)*.06) calc(var(--w)*.1) calc(var(--w)*.045) rgba(2,28,30,.5));pointer-events:none}
 .key b{position:absolute;left:0;right:0;top:calc(var(--cord) - var(--rim)*var(--k)*.5 + (var(--t) + (var(--h) - var(--t))*.6)*var(--k));transform:translateY(-50%);text-align:center;color:var(--ink);font-weight:680;font-size:calc(var(--w)*.134);line-height:1;letter-spacing:-.035em;white-space:nowrap}.key[data-k] b{color:#fff}
 .key:focus-visible{outline-offset:2px;outline-color:#fff;border-radius:18px}
 .js .key:not(.up){opacity:0}.key.up{transition:opacity .3s}
