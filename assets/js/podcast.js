@@ -1,4 +1,4 @@
-// Podcast page: one radio, one sound. The dial, the rows, the faces and the little player at the foot all drive the same audio
+// Podcast page: one radio, one sound. The dial, the rows and the little player at the foot all drive the same audio
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, PER = 12;
@@ -70,17 +70,11 @@
   words.forEach((b, i) => { b.onclick = () => { stop(); go(i); }; b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stop(); go(i); } }); });
   if (!calm) new IntersectionObserver(es => { if (timer === -1) return; clearInterval(timer); timer = es[0].isIntersecting ? setInterval(() => go((wi + 1) % 5), 3400) : 0; }, { threshold: .4 }).observe($('.fnd-p'));
 
-  // ---- the guests drift past and rest under the cursor
-  const strip = $('.f-t'), box = $('.faces'); if (!calm) { $$('.face').forEach(f => { const c = f.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.onclick = f.onclick; strip.append(c); }); let x = 0, hold = false, seen = false, last = 0, from = null, moved = 0;
-    const step = t => { const dt = Math.min(40, t - last); last = t; if (!hold && from == null) x -= dt * .032; const w = strip.scrollWidth / 2; x = ((x % w) - w) % w; strip.style.transform = `translate3d(${x}px,0,0)`; if (seen) requestAnimationFrame(step); };
-    new IntersectionObserver(es => { const s = es[0].isIntersecting; if (s && !seen) { seen = true; last = performance.now(); requestAnimationFrame(step); } else if (!s) seen = false; }).observe(box);
-    box.addEventListener('pointerenter', e => hold = e.pointerType === 'mouse'); box.addEventListener('pointerleave', () => hold = false); box.addEventListener('focusin', e => { hold = true; const f = e.target.getBoundingClientRect(); if (f.right > innerWidth || f.left < 0) x -= f.left - 60; box.scrollLeft = 0; }); box.addEventListener('focusout', () => hold = false);
-    box.style.touchAction = 'pan-y'; box.addEventListener('pointerdown', e => { from = e.clientX; moved = 0; }); addEventListener('pointermove', e => { if (from == null) return; x += e.clientX - from; moved += Math.abs(e.clientX - from); from = e.clientX; }); ['pointerup', 'pointercancel'].forEach(k => addEventListener(k, () => from = null));
-    box.addEventListener('click', e => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); } }, true); box.addEventListener('dragstart', e => e.preventDefault()); }
-
   // ---- interview clips open upright, the way they were filmed. The two guest shows load only when asked for
-  const phone = $('.phone'), slot = $('div', phone);
-  $$('.clip').forEach(b => b.onclick = () => { audio.pause(); const v = b.dataset.clip, f = document.createElement('iframe'); f.src = v.startsWith('http') ? v : `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label'); slot.replaceChildren(f); phone.setAttribute('aria-label', f.title); phone.showModal(); });
+  const phone = $('.phone'), slot = $('div', phone), disk = location.protocol === 'file:', local = 'http://localhost:4173/player.html'; let served = false;
+  // YouTube refuses pages opened straight from disk, so there the local preview server carries the clip, or YouTube itself
+  if (disk) fetch(local, { mode: 'no-cors' }).then(() => served = true, () => {});
+  $$('.clip').forEach(b => b.onclick = () => { audio.pause(); const v = b.dataset.clip, f = document.createElement('iframe'); if (disk && !served && !v.startsWith('http')) return open(`https://www.youtube.com/watch?v=${v}`, '_blank', 'noopener'); f.src = v.startsWith('http') ? v : disk ? `${local}?v=${v}` : `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label'); slot.replaceChildren(f); phone.setAttribute('aria-label', f.title); phone.showModal(); });
   phone.addEventListener('close', () => slot.replaceChildren()); $('.q-x', phone).onclick = () => phone.close(); phone.addEventListener('click', e => e.target === phone && phone.close());
   $$('[data-frame]').forEach(b => b.onclick = () => { const a = b.parentNode, old = $('iframe', a); $$('.gst iframe').forEach(f => f.remove()); $$('.gst .on').forEach(x => x.classList.remove('on')); if (old) return; audio.pause(); const f = document.createElement('iframe'); f.src = b.dataset.frame; f.height = b.dataset.h; f.title = $('h2', a).textContent; f.allow = 'autoplay; encrypted-media; clipboard-write'; a.append(f); b.classList.add('on'); });
 
