@@ -22,6 +22,7 @@
 .key img{width:100%;height:auto;margin-top:calc(var(--cord) - var(--rim)*var(--k)*.5);filter:drop-shadow(calc(var(--w)*.06) calc(var(--w)*.1) calc(var(--w)*.045) rgba(112,36,0,.46));pointer-events:none}
 .key b{position:absolute;left:0;right:0;top:calc(var(--cord) - var(--rim)*var(--k)*.5 + (var(--t) + (var(--h) - var(--t))*.6)*var(--k));transform:translateY(-50%);text-align:center;color:var(--ink);font-weight:680;font-size:calc(var(--w)*.134);line-height:1;letter-spacing:-.035em;white-space:nowrap}.key[data-k] b{color:#fff}
 .key:focus-visible{outline-offset:2px;outline-color:#fff;border-radius:18px}
+.js .key:not(.up){opacity:0}.key.up{transition:opacity .3s}
 .js .keys li.gone .key{visibility:hidden}
 
 /* every property keeps the shape of its own photograph */

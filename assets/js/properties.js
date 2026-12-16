@@ -15,7 +15,8 @@
   document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest?.('[data-sw]'); if (el) push(el, -Math.max(-40, Math.min(40, e.movementX)) * (el.classList.contains('hang') ? .16 : 1.1)); }, { passive: true });
   const row = $('.keys'), keys = $$('.keys .key'); let was = 0;
   row.addEventListener('scroll', () => { const d = row.scrollLeft - was; was = row.scrollLeft; keys.forEach((k, i) => push(k, d * (.5 + i % 3 * .12))); }, { passive: true });
-  keys.forEach((k, i) => setTimeout(() => push(k, (i % 2 ? -1 : 1) * (26 + i * 7 % 22)), 250 + i * 45));
+  // a key is hung up as soon as its picture is here, so a name never floats without its tag
+  keys.forEach((k, i) => { const im = $('img', k), up = () => setTimeout(() => { k.classList.add('up'); push(k, (i % 2 ? -1 : 1) * (26 + i * 7 % 22)); }, calm ? 0 : 60 + i * 45); im.complete ? up() : ['load', 'error'].forEach(n => im.addEventListener(n, up, { once: true })); });
   const seen = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => { seen.unobserve(e.target); e.target.classList.contains('hang') ? push(e.target, 13) : e.target.classList.add('in'); }), { threshold: .3 });
   $$('.hang,.over').forEach(x => seen.observe(x));
 
@@ -39,7 +40,7 @@
     pages.hidden = !end; $$('button', pages).forEach((b, i) => { b.hidden = i > end; b.classList.toggle('on', i === page); i === page ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
     // the chosen key leaves the wall and hangs beside its properties
     const key = keys.find(k => k.dataset.c === c); keys.forEach(k => k.parentNode.classList.toggle('gone', k === key));
-    if (key && hook.dataset.c !== c) { hook.className = 'key'; hook.innerHTML = key.innerHTML; hook.style.cssText = key.style.cssText; hook.style.removeProperty('--a'); hook.toggleAttribute('data-k', 'k' in key.dataset); hung.delete(hook); push(hook, 120); } hook.dataset.c = c;
+    if (key && hook.dataset.c !== c) { hook.className = 'key up'; hook.innerHTML = key.innerHTML; hook.style.cssText = key.style.cssText; hook.style.removeProperty('--a'); hook.toggleAttribute('data-k', 'k' in key.dataset); hung.delete(hook); push(hook, 120); } hook.dataset.c = c;
     peg.hidden = !key; wall.classList.toggle('has', !!key); wall.hidden = !all.length; lay();
     said.textContent = dest.selectedOptions[0].textContent + ': ' + all.slice(page * PER, page * PER + PER).map(name).join(', ');
     const u = new URLSearchParams(); if (c) u.set('destination', c); if (dir < 0) u.set('sort', 'za'); if (page) u.set('property_page', page + 1);
