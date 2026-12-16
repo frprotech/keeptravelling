@@ -26,7 +26,7 @@
 
   // break the photographs into lines so that every line ends flush and none is cropped much
   const lay = () => {
-    const on = stays.filter(s => !s.hidden).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1), W = box.clientWidth; if (!on.length || !W) return;
+    const on = stays.filter(s => !s.hidden).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1), W = box.getBoundingClientRect().width - .6; if (!on.length || !W) return;
     const g = parseFloat(getComputedStyle(box).columnGap), goal = W > 900 ? 318 : W > 600 ? 262 : W > 440 ? 240 : 224, cap = W > 900 ? 520 : W > 600 ? 440 : 400, most = W > 900 ? 7 : W > 600 ? 4 : 2, slim = W > 600 ? 160 : 146, r = on.map(s => Math.max(.7, Math.min(1.95, parseFloat(s.style.getPropertyValue('--r0') || s.style.getPropertyValue('--r'))))), n = r.length;
     const best = [0], from = [0], tall = (i, j) => (W - g * (j - i - 1)) / r.slice(i, j).reduce((a, b) => a + b, 0);
     for (let j = 1; j <= n; j++) { best[j] = Infinity; for (let i = Math.max(0, j - most); i < j; i++) { const h = tall(i, j), thin = Math.min(...r.slice(i, j)) * h, c = best[i] + ((h - goal) / goal) ** 2 * (h < goal ? 2.2 : 1) + (thin < slim ? (slim - thin) / 24 : 0); if (c < best[j]) { best[j] = c; from[j] = i; } } }
