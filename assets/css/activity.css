@@ -9,7 +9,7 @@
 .stunt{--f:min(calc((100vw - 2*var(--in) - 2*clamp(16px,3.400vw,52px))/4.160),max(calc((100svh - 262px)/1.700),16.500vw));position:relative;margin:var(--in);min-height:min(calc(100svh - 24px),62vw);border-radius:var(--R);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:calc(84px + .84*var(--f)) 0 clamp(26px,2.600vw,42px);background:linear-gradient(#8fdad4,#4bbebb 46%,#2f9f9d)}
 .stunt::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/hide.svg) 0 0/440px;opacity:.1;-webkit-mask:linear-gradient(200deg,#000,transparent 70%);mask:linear-gradient(200deg,#000,transparent 70%)}
 .stunt h1{font-weight:inherit;line-height:1}.stunt .wd{font-size:var(--f)}.st-w{color:#fff}
-.st-a{position:absolute;z-index:3;top:clamp(112px,14.500svh,150px);left:calc(50% - 2.078*var(--f));font-size:clamp(26px,3.050vw,48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em}
+.st-a{position:absolute;z-index:3;top:clamp(112px,14.500svh,150px);left:min(calc(var(--pad) - var(--in)),calc(50% - 2.078*var(--f)));font-size:clamp(26px,min(3.050vw,.150*var(--f)),48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em}
 .stunt p{display:flex;justify-content:space-between;gap:20px;width:calc(4.180*var(--f));translate:calc(.020*var(--f)) 0;margin-top:clamp(2px,.600vw,10px);font-weight:560;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.035em}
 .stunt .fig{filter:drop-shadow(0 10px 9px rgba(10,66,70,.28))}
 .f-climb{--w:.375em;--x:-.015em;--y:-.030em;rotate:21deg}
@@ -84,7 +84,7 @@
 @media (max-width:940px){.stunt{min-height:0;padding-top:calc(138px + .840*var(--f))}.st-a{top:98px}}
 @media (max-width:760px){
   .stunt{--f:calc((100vw - 2*var(--in) - 28px)/4.160);padding:calc(134px + 1.180*var(--f)) 0 24px}
-  .st-a{top:90px;left:16px;font-size:7.600vw}.stunt p{display:block;width:auto;translate:none;align-self:stretch;margin:10px 16px 0;font-size:20px;text-wrap:balance}
+  .st-a{top:90px;left:16px;font-size:min(7.600vw,36px)}.stunt p{display:block;width:auto;translate:none;align-self:stretch;margin:10px 16px 0;font-size:20px;text-wrap:balance}
   .f-climb{--w:.460em;--x:-.030em;--y:-.200em}.f-leap{--w:.920em;--x:.560em;--y:-1.180em}.f-snorkel{--w:.900em;--x:1.720em;--y:-1.058em}.f-lounge{--w:1.400em;--x:2.760em;--y:-.695em}
   .dos{grid-template-columns:minmax(0,1fr)}.do{grid-column:1/-1!important}.go{width:46px;height:46px}.go svg{width:17px}
   .do-beach{--t:2.500em}.rope{display:none}.f-hammock{--w:4.560em;--x:-.230em;--y:-1.660em}
