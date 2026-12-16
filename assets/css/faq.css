@@ -1,0 +1,63 @@
+/* FAQS page. Uses style.css for tokens, tours.css for the video panel */
+/* the top of the grass lies in shade so the white menu reads like on the other pages */
+.top:not(.solid) nav a{font-weight:600}
+.fq-hero::after{content:"";position:absolute;inset:0 0 auto;height:230px;background:linear-gradient(rgba(66,44,16,.88),rgba(70,48,18,.74) 36%,rgba(78,54,20,.3) 72%,transparent);mix-blend-mode:multiply;pointer-events:none}
+.fq-hero h1,.fq-trees,.fq-car,.fq-sh{z-index:1}
+
+/* the road asks the question. --u is one pixel of the original photograph (2688 x 1512), --ox and --oy where its corner lies in the panel.
+   Land, words, trees and car are all placed in that unit, so the car can never leave the track */
+.fq-hero{--P:calc(100vw - var(--in)*2);--H:max(min(100svh - var(--in)*2,var(--P)*.66),430px);--in2:calc(var(--pad) - var(--in));
+  --u:max(var(--H)/1662,(var(--P) - var(--in2))/2766,min((var(--H) - 136px)/1310,(var(--P) - var(--in2)*2)/2268));
+  --ox:calc(max(min(0px,var(--in2) - var(--u)*542),var(--P) - var(--u)*3308) + var(--u)*620);
+  --oy:min(var(--u)*150,max(var(--H) - var(--u)*1512,100px + (var(--H) - 136px - var(--u)*1310)/2 - var(--u)*120));
+  position:relative;margin:var(--in);height:var(--H);border-radius:var(--R);overflow:hidden;background:#b08a3c;isolation:isolate}
+.fq-rig{position:absolute;left:var(--ox);top:var(--oy);width:0;height:0}.fq-rig>*,.fq-land{position:absolute;max-width:none}
+.fq-land{left:calc(var(--u)*-620);top:calc(var(--u)*-150);width:calc(var(--u)*3308);height:calc(var(--u)*1662)}
+/* a cloud passes over the words: the grass darkens, the white stays white */
+.fq-cloud{left:calc(var(--u)*-900);top:calc(var(--u)*80);width:calc(var(--u)*2800);height:calc(var(--u)*1700);background:radial-gradient(50% 50%,#a08a5c 20%,rgba(160,138,92,.86) 48%,rgba(160,138,92,.4) 74%,transparent);mix-blend-mode:multiply}
+.fq-hero h1{left:calc(var(--u)*-92);top:calc(var(--u)*478);font-size:calc(var(--u)*316);font-weight:700;font-stretch:108%;letter-spacing:-.06em;line-height:.84;color:#fff;white-space:nowrap}.fq-hero h1 span{display:block}
+.fq-trees{left:calc(var(--u)*780);top:calc(var(--u)*700);width:calc(var(--u)*720);height:calc(var(--u)*460);filter:brightness(.74);pointer-events:none}
+.fq-path{width:calc(var(--u)*2688);height:calc(var(--u)*1512);visibility:hidden}
+.fq-car,.fq-sh{--w:calc(var(--u)*80);left:calc(var(--w)*-.5);top:calc(var(--w)*-1.010);width:var(--w);height:calc(var(--w)*2.020);transform:translate(calc(var(--u)*var(--cx,1866)),calc(var(--u)*var(--cy,1008))) rotate(var(--ca,180deg));will-change:transform}
+.fq-sh{margin:calc(var(--u)*9) 0 0 calc(var(--u)*20);background:#2c1403;opacity:.5;border-radius:calc(var(--u)*16);filter:blur(calc(var(--u)*6))}
+
+/* ten questions set like headlines. The road runs down beside them, its waterhole turns the question mark of the hero into an exclamation mark */
+.fq-list{--c:54px;display:grid;grid-template-columns:calc(var(--c)*2.600) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:clamp(56px,6vw,96px) var(--pad) calc(var(--c)*2.200 + clamp(40px,4vw,64px))}
+.fq-road{--d:calc(var(--c)*2.300);position:relative;margin-bottom:calc(var(--c)*-2.200);filter:drop-shadow(0 1px 1px rgba(60,40,10,.12))}
+.fq-strip{position:absolute;left:50%;top:0;bottom:calc(var(--c)*2.700);width:var(--d);margin-left:calc(var(--d)*-.5);background:url(../img/faq-strip.webp) 0 0/100% auto;-webkit-mask:linear-gradient(transparent,#000 26px calc(100% - 22px),transparent);mask:linear-gradient(transparent,#000 26px calc(100% - 22px),transparent)}
+.fq-pool{position:absolute;left:50%;bottom:0;width:calc(var(--c)*2.600);height:auto;max-width:none;margin-left:calc(var(--c)*-1.300)}
+.fq-mini{position:absolute;left:50%;top:0;width:var(--c);margin:calc(var(--c)*-1.010) 0 0 calc(var(--c)*-.5);transform:translateY(var(--y,96px));will-change:transform}
+.fq-mini::before{content:"";position:absolute;inset:4% -10% -4% 16%;border-radius:12px;background:#2c1403;opacity:.45;filter:blur(5px)}
+.fq-mini img{position:relative;width:100%;height:auto;transform:rotate(180deg);transition:transform .5s var(--ease)}.fq-mini.up img{transform:none}
+
+.fq-q{--bg:var(--amber);position:relative;border-radius:var(--R);isolation:isolate;transition:background-color .35s}
+.fq-q:nth-child(3n+2){--bg:var(--yellow)}.fq-q:nth-child(3n){--bg:var(--orange)}
+.fq-q::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(../img/hide.svg) 0 0/440px;opacity:0;transition:opacity .35s;-webkit-mask:linear-gradient(250deg,#000,transparent 64%);mask:linear-gradient(250deg,#000,transparent 64%)}
+.fq-q.on,html:not(.js) .fq-q[open]{background:var(--bg)}.fq-q.on::before{opacity:.13}
+.fq-q summary{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:clamp(14px,1.350vw,20px) clamp(20px,2.800vw,42px);cursor:pointer;list-style:none;border-radius:var(--R);transition:padding .45s var(--ease)}.fq-q summary::-webkit-details-marker{display:none}
+.fq-q.on summary{padding-top:clamp(24px,2.600vw,38px)}
+.fq-q summary:focus-visible{border-radius:var(--R);outline-offset:-3px;outline-color:var(--ink)}
+.fq-q h2{font-size:clamp(27px,2.700vw,42px);line-height:1.100;letter-spacing:-.042em;max-width:21em}
+.fq-q summary i{position:relative;flex:none;width:26px;height:26px;margin-top:.5vw}
+.fq-q summary i::before,.fq-q summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.500px;border-radius:3px;background:currentColor;transition:transform .45s var(--ease)}.fq-q summary i::after{transform:rotate(90deg)}.fq-q[open] summary i::after,.fq-q.on summary i::after{transform:none}.fq-q:not(.on)[open] summary i::after{transform:rotate(90deg)}html:not(.js) .fq-q[open] summary i::after{transform:none}
+@media (hover:hover){.fq-q:not(.on) summary:hover{color:#b4470c}}
+.fq-a{overflow:hidden}.fq-a>div{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:2px clamp(20px,2.800vw,42px) clamp(26px,2.800vw,42px)}
+.fq-a p{max-width:36em;font-size:clamp(18px,1.500vw,23px);line-height:1.480;font-weight:480;letter-spacing:-.015em}
+.fq-next{flex:none;width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;cursor:pointer;transition:transform .3s var(--ease)}.fq-next svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
+.fq-next:focus-visible{border-radius:50%;outline-color:var(--ink)}@media (hover:hover){.fq-next:hover{transform:translateY(4px)}}html:not(.js) .fq-next{display:none}
+
+/* upright screens: the words above, the whole question mark below them */
+@media (max-aspect-ratio:5/6){
+  .fq-hero{--H:max(100svh - var(--in)*2,600px);--t:96px;--f:max(40px,min(var(--P)*.188,(var(--H) - 114px - var(--P)*.849)/2.58,var(--H)*.125));--u:max(var(--P)/1640,var(--H)/2412,(var(--H) - var(--t) - var(--f)*2.580 - 18px)/1392);--ox:calc(var(--P)*.5 - var(--u)*1840);--oy:calc(var(--H) - var(--u)*1512)}
+  .fq-land{left:calc(var(--u)*960);top:calc(var(--u)*-900);width:calc(var(--u)*1700);height:calc(var(--u)*2412)}
+  .fq-cloud{left:calc(var(--ox)*-1);top:calc(36px - var(--oy));width:var(--P);height:calc(var(--f)*2.6 + 170px);background:linear-gradient(transparent,#a08a5c 34% 68%,transparent)}
+  .fq-hero h1{left:calc(16px - var(--ox));top:calc(var(--t) - var(--oy));font-size:var(--f)}
+  .fq-trees{display:none}
+}
+@media (max-width:700px){
+  .fq-list{--c:25px;grid-template-columns:42px minmax(0,1fr);gap:4px;padding:44px 10px 116px 8px}.fq-road{margin-bottom:-72px}
+  .fq-pool{width:64px;margin-left:-29px}.fq-strip{bottom:72px}.fq-mini::before{border-radius:6px;filter:blur(3px)}
+  .fq-q{border-radius:22px}.fq-q summary{padding:15px 16px;gap:14px}.fq-q.on summary{padding-top:22px}.fq-q h2{font-size:23.500px;line-height:1.160}.fq-q summary i{width:20px;height:20px;margin-top:5px}
+  .fq-a>div{display:block;padding:0 16px 18px}.fq-a p{font-size:17.500px}.fq-next{margin:16px 0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){.fq-q *,.fq-q,.fq-mini img{transition:none!important}}
