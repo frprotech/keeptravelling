@@ -6,7 +6,7 @@
   const top = $('#top'), word = $('.h-b');
   const onScroll = () => {
     const y = scrollY; top.classList.toggle('solid', y > 60);
-    if (!calm && y < innerHeight) { word.style.translate = `-50% ${y * .2}px`; }
+    if (word && !calm && y < innerHeight) { word.style.translate = `-50% ${y * .2}px`; }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -17,7 +17,10 @@
   addEventListener('keydown', e => e.key === 'Escape' && !drawer.hidden && menu(false));
   matchMedia('(min-width:941px)').addEventListener('change', e => e.matches && menu(false));
 
+  // inner pages share this file, so every section below first checks that it is on the page
+
   // tours ride on the rim of a wheel: drag, arrows or keyboard focus
+  if ($('.wheel')) {
   const wheel = $('.wheel'), cards = $$('.tour'), n = cards.length;
   let at = 0, aim = 0, raf = 0, down = null, moved = 0;
   const seat = () => {
@@ -34,8 +37,10 @@
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (down && moved > 5) { let to = Math.round(aim); if (to === down.at && moved > 36) to += Math.sign(aim - down.at); turn(to); } down = null; }));
   wheel.addEventListener('click', e => { if (moved > 5) e.preventDefault(); }, true);
   cards.forEach((c, i) => c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; let k = ((i - aim) % n + n) % n; if (k > n / 2) k -= n; turn(aim + k); wheel.scrollLeft = 0; }));
+  }
 
   // reviews: a row you can swipe, drag or step through. The middle card of three is the one in focus
+  if ($('.q-row')) {
   const row = $('.q-row'), qs = $$('.quote'), full = $('.q-full'), bar = $('.q-bar i');
   let goal = 0, pull = null, idle;
   const pace = () => qs[1].offsetLeft - qs[0].offsetLeft, seats = () => Math.max(1, Math.round((row.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft)) / pace() - .2));
@@ -56,8 +61,10 @@
   const lock = on => document.body.style.overflow = on ? 'hidden' : '';
   $$('.q-more').forEach(b => b.onclick = () => { const a = b.closest('.quote'), box = $('.q-in', full); box.replaceChildren($('.q-who', a).cloneNode(true), $('.q-body', a).cloneNode(true)); full.showModal(); box.scrollTop = 0; lock(true); });
   $('.q-x').onclick = () => full.close(); full.onclick = e => e.target === full && full.close(); full.addEventListener('close', () => lock(false));
+  }
 
   // destinations: list and map speak to each other
+  if ($('.dest')) {
   const map = $('.africa'), tag = $('.snap');
   const light = c => {
     $$('[data-c]').forEach(n => n.classList.toggle('on', n.dataset.c === c));
@@ -73,8 +80,10 @@
   $('.dest').addEventListener('pointerover', e => { const n = e.target.closest('[data-c]'); if (n && e.pointerType === 'mouse') light(n.dataset.c); });
   $('.dest').addEventListener('focusin', e => { const n = e.target.closest('[data-c]'); if (n) light(n.dataset.c); });
   let armed; $$('.ctry').forEach(c => c.addEventListener('click', e => { if (matchMedia('(hover:none)').matches && armed !== c.dataset.c) { e.preventDefault(); armed = c.dataset.c; light(armed); } }));
+  }
 
   // about: the memory fills in as you read it
+  if ($('.about')) {
   const say = $('.say'); say.innerHTML = say.textContent.split(' ').map(w => `<span class="off">${w}</span>`).join(' ');
   const words = $$('span', say);
   // strips that drift on their own, rest under the cursor and can be dragged: about photos and the two rows of properties
@@ -105,8 +114,10 @@
     words.forEach((w, i) => w.classList.toggle('off', i / words.length > p));
   };
   addEventListener('scroll', read, { passive: true }); read();
+  }
 
   // activities: the sun moves through the day
+  if ($('.acts')) {
   const acts = $('.acts'), tabs = $$('.tabs a'), shots = $$('.stage img'), sun = $('.sun'), arc = $('.arc');
   let cur = 0, timer;
   const go = i => { cur = i; tabs.forEach((t, j) => t.classList.toggle('on', j === i)); shots.forEach((s, j) => { if (j === i) s.loading = 'eager'; s.classList.toggle('on', j === i); });
@@ -117,6 +128,7 @@
     let ready = false; t.addEventListener('pointerdown', () => ready = cur === i && !timer); t.addEventListener('click', e => { if (matchMedia('(hover:none)').matches && !ready) { e.preventDefault(); stop(); go(i); } }); });
   go(0); addEventListener('resize', () => go(cur)); addEventListener('load', () => go(cur));
   if (!calm) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); timer = setInterval(() => go((cur + 1) % 6), 4200); } }), { threshold: .5 }).observe(acts);
+  }
 
   // portraits
   $$('.gal').forEach(g => { const im = $$('img', g); let i = 0; if (im.length > 1 && !calm) setInterval(() => { im[i].classList.remove('on'); i = (i + 1) % im.length; im[i].loading = 'eager'; im[i].classList.add('on'); }, 3800); });
@@ -137,8 +149,8 @@
 
   // quiet entrance for blocks below the fold
   if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.hd,.q-row,.about h2,.about-b>*,.vrow,.belts,.post,.pod-h,.ep,.give-t').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
+    $$('.hd,.q-row,.about h2,.about-b>*,.vrow,.belts,.post,.pod-h,.ep,.give-t,.vids-h').forEach(b => { if (b.getBoundingClientRect().top > innerHeight) { b.classList.add('rv'); io.observe(b); } }); }
 
   // newsletter: connect to Mailchimp when the theme goes live
-  $('.give form').onsubmit = e => e.preventDefault();
+  const join = $('.give form'); if (join) join.onsubmit = e => e.preventDefault();
 })();
