@@ -1,4 +1,6 @@
 {
+ "showVideos": true,
+ "showReviews": true,
  "title": "Feline Fields Botswana: From the Kalahari to the Okavango Delta",
  "metaTitle": "Feline Fields Botswana: From the Kalahari to the Okavango Delta | Keep Travelling | Premium Tailor-Made African Safaris & Tours",
  "desc": "Discover Feline Fields Botswana, combining Kalahari privacy, Okavango wildlife, mokoro safaris, sleepouts and family-run luxury.",
@@ -6,14 +8,15 @@
  "author": "Rael Zieve",
  "og": "read-og-felinefields.jpg",
  "lead": {
-  "src": "assets/site/post/feline-fields-kalahari-pool-sunset.webp",
-  "w": 750,
-  "h": 350,
-  "alt": "Swimming pool and outdoor dining area at sunset surrounded by bush"
+  "src": "assets/site/blog/felinefields.webp",
+  "w": 1000,
+  "h": 500,
+  "alt": "Feline Fields Botswana: From the Kalahari to the Okavango Delta, guests standing in the Okavango waters beside a game drive vehicle"
  },
  "body": [
   {"t": "p", "x": "<strong><a href=\"https://keeptravelling.africa/destinations/botswana/\">Botswana</a></strong> has long been one of Africa’s most rewarding <a href=\"https://keeptravelling.africa/activity/african-safari-holidays/\"><strong>safari</strong></a> destinations, but Feline Fields Botswana offers a version of the country that feels very different from the usual lodge-to-lodge journey. One part of the experience sits deep in the Kalahari, where silence, space and slow travel take centre stage. The other lies in the wildlife-rich Khwai region of the Okavango Delta, where lions, elephants, mokoro trips and vintage safari character shape the stay. Together, they create a Botswana safari that moves between two completely different landscapes without losing the same family-owned spirit."},
   {"t": "p", "x": "In my <strong><a href=\"https://www.buzzsprout.com/2421817/episodes/20143937\">recent conversation</a></strong> with Ruben Del Sarte, whose family created Feline Fields, what stood out was not only the contrast between the two properties. It was the thinking behind them. His parents did not come from hospitality. They came from a love of animals, a desire to support communities, and a belief that the safari experience could be more personal. That unusual beginning still influences the way Feline Fields operates today."},
+  {"t": "img", "src": "assets/site/post/feline-fields-kalahari-pool-sunset.webp", "w": 750, "h": 350, "alt": "Swimming pool and outdoor dining area at sunset surrounded by bush"},
   {"t": "h2", "x": "How Feline Fields Botswana Began"},
   {"t": "p", "x": "Ruben tells the story quite openly. His parents, Rafael Del Sarte and Marjan Blom, had no hotel or lodge background when they decided to create Feline Fields. His father came from finance, while his mother was raising three children. Yet both loved animals and had strong connections to Africa."},
   {"t": "p", "x": "The idea took shape after safari trips in Botswana and <strong><a href=\"https://keeptravelling.africa/destinations/south-africa/\">South Africa</a></strong>. Although they enjoyed being in Africa, they did not feel the experience always matched what they expected, especially at the higher end of the market. At the same time, a visit to Maun exposed them to a very different reality from life in Europe. Seeing children walking long distances in intense heat made a lasting impression."},

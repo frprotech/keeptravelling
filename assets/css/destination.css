@@ -5,10 +5,11 @@
 .d1-land{--w:min(62vw,calc((var(--H) - 128px)*var(--a)),var(--mw));--f:min(calc((100vw - 2*var(--in) - 2*clamp(20px,3.200vw,52px))/var(--em)),calc(var(--H)*.52/var(--n)),430px);position:relative;margin:var(--in);height:var(--H);border-radius:var(--R);overflow:hidden;isolation:isolate;color:#fff;background:#1d6867}
 .d1-box{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/var(--a)/2 + 12px);width:var(--w);aspect-ratio:var(--a)}
 .d1-g{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
-.d1-near{fill:#ea5d13;stroke:#c74a0b;stroke-width:2.500;stroke-linejoin:round}.d1-near use{fill:#b8420a;stroke:none}
+/* the land around the country is the brand's dark grey, so the orange logo in the menu stands out (it was lost on orange) */
+.d1-near{fill:#45454c;stroke:#3a3a40;stroke-width:2.500;stroke-linejoin:round}.d1-near use{fill:#333338;stroke:none}
 .d1-near .d1-surf{fill:none;stroke:rgba(126,222,214,.24);stroke-width:46}
 .d1-reef{fill:rgba(126,222,214,.3);stroke:rgba(126,222,214,.22);stroke-linejoin:round;stroke-width:230}.d1-reef use+use{stroke-width:110;stroke:rgba(160,240,230,.34)}
-.d1-shade{fill:#4d1803;opacity:.6}.d1-sea .d1-shade{fill:#06302f}
+.d1-shade{fill:#141416;opacity:.6}.d1-sea .d1-shade{fill:#06302f}
 .d1-top{fill:#b8420a}.d1-rim{fill:none;stroke:#fff3dc;stroke-width:3;stroke-linejoin:round}
 .d1-land h1{position:absolute;z-index:2;left:50%;bottom:34%;translate:-50.500% 0;margin:0;font-size:var(--f);font-weight:680;font-stretch:110%;line-height:.83;letter-spacing:-.06em;text-align:center;white-space:nowrap;margin-bottom:-.045em}
 @keyframes d1rise{from{transform:translateY(46px)}}@keyframes d1fade{from{opacity:0}}

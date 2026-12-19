@@ -15,7 +15,31 @@
   const menu = open => { drawer.hidden = !open; top.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
   burger.onclick = () => menu(drawer.hidden);
   addEventListener('keydown', e => e.key === 'Escape' && !drawer.hidden && menu(false));
-  matchMedia('(min-width:941px)').addEventListener('change', e => e.matches && menu(false));
+  matchMedia('(min-width:1101px)').addEventListener('change', e => e.matches && menu(false));
+
+  // Privately Guided: the full section lives on the home page only. Every other page offers it in a small card
+  // that comes up after a while or half way down the page. Closed, it stays away for three days; opened, for a month.
+  const root = $('.brand')?.getAttribute('href') || './';
+  if (root !== './' && !/\/privately-guided\//.test(location.pathname)) {
+    const key = 'kt-guided', until = +(localStorage.getItem(key) || 0);
+    if (Date.now() > until) {
+      const card = document.createElement('aside');
+      card.className = 'pg-pop'; card.setAttribute('aria-label', 'Privately Guided'); card.hidden = true;
+      card.innerHTML = `<button class="pg-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<img src="${root}assets/site/destinations/rael.webp" alt="Rael Zieve with a young family member at a beach resort" width="692" height="380" loading="lazy">
+<div><p class="pg-q">Do you want to be privately guided?</p><p>Travel Africa with Rael Zieve, enjoying personal guidance from departure to return on a seamless, luxury private journey</p>
+<a class="btn btn-ink" href="${root}privately-guided/"><span>Read More</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></i></a></div>`;
+      if ($('.t1-nav, .deck')) card.classList.add('lift');
+      document.body.append(card);
+      const away = days => { try { localStorage.setItem(key, Date.now() + days * 864e5); } catch {} };
+      let shown = false, timer;
+      const show = () => { if (shown) return; shown = true; clearTimeout(timer); removeEventListener('scroll', half); card.hidden = false; requestAnimationFrame(() => card.classList.add('in')); };
+      const half = () => scrollY > (document.documentElement.scrollHeight - innerHeight) * .45 && show();
+      timer = setTimeout(show, 25000); addEventListener('scroll', half, { passive: true });
+      $('.pg-x', card).onclick = () => { away(3); card.classList.remove('in'); setTimeout(() => card.remove(), 400); };
+      $('a', card).onclick = () => away(30);
+    }
+  }
 
   // inner pages share this file, so every section below first checks that it is on the page
 
@@ -39,13 +63,13 @@
   cards.forEach((c, i) => c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; let k = ((i - aim) % n + n) % n; if (k > n / 2) k -= n; turn(aim + k); wheel.scrollLeft = 0; }));
   }
 
-  // reviews: a row you can swipe, drag or step through. The middle card of three is the one in focus
+  // reviews: a row you can swipe, drag or step through. The first card in view is the one in focus
   if ($('.q-row')) {
   const row = $('.q-row'), qs = $$('.quote'), full = $('.q-full'), bar = $('.q-bar i');
   let goal = 0, pull = null, idle;
   const pace = () => qs[1].offsetLeft - qs[0].offsetLeft, seats = () => Math.max(1, Math.round((row.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft)) / pace() - .2));
   const tail = () => qs.length - seats();
-  const mark = () => { const s = seats(), i = Math.round(row.scrollLeft / pace()), end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4, f = s > 2 ? i + 1 : end && s === 1 ? qs.length - 1 : i;
+  const mark = () => { const s = seats(), i = Math.round(row.scrollLeft / pace()), end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4, f = end && s === 1 ? qs.length - 1 : i; // the first card in view wears the yellow
     qs.forEach((a, j) => a.classList.toggle('on', j === f)); bar.style.transform = `scaleX(${Math.min(1, (i + s) / qs.length)})`; clearTimeout(idle); idle = setTimeout(() => goal = i, 160); };
   const slide = i => { goal = i; row.scrollTo({ left: i * pace(), behavior: calm ? 'auto' : 'smooth' }); };
   const trim = () => qs.forEach(a => { const b = $('.q-body', a), r = $('.q-role', a); $('.q-more', a).hidden = b.scrollHeight <= b.clientHeight + 4 && r.scrollHeight <= r.clientHeight + 4; });
@@ -82,11 +106,7 @@
   let armed; $$('.ctry').forEach(c => c.addEventListener('click', e => { if (matchMedia('(hover:none)').matches && armed !== c.dataset.c) { e.preventDefault(); armed = c.dataset.c; light(armed); } }));
   }
 
-  // about: the memory fills in as you read it
-  if ($('.about')) {
-  const say = $('.say'); say.innerHTML = say.textContent.split(' ').map(w => `<span class="off">${w}</span>`).join(' ');
-  const words = $$('span', say);
-  // strips that drift on their own, rest under the cursor and can be dragged: about photos and the two rows of properties
+  // strips that drift on their own, rest under the cursor and can be dragged: the two rows of properties
   const drift = (box, strip, way, speed) => {
     const set = [...strip.children], gap = parseFloat(getComputedStyle(set[0]).marginRight);
     const wide = () => set.reduce((w, n) => w + n.offsetWidth + parseFloat(getComputedStyle(n).marginRight), 0);
@@ -107,8 +127,13 @@
     box.addEventListener('focusin', e => { box.scrollLeft = 0; if (!e.target.matches(':focus-visible')) return; rest = true; x = gap - e.target.offsetLeft; });
     box.addEventListener('focusout', () => rest = false);
   };
-  drift($('.reel'), $('.reel-t'), -1, .045);
   $$('.belt').forEach(b => drift(b, b.firstElementChild, +b.dataset.dir, .04));
+
+  // about (no longer on the home page, kept in case it comes back): the words fill in as you read them
+  if ($('.say')) {
+  const say = $('.say'); say.innerHTML = say.textContent.split(' ').map(w => `<span class="off">${w}</span>`).join(' ');
+  const words = $$('span', say);
+  if ($('.reel')) drift($('.reel'), $('.reel-t'), -1, .045);
   const read = () => {
     const r = say.getBoundingClientRect(), p = calm ? 1 : (innerHeight * .86 - r.top) / (r.height + innerHeight * .3);
     words.forEach((w, i) => w.classList.toggle('off', i / words.length > p));

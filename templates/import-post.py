@@ -9,7 +9,8 @@
       --get               also download the pictures that are missing, one at a time
 
 The words stay as they are: paragraphs, headings, lists, links and bold. The first picture of the slider on top becomes the
-lead print and is taken out of the text, so no picture shows twice. Anything the script does not know is printed, never dropped in silence."""
+lead print and is taken out of the text, so no picture shows twice.
+Afterwards set lead by hand to the post's featured picture (the Canva one on the blog card) and put the slider picture back in the text. Anything the script does not know is printed, never dropped in silence."""
 import argparse, html, json, os, re, subprocess, sys, time
 from html.parser import HTMLParser
 

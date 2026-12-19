@@ -1,5 +1,5 @@
 // Prize draw: an elephant hands over a raffle ticket, and the form is that ticket. prize.css, prize.js
-import {page,icon,videos,reviews,duo,ROOT} from './kit.mjs';
+import {page,icon,videos,reviews,ROOT} from './kit.mjs';
 // name, label (the client's words), type, extra attributes. Every question is required but the one about the podcast
 const F=[
   ['first','First Name','text','autocomplete="given-name" autocapitalize="words" data-m="Please fill in your first name."'],
@@ -35,7 +35,6 @@ export const build=out=>page({path:'prize-draw/',title:'Win Our Weekly Prize Dra
   </div>
 </section>
 
-${duo(R)}
 
 ${videos(R)}
 

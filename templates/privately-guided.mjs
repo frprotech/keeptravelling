@@ -1,13 +1,12 @@
-/* Privately Guided: Rael speaks. The hero is a front door that opens onto the savanna, after it six chapters.
+/* Privately Guided: Rael speaks. The hero is the same airstrip as the home page teaser (the client asked for them to match); scrolling walks you in. After it six chapters.
    guided.js draws two dashed lines down the page, the way his own map is drawn: the dark one is you, leaving your door,
    the orange one is Rael, who joins you at chapter one and stays beside you to the last panel. Text: the client's own */
 import {page,btn,videos,reviews} from './kit.mjs';
 const ph=(R,n,alt,c)=>`<figure class="${c}"><img src="${R}assets/site/guided/${n}.webp" alt="${alt}" width="2048" height="1770" loading="lazy"></figure>`;
-const main=R=>`<div class="pg-track"><section class="pg-hero">
+const main=R=>`<div class="pg-track"><section class="pg-hero pg-air">
   <div class="pg-rig">
-    <picture><source media="(max-width:1000px) and (orientation:portrait)" srcset="${R}assets/img/guide-door-tall.webp" width="1600" height="2002"><source media="(max-width:800px)" srcset="${R}assets/img/guide-door-m.webp" width="1600" height="1019"><img class="pg-room" src="${R}assets/img/guide-door.webp" alt="A dark hallway with an orange front door standing open onto the savanna, where elephants walk past. A leather bag and a straw hat wait on the floor" width="2688" height="1712" fetchpriority="high"></picture>
+    <img class="pg-room" src="${R}assets/img/guided-airstrip.webp" alt="Two travellers met beside a small plane on a bush airstrip" width="2200" height="1238" fetchpriority="high">
     <h1><span>Privately</span> <span>Guided</span></h1>
-    <i class="pg-shade" aria-hidden="true"></i>
   </div>
   <i class="pg-sun" aria-hidden="true"></i>
 </section></div>

@@ -6,14 +6,15 @@
    data/blog/<slug>.json, written by templates/import-post.py:
    title, metaTitle, desc   as on the client's page
    date      "2026-12-09"                     author   optional
-   lead      {src,w,h,alt}                    the featured image, optional. src counts from the site root
+   lead      {src,w,h,alt}                    the featured image (the one he makes in Canva each week, also on the blog list card), shown
+                                              as its own header picture under the title, since it carries words. src counts from the site root
    body      list of blocks, x is text with inline html (links, bold):
              {t:"p",x} {t:"h2",x} {t:"h3",x} {t:"ul",x:[..]} {t:"ol",x:[..]} {t:"quote",x} {t:"cta",x,href}
              {t:"img",src,w,h,alt}            two or more in a row become a gallery
              {t:"pod",u}                      Buzzsprout episode, the client's small player
    og        optional, file name in assets/img for the share picture */
 import fs from 'node:fs';import path from 'node:path';
-import {page,esc,videos,reviews,duo,ROOT} from './kit.mjs';
+import {page,esc,videos,reviews,ROOT} from './kit.mjs';
 const SITE='keeptravelling.africa',LOCAL=['','tours/','destinations/','activity/','properties/','podcast/','blog/','contact-us/','about-us/','faqs/','privately-guided/','prize-draw/','tours/12-nights-botswana/','destinations/botswana/','activity/african-safari-holidays/','blog/felinefields/'];
 const MOVED={'why-keep-travelling-africa/':'about-us/','enquire-now/':'contact-us/'};
 // an address on the client's site becomes our own page when we have it
@@ -51,9 +52,8 @@ ${o.trim()}
 </div></div>
 </article>
 
-${duo(R)}
 
-${videos(R)}
+${videos(R,undefined,undefined,d.showVideos)}
 
-${reviews(R)}`};
+${reviews(R,undefined,undefined,d.showReviews)}`};
   return page({path:`blog/${d.slug}/`,title:d.metaTitle||d.title,desc:d.desc,og:d.og||'og-blog.jpg',ogAlt:d.title,css:['post.css'],js:['post.js'],active:'blog',main},outRoot)}

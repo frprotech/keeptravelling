@@ -12,13 +12,12 @@
 .st-a{position:absolute;z-index:3;top:clamp(112px,14.500svh,150px);left:min(calc(var(--pad) - var(--in)),calc(50% - 2.078*var(--f)));font-size:clamp(26px,min(3.050vw,.150*var(--f)),48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em}
 .stunt p{display:flex;justify-content:space-between;gap:20px;width:calc(4.180*var(--f));translate:calc(.020*var(--f)) 0;margin-top:clamp(2px,.600vw,10px);font-weight:560;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.035em}
 .stunt .fig{filter:drop-shadow(0 10px 9px rgba(10,66,70,.28))}
-.f-climb{--w:.375em;--x:-.015em;--y:-.030em;rotate:21deg}
-.f-leap{--w:.640em;--x:.680em;--y:-.800em}
-.f-snorkel{--w:.640em;--x:1.800em;--y:-.650em;transform-origin:38% 100%}
+/* the client's activities, each one being done: safari, fishing, golf, the beach */
+.f-hs{--w:.470em;--x:.560em;--y:-.590em}
+.f-ha{--w:.500em;--x:1.360em;--y:-.582em}
+.f-hg{--w:.400em;--x:2.520em;--y:-.555em}
 .f-lounge{--w:1.040em;--x:3.150em;--y:-.418em;rotate:1.500deg}
-.js .f-climb{animation:climb 1.100s .15s cubic-bezier(.3,.7,.3,1) both}
-.js .f-leap{animation:leap 1.150s .35s cubic-bezier(.2,.65,.35,1) both}
-.js .f-snorkel{animation:waddle 1.500s .3s linear both}
+.js .f-hs{animation:settle .8s .15s var(--ease) both}.js .f-ha{animation:settle .8s .3s var(--ease) both}.js .f-hg{animation:settle .8s .4s var(--ease) both}
 .js .f-lounge{animation:settle .8s .5s var(--ease) both}
 @keyframes climb{from{transform:translateY(.260em);opacity:0}25%{opacity:1}45%,58%{transform:translateY(.130em)}to{transform:none}}
 @keyframes leap{from{transform:translate(-.500em,.620em) rotate(-14deg) scale(.82);opacity:0}16%{opacity:1}to{transform:none}}
@@ -85,7 +84,7 @@
 @media (max-width:760px){
   .stunt{--f:calc((100vw - 2*var(--in) - 28px)/4.160);padding:calc(134px + 1.180*var(--f)) 0 24px}
   .st-a{top:90px;left:16px;font-size:min(7.600vw,36px)}.stunt p{display:block;width:auto;translate:none;align-self:stretch;margin:10px 16px 0;font-size:20px;text-wrap:balance}
-  .f-climb{--w:.460em;--x:-.030em;--y:-.200em}.f-leap{--w:.920em;--x:.560em;--y:-1.180em}.f-snorkel{--w:.900em;--x:1.720em;--y:-1.058em}.f-lounge{--w:1.400em;--x:2.760em;--y:-.695em}
+  .f-hs{--w:.600em;--x:.300em;--y:-.840em}.f-ha{--w:.640em;--x:1.250em;--y:-.840em}.f-hg{--w:.520em;--x:2.330em;--y:-.850em}.f-lounge{--w:1.400em;--x:2.760em;--y:-.695em}
   .dos{grid-template-columns:minmax(0,1fr)}.do{grid-column:1/-1!important}.go{width:46px;height:46px}.go svg{width:17px}
   .do-beach{--t:2.500em}.rope{display:none}.f-hammock{--w:4.560em;--x:-.230em;--y:-1.660em}
   .do-fish{--t:1.700em}
@@ -96,3 +95,19 @@
   .bit{display:block;min-height:0;margin-bottom:60px}.bit:last-child{margin-bottom:24px}.bit h3{font-size:28px;margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.stunt .fig,.do .fig,.l-f,.sol,.lens{animation:none!important}}
+
+/* six activities as photographs (the client did not like the plain colours), smaller than before */
+.dps{margin:clamp(40px,4.400vw,72px) var(--in) clamp(64px,7vw,112px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--in)}
+.dp{position:relative;display:block;border-radius:var(--R);overflow:hidden;isolation:isolate;color:#fff;aspect-ratio:16/11}
+.dp-i,.dp-i img{position:absolute;inset:0;width:100%;height:100%}.dp-i img{object-fit:cover;transition:transform 1.100s var(--ease)}
+.dp-i::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(30,30,34,.72))}
+.dp h2{position:absolute;z-index:2;left:clamp(20px,2.200vw,32px);bottom:clamp(16px,1.800vw,26px);font-size:clamp(30px,3.100vw,48px);line-height:1;letter-spacing:-.045em}
+.dp .go{background:#fff;color:var(--ink)}
+@media (hover:hover){.dp:hover .dp-i img{transform:scale(1.050)}.dp:hover .go{background:var(--orange);color:#fff}.dp:hover .go svg{transform:rotate(45deg)}}
+.dp:focus-visible{border-radius:var(--R)}
+@media (max-width:940px){.dps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dps{grid-template-columns:minmax(0,1fr)}.dp{aspect-ratio:16/11}.dp .go{width:46px;height:46px}.dp .go svg{width:17px}}
+@media (hover:none){.dp:hover .dp-i img{transform:none}}
+
+/* each heading opens its activity page */
+.tale h3 a{background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 2px no-repeat;transition:background-size .45s var(--ease)}@media (hover:hover){.tale h3 a:hover{background-size:100% 2px}}

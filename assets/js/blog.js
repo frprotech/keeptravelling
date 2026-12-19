@@ -41,7 +41,7 @@
   if (!calm) setTimeout(() => { if (turn || at || scrollY > 200 || !begin(1)) return; const t0 = performance.now(); turn.run = true; const step = t => { const k = Math.min(1, (t - t0) / 1300); if (!turn) return; turn.p = .13 * Math.sin(Math.PI * k) ** 2; pose(turn.p); k < 1 ? raf = requestAnimationFrame(step) : finish(false); }; raf = requestAnimationFrame(step); }, 1500);
 
   // every post: search, order, pages
-  const PER = 12, form = $('.shelf .seek'), q = form.q, sort = form.sort, list = $('.posts'), rows = $$('.bpo'), pages = $('.shelf .pages'), said = $('.shelf [role=status]'), sec = $('#list'); let page = 0;
+  const PER = 13, form = $('.shelf .seek'), q = form.q, sort = form.sort, list = $('.posts'), rows = $$('.bpo'), pages = $('.shelf .pages'), said = $('.shelf [role=status]'), sec = $('#list'); let page = 0;
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), name = r => $('h3', r).textContent, az = (a, b) => name(a).localeCompare(name(b), 'en'), id = r => +r.dataset.i, date = r => r.dataset.d;
   const order = new Map(rows.map((r, i) => [r, i])), by = { new: (a, b) => order.get(a) - order.get(b), old: (a, b) => date(a).localeCompare(date(b)) || order.get(b) - order.get(a), az, za: (a, b) => az(b, a), idn: (a, b) => id(b) - id(a), ido: (a, b) => id(a) - id(b) };
   const none = document.createElement('p'); none.className = 'none'; none.hidden = true; list.after(none);

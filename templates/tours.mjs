@@ -7,7 +7,7 @@
                Heading 3 = a sheet ("Rates Include:", "Rates Exclude:"), Heading 4 = a small heading on that sheet. "Exclude" in the heading puts crosses in place of ticks
    itinerary   one normal text box. Heading 3 = "Day 2-4: Safari Vibes at Camp Okavango!", under it a list
    map         ["https://www.google.com/maps/d/embed?mid=..."]   one or more Google maps */
-import {page,btn,esc,duo,videos,reviews,text,parts,photo,items,rows} from './kit.mjs';
+import {page,btn,esc,videos,reviews,text,parts,photo,items,rows} from './kit.mjs';
 
 // width of each letter of Mona Sans 680 / 110%, in hundredths of an em: lets the headline fill the ticket exactly, whatever the name
 const EM={i:27,l:27,j:27,I:29,J:43,f:37,r:41,t:41,' ':21,'-':41,'/':47,s:56,z:55,v:60,y:59,c:61,e:61,o:63,u:65,n:65,h:65,x:63,k:64,g:64,w:84,m:101,M:94,W:106,E:66,F:64,L:58,T:65,P:69,S:69,B:72,R:75,A:78,C:79,K:76,Z:66,"'":20,'’':22,'&':78};
@@ -58,7 +58,6 @@ ${days.map(day).join('\n')}
 </section>`:''}
 ${maps.length?`<section class="t1-live sec" id="map"><h2>Interactive Map</h2><div class="t1-g${Math.min(maps.length,3)}">${maps.map((m,i)=>{const u=esc(m.replace(/ehbc=\w+/,'ehbc=1f6a69'));return`<div class="t1-frame" data-src="${u}" data-title="Interactive Map of ${esc(o.title)}${i?' '+(i+1):''}"><noscript><iframe src="${u}" title="Interactive Map of ${esc(o.title)}"></iframe></noscript></div>`}).join('')}</div></section>`:''}
 </div>
-${duo(R)}
-${videos(R,'Our References','From thrilling adventures to relaxed luxury escapes.')}
-${reviews(R)}`};
+${videos(R,'Our References','From thrilling adventures to relaxed luxury escapes.',o.showVideos)}
+${reviews(R,undefined,undefined,o.showReviews)}`};
   return page({path:`tours/${o.slug}/`,title:o.seo||o.title,desc:o.desc,og:o.og,ogAlt:o.title,css:['tour.css'],js:['tour.js'],active:'tours',main},outRoot)}

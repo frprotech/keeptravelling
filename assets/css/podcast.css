@@ -168,3 +168,21 @@
 @media (max-width:940px) and (max-height:500px) and (orientation:landscape){.air{--W:calc(100vw - 24px);--H:calc(var(--W)*.5625);--dy:max(0px,104px - var(--u)*228)}.rig{top:var(--dy);bottom:auto}.air h1{font-size:calc(var(--u)*600);top:calc(var(--u)*188)}.yas{left:calc(var(--u)*2012);top:calc(var(--u)*676);font-size:calc(var(--u)*76);min-width:6.2em;width:min-content}}
 @media (prefers-reduced-motion:reduce){.js .wire{clip-path:none;transition:none}.js .win:not(.in) img{transform:none}.rig2 img,.ndl,.g2 .now{transition:none}.air .now span{animation:none}.go-p.wait svg{animation:none}}
 @media (max-width:360px){.clip>i span{display:none!important}.guide .pages{flex-wrap:wrap}.pk-k{padding:12px 10px}.k-t h3{font-size:15.500px}.unit{flex-wrap:wrap}}
+
+/* one card left in the pair (Plan Your African Journey) */
+.pair.one{grid-template-columns:minmax(0,1fr)}.pair.one article{min-height:clamp(420px,34vw,580px)}
+.pair.one .plan div{max-width:36em}
+/* trailers: Season One and Season Two side by side, no yellow */
+.late{background:var(--mist);grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px)}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--in)}
+.unit.soon{background:#fff;color:var(--ink)}.cov-soon{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;border:2px dashed #c9ccd6}.cov-soon svg{width:34%;fill:#c9ccd6}.e-soon{color:var(--soft);font-size:16px;line-height:1.5}
+/* season headings in the episode list */
+.sea-h{padding:clamp(28px,3vw,44px) 0 10px}.sea-h:first-child{padding-top:0}
+.sea-h h3{font-weight:600;font-size:clamp(26px,2.400vw,36px);letter-spacing:-.04em;line-height:1.1}
+@media (max-width:940px){.units{grid-template-columns:minmax(0,1fr)}}
+
+.pair+.late{margin-top:clamp(64px,7vw,112px)}
+
+/* an episode with its own page: the title opens it */
+.epi h3 a{text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .3s}.epi h3 a:hover{text-decoration-color:var(--orange)}
+.epi h3{text-wrap:balance}

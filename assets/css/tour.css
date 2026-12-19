@@ -26,10 +26,10 @@
 @media (min-width:1700px){.t1-stub{transform:rotate(1deg)}.t1-in{max-width:480px}.t1-in li{font-size:22px;padding:12px 0}.top:not(.solid) .nav{transform:translateX(-26px)}}
 
 /* Overview, Itinerary, Interactive Map: rides along at the foot of the window */
-.t1-nav{position:sticky;z-index:20;top:calc(100svh - 82px);height:0;pointer-events:none}
-.t1-nav div{pointer-events:auto;display:flex;align-items:center;gap:30px;width:max-content;margin:0 auto;height:66px;padding:0 8px 0 30px;border-radius:var(--r);background:#fff;box-shadow:0 1px 0 var(--line),0 18px 40px -14px rgba(43,43,49,.34);font-weight:560;font-size:16px;letter-spacing:-.015em}
-.t1-nav a:not(.btn){position:relative;display:grid;align-items:center;height:100%;transition:color .2s}.t1-nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:2.500px;border-radius:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}.t1-nav a.on::after,.t1-nav a:hover::after{transform:none}
-.t1-nav .btn{--h:50px;font-size:16px;gap:14px;padding-left:22px;margin-left:4px}
+.t1-nav{position:sticky;z-index:20;top:calc(100svh - 96px);height:0;pointer-events:none}
+.t1-nav div{pointer-events:auto;display:flex;align-items:center;gap:38px;width:max-content;margin:0 auto;height:78px;padding:0 9px 0 38px;border-radius:var(--r);background:#fff;box-shadow:0 1px 0 var(--line),0 18px 40px -14px rgba(43,43,49,.34);font-weight:580;font-size:18px;letter-spacing:-.015em}
+.t1-nav a:not(.btn){position:relative;display:grid;align-items:center;height:100%;transition:color .2s}.t1-nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:19px;height:3px;border-radius:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}.t1-nav a.on::after,.t1-nav a:hover::after{transform:none}
+.t1-nav .btn{--h:60px;font-size:18px;gap:16px;padding-left:26px;margin-left:4px}
 .t1-trip [id]{scroll-margin-top:84px}
 
 /* overview: a spread. One wide picture, two staggered, one upright */

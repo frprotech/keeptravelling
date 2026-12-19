@@ -8,7 +8,7 @@
                     A Heading 2 with Details blocks under it = the questions. A question without an answer links to Contact Us
    tours            [{name,text,from,price,href,photo}], 0 to 6     activities   [{name,text?,href,photo}], any number, none shows noActivities ("No activities found.")
    Paths of pictures and pages count from the site root. */
-import {page,esc,btn,icon,data,duo,videos,reviews,text,parts,blocks,isImg} from './kit.mjs';
+import {page,esc,btn,icon,data,videos,reviews,text,parts,blocks,isImg} from './kit.mjs';
 const LAND=data('outlines.json');
 // advance of every letter in the headline cut of Mona Sans, so a name always fills the panel
 const EM={A:78,B:72,C:79,D:77,E:66,F:64,G:83,H:81,I:29,J:43,K:76,L:58,M:94,N:81,O:83,P:69,Q:86,R:75,S:69,T:65,U:76,V:79,W:106,X:78,Y:75,Z:66,a:66,b:66,c:61,d:66,e:61,f:37,g:64,h:65,i:27,j:27,k:64,l:27,m:101,n:65,o:63,p:66,q:66,r:41,s:56,t:41,u:65,v:60,w:83,x:63,y:59,z:55,' ':21};
@@ -77,5 +77,5 @@ export function build(it,outRoot){
   <div class="d1-cards d1-n${Math.min(tr.length,6)}">${tr.map(t=>`<article class="rv"><a href="${to(R,t.href)}" tabindex="-1" aria-hidden="true">${img(R,{...t.photo,alt:''})}</a><div><h3><a href="${to(R,t.href)}">${esc(t.name)}</a></h3><p>${esc(t.text)}</p><p class="d1-pr"><span>${esc(t.from)}</span><b>${esc(t.price)}</b></p>${btn('Find Out More',to(R,t.href))}</div></article>`).join('\n  ')}</div>`:''}
   <div class="d1-acts${ac.length?' d1-has':''}" id="activities"><h2>${esc(tabs[2])}</h2>${ac.length?`<ul>${ac.map(a=>`<li class="rv"><a href="${to(R,a.href)}">${img(R,a.photo)}<h3>${esc(a.name)}</h3>${a.text?`<p>${esc(a.text)}</p>`:''}</a></li>`).join('')}</ul>`:`<p>${esc(it.noActivities||'No activities found.')}</p>`}</div>
 </section>`;
-    return`<div class="d1">\n${[hero,nav,over,chap,call,faq,trips].filter(Boolean).join('\n\n')}\n</div>\n\n${[duo(R),videos(R),reviews(R)].join('\n\n')}`};
+    return`<div class="d1">\n${[hero,nav,over,chap,call,faq,trips].filter(Boolean).join('\n\n')}\n</div>\n\n${[videos(R,undefined,undefined,it.showVideos),reviews(R,undefined,undefined,it.showReviews)].filter(Boolean).join('\n\n')}`};
   return page({path:`destinations/${it.slug}/`,title:it.title,desc:it.desc,og:it.og,ogAlt:it.ogAlt,css:['destination.css'],js:['destination.js'],active:'destinations',main},outRoot)}

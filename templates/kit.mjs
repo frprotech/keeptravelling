@@ -1,4 +1,5 @@
-// Shared parts for every page made from a template: head, header, footer, videos, reviews, the Julia and Rael pair, buttons and icons.
+// Shared parts for every page made from a template: head, header, footer, videos, reviews, buttons and icons.
+// Video References and Written References can be switched off per page: showVideos:false / showReviews:false in the page's data (a tick box in wp-admin later).
 // R is the way back to the site root ("../" one level down, "../../" two levels down).
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -11,13 +12,12 @@ export const icon={out:ic('M7 17L17 7M8.500 7H17v8.500'),prev:ic('M19 12H5M11 6l
 // label without its arrow; cls: "", "btn-ink"
 export const btn=(label,href,cls='')=>`<a class="btn${cls?' '+cls:''}" href="${href}"><span>${esc(label)}</span><i>${icon.out}</i></a>`;
 export const arw=(dir,label)=>`<button class="arw" type="button" data-dir="${dir}" aria-label="${esc(label)}">${dir<0?icon.prev:icon.next}</button>`;
-export const videos=(R,h='Video References',p='Happy clients talk about their Keep Travelling experience')=>fill(part('videos'),{R,H:esc(h),P:esc(p)});
-export const reviews=(R,h='Written References',p='Traceable references to know that you are dealing with a 100% reputable company')=>fill(part('reviews'),{R,H:esc(h),P:esc(p)});
-export const duo=R=>fill(part('duo'),{R});
+export const videos=(R,h='Video References',p='Happy clients talk about their Keep Travelling experience',show=true)=>show===false?'':fill(part('videos'),{R,H:esc(h),P:esc(p)});
+export const reviews=(R,h='Written References',p='Traceable references to know that you are dealing with a 100% reputable company',show=true)=>show===false?'':fill(part('reviews'),{R,H:esc(h),P:esc(p)});
 /* page({path:'tours/12-nights-botswana/',title,desc,og:'og-x.jpg',ogAlt,css:['tour.css'],js:['tour.js'],main:R=>'...',active:'tours'}) writes <path>index.html */
 export function page(o,outRoot=ROOT){
   const R='../'.repeat(o.path.split('/').filter(Boolean).length);
-  let head=fill(part('header'),{R});
+  let head=fill(part('header'),{R}).replaceAll(`href="${R}${o.path}"`,'href="./" aria-current="page"');
   if(o.active)head=head.replaceAll(`href="${R}${o.active}/"`,`href="${R}${o.active}/" aria-current="true"`);
   let foot=fill(part('footer'),{R}).replaceAll(`href="${R}${o.path}"`,'href="./" aria-current="page"');
   const t=esc(o.title),d=esc(o.desc),og=`${SITE}assets/img/${o.og||'og-image.jpg'}`;
@@ -29,7 +29,7 @@ export function page(o,outRoot=ROOT){
 <title>${t}</title>
 <meta name="description" content="${d}">
 <link rel="icon" href="${R}favicon.ico" sizes="32x32">
-<link rel="icon" href="${R}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${R}assets/img/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="${R}assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">

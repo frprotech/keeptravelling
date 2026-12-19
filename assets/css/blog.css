@@ -43,7 +43,7 @@
 .j-n .arw{background:#fff;box-shadow:none;color:var(--ink)}.j-n .arw[data-turn="1"]{background:var(--ink);color:#fff}
 @media (hover:hover){.j-n .arw:hover{background:var(--orange)!important;color:#fff}}.j-n .arw:disabled{opacity:.45;cursor:default;background:#fff!important;color:var(--ink)}
 
-/* every post: one large, three small, and the large one changes side */
+/* every post: the latest one large, then rows of three (the client asked for this) */
 .shelf{padding-top:clamp(72px,7vw,120px)}
 .posts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.300vw,32px);row-gap:clamp(56px,5.600vw,88px)}
 .bpo{grid-column:span 4}.bpo[hidden]{display:none}
@@ -53,26 +53,24 @@
 .more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font-weight:640;font-size:16px;letter-spacing:-.02em}.more i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;transition:background .3s}.more svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
 @media (hover:hover){.bpo:hover .bp-c img{transform:scale(1.025)}.bpo:hover h3 a{background-size:100% 2px}.bpo:hover .more svg{transform:rotate(45deg)}}
 @media (min-width:941px){
-.bpo:nth-child(4n+1){grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}.bpo:nth-child(4n+1)[hidden]{display:none}
-.bpo:nth-child(4n+1) .bp-c{grid-column:span 8;border-radius:24px}.bpo:nth-child(4n+1) .bp-t{grid-column:span 4;padding:0 0 0 clamp(0px,1vw,16px)}
-.bpo:nth-child(8n+5) .bp-c{order:2}.bpo:nth-child(8n+5) .bp-t{padding:0 clamp(0px,1vw,16px) 0 0}
-.bpo:nth-child(4n+1) h3{font-size:clamp(28px,2.850vw,42px);font-weight:560;font-stretch:104%;line-height:1.080;letter-spacing:-.042em}.bpo:nth-child(4n+1) .bp-t p{font-size:18px}.bpo:nth-child(4n+1) .bp-t .by{margin-top:20px;font-size:16px}
+.bpo:first-child{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}.bpo:first-child[hidden]{display:none}
+.bpo:first-child .bp-c{grid-column:span 8;border-radius:24px}.bpo:first-child .bp-t{grid-column:span 4;padding:0 0 0 clamp(0px,1vw,16px)}
+.bpo:first-child h3{font-size:clamp(28px,2.850vw,42px);font-weight:560;font-stretch:104%;line-height:1.080;letter-spacing:-.042em}.bpo:first-child .bp-t p{font-size:18px}.bpo:first-child .bp-t .by{margin-top:20px;font-size:16px}
 }
 @media (min-width:761px) and (max-width:940px){
 .bpo{grid-column:span 6}
-.bpo:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}.bpo:nth-child(3n+1)[hidden]{display:none}
-.bpo:nth-child(3n+1) .bp-c{grid-column:span 7;border-radius:24px}.bpo:nth-child(3n+1) .bp-t{grid-column:span 5;padding:0 0 0 clamp(0px,1vw,16px)}
-.bpo:nth-child(3n+1) h3{font-size:clamp(28px,2.850vw,42px);font-weight:560;font-stretch:104%;line-height:1.080;letter-spacing:-.042em}.bpo:nth-child(3n+1) .bp-t p{font-size:18px}.bpo:nth-child(3n+1) .bp-t .by{margin-top:20px;font-size:16px}
+.bpo:first-child{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}.bpo:first-child[hidden]{display:none}
+.bpo:first-child .bp-c{grid-column:span 7;border-radius:24px}.bpo:first-child .bp-t{grid-column:span 5;padding:0 0 0 clamp(0px,1vw,16px)}
+.bpo:first-child h3{font-size:clamp(28px,2.850vw,42px);font-weight:560;font-stretch:104%;line-height:1.080;letter-spacing:-.042em}.bpo:first-child .bp-t p{font-size:18px}.bpo:first-child .bp-t .by{margin-top:20px;font-size:16px}
 }
 .shelf .none{padding:20px 0;font-size:20px}.shelf .pages{margin-top:clamp(56px,6vw,88px)}
 .shelf+.duo{background:var(--teal);margin-top:clamp(60px,5vw,90px)}.shelf+.duo img{box-shadow:0 34px 50px -34px rgba(8,62,66,.75)}
 
-@media (min-width:941px) and (max-width:1100px){.bpo:nth-child(4n+1) .bp-c{grid-column:span 7}.bpo:nth-child(4n+1) .bp-t{grid-column:span 5}}
+@media (min-width:941px) and (max-width:1100px){.bpo:first-child .bp-c{grid-column:span 7}.bpo:first-child .bp-t{grid-column:span 5}}
 @media (max-width:940px){
   .jrn{--u:calc(100vw/1640);--t:calc(128px + 18vw);height:calc(var(--t) + var(--u)*985 + 160px)}
   .j-b{font-size:40vw;bottom:calc(var(--u)*(2688 - 1257) - 10.500vw)}
   .j-a{left:calc(var(--u)*1345 - 50vw + 12px + clamp(24px,5vw,56px) - 12px);bottom:auto;top:calc(var(--u)*1257 - var(--t) + 100px);font-size:30px}
-  .j-l{bottom:34px;width:min(24em,58%);font-size:17px}.j-n{bottom:34px}
 }
 @media (max-width:760px){
   /* one page at a time: the spine sits at the left edge and the sheet turns out of the picture */
@@ -98,3 +96,15 @@
 .tk-b .tk-s{--w:2400px;position:absolute;left:calc(47% - var(--w)*.7083);bottom:calc(var(--w)*-.0545);width:var(--w);max-width:none}
 @media (max-width:940px){.trk{grid-template-columns:minmax(0,1fr)}.tk-t{padding-bottom:0}.tk-b{width:min(78%,440px);margin:36px 0 134px}}
 @media (max-width:760px){.tk-t{display:block}.tk-t p+p{margin-top:18px}.tk-t .tk-1{font-size:20px;margin-bottom:22px}.tk-t p{font-size:16px}.tk-b{margin-bottom:84px}.tk-b .tk-s{--w:1500px}}
+
+/* the page-turn arrows sit either side of the book, where a hand would turn the page (they were lost in the corner) */
+.j-side{display:contents}
+.j-side .arw{position:absolute;z-index:5;top:calc(var(--u)*1726 - 30px);width:60px;height:60px;box-shadow:0 14px 30px -12px rgba(43,43,49,.45)}
+.j-side .arw[data-turn="-1"]{left:calc(var(--u)*600 - 84px)}.j-side .arw[data-turn="1"]{left:calc(var(--u)*2090 + 24px)}
+@media (max-width:940px){
+  .j-side .arw{top:calc(var(--u)*2221 + 18px);width:54px;height:54px}
+  .j-side .arw[data-turn="-1"]{left:calc(var(--u)*1345 - 62px)}.j-side .arw[data-turn="1"]{left:calc(var(--u)*1345 + 8px)}
+}
+@media (max-width:760px){ /* the scene sits off centre here; the arrows stay in the middle of the screen */
+  .j-side .arw[data-turn="-1"]{left:calc(50vw - var(--in) - 26px + var(--u)*1352 - 62px)}.j-side .arw[data-turn="1"]{left:calc(50vw - var(--in) - 26px + var(--u)*1352 + 8px)}
+}

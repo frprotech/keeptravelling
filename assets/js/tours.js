@@ -26,7 +26,7 @@
     if (col) (starts.reverse().find(t => !tall(t)) || part[part.length - 1]).classList.add('w');
     res.classList.toggle('empty', !list.length); box.hidden = !list.length; pages.hidden = !last;
     $$('button', pages).forEach((b, i) => { b.hidden = i > last; b.classList.toggle('on', i === page); i === page ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-    found.innerHTML = `<b>${list.length} ${list.length === 1 ? 'Tour' : 'Tours'}</b>`;
+    found.innerHTML = `<b>${list.length} Prepackaged ${list.length === 1 ? 'Tour' : 'Tours'}</b>`;
     const drop = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = X; b.prepend(t); b.setAttribute('aria-label', 'Remove ' + t); b.onclick = f; found.append(b); };
     boxes.filter(b => b.checked).forEach(b => drop(label(b), () => { b.checked = false; change(); }));
     if (q) drop(q, () => { q = find.q.value = ''; change(); });

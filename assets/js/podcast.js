@@ -48,7 +48,7 @@
   const marks = (b, n, every, label) => { let h = ''; for (let i = 0; i < n; i++) { const m = (i + 1) % every === 0; h += `<i style="left:${i / (n - 1) * 100}%"${m ? ' class="m"' : ''}></i>`; if (m && label) h += `<b style="left:${i / (n - 1) * 100}%">${i + 1}</b>`; } b.innerHTML = h; };
   marks($('.band', glass), N, 10, true);
   const tune = n => { if (n >= N) return; const at = (N - 1 - n) / (N - 1), m = E[n][0].match(/^((?:Season \d+ )?Episode \d+)\s*:\s*(.+)$/);
-    glass.style.setProperty('--at', at); knobR.style.setProperty('--turn', at * 900 + 'deg'); $('.now b', glass).textContent = m ? m[1] : ''; $('.now span', glass).textContent = m ? m[2] : E[n][0]; pass(); glass.setAttribute('aria-valuenow', N - n); glass.setAttribute('aria-valuetext', E[n][0]); };
+    glass.style.setProperty('--at', at); knobR.style.setProperty('--turn', at * 900 + 'deg'); $('.now b', glass).textContent = m ? (/^Season/.test(m[1]) ? m[1] : 'Season 1 ' + m[1]) : ''; $('.now span', glass).textContent = m ? m[2] : E[n][0]; pass(); glass.setAttribute('aria-valuenow', N - n); glass.setAttribute('aria-valuetext', E[n][0]); };
   // a title too long for the glass slides along it
   const pass = () => { const s = $('.now span', glass); s.style.setProperty('--run', 0); s.style.animation = 'none'; s.offsetWidth; s.style.setProperty('--run', Math.max(0, s.scrollWidth - s.parentNode.clientWidth + 8)); s.style.animation = ''; }; document.fonts?.ready.then(() => pass()); addEventListener('resize', () => pass());
   let was = null; // was it playing when the hand came down
@@ -84,6 +84,9 @@
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase();
   const draw = () => { const w = plain(q.value.trim()).split(/\s+/).filter(Boolean), all = rows.filter(r => { const t = plain(name(r)); return w.every(x => t.includes(x)); }).sort(by[sort.value] || by.new), end = Math.max(0, Math.ceil(all.length / PER) - 1); page = Math.max(0, Math.min(page, end));
     rows.forEach(r => r.hidden = true); const show = all.slice(page * PER, page * PER + PER); show.forEach(r => r.hidden = false); list.prepend(...show);
+    // by date or number the episodes sit under their season; by title they are one list
+    $$('.sea-h', list).forEach(h => h.remove());
+    if (!/^(az|za)$/.test(sort.value)) { let was = ''; show.forEach(r => { const n = (name(r).match(/^Season (\d+)/) || [, '1'])[1]; if (n !== was) { was = n; const h = document.createElement('li'); h.className = 'sea-h'; h.innerHTML = `<h3>Season ${n}</h3>`; r.before(h); } }); }
     pages.hidden = !end; $$('button', pages).forEach((b, i) => { b.hidden = i > end; b.classList.toggle('on', i === page); i === page ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
     let none = $('.none', sec); if (!all.length && !none) { none = document.createElement('p'); none.className = 'none'; none.textContent = 'No episodes found.'; list.after(none); } else if (all.length) none?.remove(); said.textContent = all.length ? show.map(name).join(', ') : 'No episodes found.';
     const u = new URLSearchParams(); if (q.value.trim()) u.set('q', q.value.trim()); if (sort.value !== 'new') u.set('sort', sort.value); if (page) u.set('pg', page + 1); try { history.replaceState(null, '', location.pathname + (u.size ? '?' + u : '') + location.hash); } catch { } };
@@ -92,6 +95,6 @@
   $$('button', pages).forEach((b, i) => b.onclick = () => { page = i; draw(); rise(); });
   const u = new URLSearchParams(location.search); q.value = u.get('q') || ''; sort.value = by[u.get('sort')] ? u.get('sort') : 'new'; page = (parseInt(u.get('pg')) || 1) - 1; draw();
 
-  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => { e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .35 }); $$('.why,.win').forEach(x => io.observe(x));
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach(e => { e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .35 }); $$('.why').forEach(x => io.observe(x));
   tune(0); paint();
 })();

@@ -120,3 +120,24 @@
 /* phones on their side */
 @media (max-width:1000px) and (max-height:500px) and (orientation:landscape){.pg-hero{--H:max(calc(100svh - 2*var(--in)),300px);--P:calc(100vw - 2*var(--in));--y:calc((var(--H) - var(--u)*1512)*.55 - var(--u)*150)}
   .pg-hero h1{top:calc(62px - var(--y));font-size:min(calc((var(--u)*1570 + var(--x) - var(--l))/3.900),calc((var(--H) - 92px)/1.720))}}
+
+/* the airstrip hero (same photograph as the home page Privately Guided section). Scrolling still walks you in, towards the travellers */
+.pg-hero.pg-air{--H:max(min(100svh - 24px,58vw),560px);background:#cfd9d6}
+.pg-hero.pg-air .pg-rig{left:0;top:0;width:100%;height:100%;transform-origin:52% 72%}
+.pg-hero.pg-air .pg-room{object-fit:cover;object-position:50% 62%}
+.pg-hero.pg-air h1{left:calc(var(--pad) - var(--in));top:clamp(118px,10.500vw,168px);font-size:clamp(56px,9.200vw,150px);color:var(--ink);white-space:nowrap}
+.pg-hero.pg-air h1 span{display:inline}
+@media (max-width:760px){
+  .pg-hero.pg-air{--H:min(calc(100svh - 16px),150vw);min-height:520px}
+  .pg-hero.pg-air .pg-room{object-position:46% 60%}
+  .pg-hero.pg-air h1{top:112px;font-size:min(19vw,96px);line-height:.9}
+  .pg-hero.pg-air h1 span{display:block}
+}
+@media (max-width:1000px) and (max-height:500px) and (orientation:landscape){.pg-hero.pg-air h1{top:72px;font-size:min(12vw,84px)}}
+/* pale sky behind the menu: dark words */
+body:has(.pg-air) .top:not(.solid):not(.open){color:var(--ink)}
+body:has(.pg-air) .top:not(.solid):not(.open) .wa{background:var(--ink);color:#fff}
+/* the heading sits where sky meets the tree line: a soft morning haze behind it keeps it readable, and a real gap between the two words */
+.pg-hero.pg-air .pg-rig::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(238,242,238,.82) 0%,rgba(238,242,238,.62) 26%,rgba(238,242,238,.28) 42%,rgba(238,242,238,0) 58%)}
+.pg-hero.pg-air h1{z-index:2;word-spacing:.14em}
+@media (max-width:760px){.pg-hero.pg-air .pg-rig::before{background:linear-gradient(180deg,rgba(238,242,238,.86) 0%,rgba(238,242,238,.66) 34%,rgba(238,242,238,.3) 48%,rgba(238,242,238,0) 62%)}}

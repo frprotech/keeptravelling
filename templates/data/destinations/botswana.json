@@ -1,4 +1,6 @@
 {
+ "showVideos": true,
+ "showReviews": true,
  "title": "Botswana Safari: Okavango Delta Adventures & Luxury Camps",
  "desc": "Botswana safari tours are some of the most magnificent opportunities to experience wildlife in a pristine environment like the Okavango",
  "og": "land-og-botswana.jpg",
@@ -26,5 +28,7 @@
    }
   }
  ],
- "activities": []
+ "activities": [
+  {"name": "Safari", "href": "activity/african-safari-holidays/#botswana", "photo": {"src": "assets/site/safari/lions-riverbank.webp", "w": 1800, "h": 860, "alt": "Lions resting on a sandy riverbank above the water in a quiet safari setting"}}
+ ]
 }

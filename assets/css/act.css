@@ -80,3 +80,6 @@ html:not(.js) .a1-go{display:none}.a1-go .arw{background:#fff;color:var(--ink);b
   .a1-tx ul,.a1-tx ol{columns:1;margin-top:26px}
 }
 @media (prefers-reduced-motion:reduce){.a1-p,.a1-wheel img,.a1-view{animation:none!important;transition:none!important}}
+
+/* anchors for links from destination pages (#botswana): land below the fixed menu */
+.a1-s[id]{scroll-margin-top:110px}.a1-at{position:absolute;top:-110px}
