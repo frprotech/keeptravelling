@@ -15,7 +15,7 @@
    og        optional, file name in assets/img for the share picture */
 import fs from 'node:fs';import path from 'node:path';
 import {page,esc,videos,reviews,ROOT} from './kit.mjs';
-const SITE='keeptravelling.africa',LOCAL=['','tours/','destinations/','activity/','properties/','podcast/','blog/','contact-us/','about-us/','faqs/','privately-guided/','prize-draw/','tours/12-nights-botswana/','destinations/botswana/','activity/african-safari-holidays/','blog/felinefields/'];
+const SITE='keeptravelling.africa',LOCAL=['','tours/','destinations/','activity/','properties/','podcast/','blog/','contact-us/','about-us/','faqs/','privately-guided/','tours/12-nights-botswana/','destinations/botswana/','activity/african-safari-holidays/','blog/felinefields/'];
 const MOVED={'why-keep-travelling-africa/':'about-us/','enquire-now/':'contact-us/'};
 // an address on the client's site becomes our own page when we have it
 const to=(R,h)=>{const u=h.replace(/&amp;/g,'&');if(/^(mailto|tel):|^#/.test(u))return h;let x;try{x=new URL(u,`https://${SITE}/`)}catch{return h}
@@ -43,6 +43,7 @@ export function build(d,outRoot){
       default:if(b.x)o+=`<p>${rich(b.x)}</p>\n\n`}}
     return `<article class="p1${d.lead?'':' p1-nl'}">
 <header class="p1-h">
+  <!--crumbs-->
   <h1>${esc(d.title)}</h1>
   <p class="p1-by">${d.author?`<b>${esc(d.author)}</b> `:''}${d.date?`<time datetime="${d.date}">${day(d.date)}</time>`:''}</p>
 </header>
@@ -56,4 +57,4 @@ ${o.trim()}
 ${videos(R,undefined,undefined,d.showVideos)}
 
 ${reviews(R,undefined,undefined,d.showReviews)}`};
-  return page({path:`blog/${d.slug}/`,title:d.metaTitle||d.title,desc:d.desc,og:d.og||'og-blog.jpg',ogAlt:d.title,css:['post.css'],js:['post.js'],active:'blog',main},outRoot)}
+  return page({crumbs:[['Blog','blog/'],[d.title,`blog/${d.slug}/`]],path:`blog/${d.slug}/`,title:d.metaTitle||d.title,desc:d.desc,og:d.og||'og-blog.jpg',ogAlt:d.title,css:['post.css'],js:['post.js'],active:'blog',main},outRoot)}

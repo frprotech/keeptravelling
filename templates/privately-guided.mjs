@@ -1,6 +1,5 @@
-/* Privately Guided: Rael speaks. The hero is the same airstrip as the home page teaser (the client asked for them to match); scrolling walks you in. After it six chapters.
-   guided.js draws two dashed lines down the page, the way his own map is drawn: the dark one is you, leaving your door,
-   the orange one is Rael, who joins you at chapter one and stays beside you to the last panel. Text: the client's own */
+/* Privately Guided: Rael speaks. The hero is the same airstrip as the home page teaser (the client asked for them to match); scrolling walks you in.
+   Kept short on purpose (client, round 2): four parts. Leaving home, a personal journey, more than a guide (never outsourced), and Rael's hello. Text: the client's own */
 import {page,btn,videos,reviews} from './kit.mjs';
 const ph=(R,n,alt,c)=>`<figure class="${c}"><img src="${R}assets/site/guided/${n}.webp" alt="${alt}" width="2048" height="1770" loading="lazy"></figure>`;
 const main=R=>`<div class="pg-track"><section class="pg-hero pg-air">
@@ -12,6 +11,7 @@ const main=R=>`<div class="pg-track"><section class="pg-hero pg-air">
 </section></div>
 
 <div class="pg-walk">
+<!--crumbs-->
 <section class="pg-1">
   <h2>Your holiday begins the moment you leave home</h2>
   <div class="pg-1t">
@@ -38,42 +38,22 @@ const main=R=>`<div class="pg-track"><section class="pg-hero pg-air">
   </div>
 </section>
 
-<section class="pg-3">
-  ${ph(R,'map-finger','A finger pointing out a place on an unfolded street map','pg-finger')}
-  <div class="pg-3t">
-    <h2>More than a guide</h2>
-    <p>Many people hear the phrase Private Guided African Tours and imagine someone pointing out wildlife during a game drive.</p>
-    <p>However, this service goes far beyond traditional guiding.</p>
-    <p>I help manage flights, transfers, accommodation, restaurant reservations, special celebrations, itinerary adjustments and unexpected challenges throughout your journey.</p>
-    <p>Meanwhile, you can relax knowing someone is always looking ahead and solving problems before they become stressful.</p>
-    <p class="pg-b">Ultimately, my role is simple: I want you to spend your time enjoying Africa instead of managing the details.</p>
-  </div>
-</section>
-
 <section class="pg-4">
-  <h2>A service that is never outsourced</h2>
-  <p class="pg-4a">This is one of the most exclusive experiences Keep Travelling offers, so I personally deliver every privately guided journey.</p>
-  <div class="pg-4b"><p>You’ll never arrive to discover that another representative has taken my place.</p>
-  <p>Likewise, I never subcontract this service to another company or assign it to a local escort.</p></div>
-  <p class="pg-4c">When you book one of our Privately Guided African Tours, you travel with me from beginning to end.</p>
-  <p class="pg-4d">That promise is central to everything this service represents.</p>
-</section>
-
-<section class="pg-5">
-  <h2>Built on first-hand African knowledge</h2>
-  <div class="pg-5t"><p>Over the years, I’ve travelled extensively throughout Africa, visiting lodges, exploring safari regions, discovering coastal retreats and building trusted relationships with tourism professionals across the continent.</p>
-  <p>Because of those experiences, I can offer practical advice that goes well beyond a standard itinerary.</p></div>
-  ${ph(R,'old-map','Hands holding an old map on which a route is drawn in dashes, with arrows and a red cross','pg-map')}
-  <p class="pg-5p">Perhaps I’ll recommend the perfect viewpoint for sunrise, suggest a hidden lunch stop, adjust the day’s plans after hearing about exceptional wildlife activity or explain local customs that enrich your experience.</p>
-  <p class="pg-5e">Instead of relying on guidebooks, I share knowledge gained through years of travelling Africa myself.</p>
+  <h2>More than a guide</h2>
+  <div class="pg-4a"><p>Many people hear the phrase Private Guided African Tours and imagine someone pointing out wildlife during a game drive.</p>
+  <p>However, this service goes far beyond traditional guiding.</p></div>
+  <div class="pg-4b"><p>I help manage flights, transfers, accommodation, restaurant reservations, special celebrations, itinerary adjustments and unexpected challenges throughout your journey.</p>
+  <p>Meanwhile, you can relax knowing someone is always looking ahead and solving problems before they become stressful.</p></div>
+  <p class="pg-4c">Ultimately, my role is simple: I want you to spend your time enjoying Africa instead of managing the details.</p>
+  <div class="pg-4e"><h3>A service that is never outsourced</h3>
+  <p>This is one of the most exclusive experiences Keep Travelling offers, so I personally deliver every privately guided journey.</p>
+  <p>When you book one of our Privately Guided African Tours, you travel with me from beginning to end.</p></div>
 </section>
 
 <section class="pg-6">
   <h2>Luxury is travelling without uncertainty</h2>
   <p class="pg-6a">Luxury isn’t defined only by five-star lodges or private safari vehicles.</p>
   <p class="pg-6b">Instead, real luxury comes from knowing someone is quietly taking care of every detail while you enjoy the journey.</p>
-  <div class="pg-6c"><p>Our Privately Guided African Tours provide exactly that experience.</p>
-  <p>From the moment you leave home until you return, you’ll travel with someone who planned your itinerary, understands your expectations and remains personally committed to making every day memorable.</p></div>
   <div class="pg-me">
     ${ph(R,'rael','Rael Zieve smiling by the sea at dusk, harbour lights behind him','pg-rael')}
     <div class="pg-met"><p>If you’re looking for a truly personal African travel experience, I’d be honoured to share the journey with you and help create memories that will last a lifetime.</p>
@@ -84,6 +64,6 @@ const main=R=>`<div class="pg-track"><section class="pg-hero pg-air">
 </section>
 </div>
 
-${videos(R,'Our References','From thrilling adventures to relaxed luxury escapes.')}
-${reviews(R,'What Customers Say','Our Most Popular African experience, carefully selected for unforgettable journeys.')}`;
-export const build=outRoot=>page({path:'privately-guided/',title:'Private Guided African Safaris | Keep Travelling',desc:'Book a privately guided African safari with Keep Travelling. Enjoy personalized itineraries, expert guides, and unforgettable travel experiences.',og:'guide-og.jpg',ogAlt:'An orange front door that opens onto the African savanna',css:['guided.css'],js:['guided.js'],main},outRoot);
+${videos(R)}
+${reviews(R)}`;
+export const build=outRoot=>page({crumbs:[['Privately Guided','privately-guided/']],path:'privately-guided/',title:'Private Guided African Safaris | Keep Travelling',desc:'Book a privately guided African safari with Keep Travelling. Enjoy personalized itineraries, expert guides, and unforgettable travel experiences.',og:'guide-og.jpg',ogAlt:'An orange front door that opens onto the African savanna',css:['guided.css'],js:['guided.js'],main},outRoot);

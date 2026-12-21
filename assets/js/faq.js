@@ -65,3 +65,29 @@
   qs.forEach(d => d.classList.toggle('on', d === now)); y = spot(); car.style.setProperty('--y', y + 'px');
   addEventListener('hashchange', () => { const q = named(); if (q && q !== now) pick(q, true, false); if (q) show(q); }); new ResizeObserver(go).observe(list);
 })();
+
+// Still have a question? The short form under the list: every field must be filled, plus a small sum (a real captcha comes with the form service in WordPress).
+// DEMO: no mail server is connected yet. Put the real request inside send() and let it throw when it fails.
+(() => {
+  const form = document.querySelector('.fq-form'); if (!form) return;
+  const ok = document.querySelector('.fq-ok'), go = form.querySelector('[type=submit]'), capQ = form.querySelector('.cap-q');
+  const all = [...form.querySelectorAll('input,textarea')].filter(f => f.name !== 'website');
+  let capA = 7; const newSum = () => { const a = 2 + Math.floor(Math.random() * 8), b = 1 + Math.floor(Math.random() * 9); capA = a + b; capQ.textContent = `${a} + ${b}`; }; newSum();
+  const send = async data => { /* await fetch('…', { method: 'POST', body: data }) */ };
+  const fault = f => { const v = f.value.trim();
+    if (!v) return 'Please fill this in.';
+    if (f.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(v)) return 'Please check this email address.';
+    if (f.name === 'cap' && +v !== capA) return 'Please check the answer.';
+    return ''; };
+  const show = f => { const m = fault(f); document.getElementById('e-' + f.name).textContent = m; m ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return !m; };
+  all.forEach(f => { f.addEventListener('blur', () => f.value && show(f)); f.addEventListener('input', () => f.hasAttribute('aria-invalid') && show(f)); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (go.disabled) return;
+    const bad = all.filter(f => !show(f)); if (bad.length) return bad[0].focus();
+    if (form.elements.website.value) return; // filled only by bots
+    const name = form.elements.name.value.trim(); go.disabled = true;
+    try { await send(new FormData(form)); } catch { go.disabled = false; return; }
+    ok.querySelector('.fq-ty span').textContent = `, ${name}`; form.classList.add('gone'); ok.hidden = false; form.reset(); newSum(); go.disabled = false; ok.focus();
+  });
+  ok.querySelector('button').onclick = () => { ok.hidden = true; form.classList.remove('gone'); all[0].focus(); };
+})();

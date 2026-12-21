@@ -141,3 +141,12 @@ body:has(.pg-air) .top:not(.solid):not(.open) .wa{background:var(--ink);color:#f
 .pg-hero.pg-air .pg-rig::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(238,242,238,.82) 0%,rgba(238,242,238,.62) 26%,rgba(238,242,238,.28) 42%,rgba(238,242,238,0) 58%)}
 .pg-hero.pg-air h1{z-index:2;word-spacing:.14em}
 @media (max-width:760px){.pg-hero.pg-air .pg-rig::before{background:linear-gradient(180deg,rgba(238,242,238,.86) 0%,rgba(238,242,238,.66) 34%,rgba(238,242,238,.3) 48%,rgba(238,242,238,0) 62%)}}
+
+/* Round 2: four parts. The never-outsourced promise sits at the foot of the teal panel; breadcrumbs open the walk */
+.pg-walk>.crumbs{position:relative;z-index:2}
+.pg-4e{grid-column:1/8;margin-top:clamp(64px,6.400vw,104px);padding-top:clamp(28px,2.600vw,40px);border-top:1.5px solid rgba(23,23,27,.22)}
+.pg-walk .pg-4e h3{font-weight:600;font-size:clamp(26px,2.300vw,38px);line-height:1.1;letter-spacing:-.04em;margin:0 0 .7em;text-wrap:balance}
+.pg-4e p+p{margin-top:.8em!important}
+.pg-4a p+p,.pg-4b p+p{margin-top:1em!important}
+@media (max-width:1000px){.pg-4e{grid-column:1/-1}}
+@media (max-width:760px){.pg-4e{margin-top:64px}.pg-walk .pg-4e h3{font-size:26px}}

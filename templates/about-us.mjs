@@ -1,8 +1,8 @@
-// About Us: two chairs by the river, Julia's story, and the paperwork nobody sees.
+// About Us in six parts: the chairs, the work nobody sees, Julia (with her two photos), what clients say, how we plan with our partners, our goal and a hello.
 import {page,btn,videos,reviews} from './kit.mjs';
 // the seven papers on the desk. First numbers: size and middle of the sheet on a 1416 x 836 desk, then the same for an upright 366 x 640 desk, then how crooked it lies.
 // They end as one pile with its lower left corner at PILE.
-const PILE=[[650,770],[20,474]];
+const PILE=[[930,770],[20,474]];
 const papers=[
  ['mail','The countless emails.',[330,204,700,206],[170,106,92,262],-5,R=>`<img src="${R}assets/img/contact-stamp.webp" alt="" width="420" height="560"><svg class="ab-pm" viewBox="0 0 150 60" aria-hidden="true"><circle cx="118" cy="30" r="27"/><circle cx="118" cy="30" r="18"/><path d="M2 14c9-7 16-7 25 0s16 7 25 0 16-7 25 0 16 7 25 0M2 26c9-7 16-7 25 0s16 7 25 0 16-7 25 0 16 7 25 0M2 38c9-7 16-7 25 0s16 7 25 0 16-7 25 0 16 7 25 0"/></svg>`],
  ['map','The carefully planned routes.',[312,244,1190,212],[152,120,278,270],4,()=>`<svg viewBox="0 0 312 244" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M-5 190C40 176 58 214 104 196s52-58 96-60 60 40 118 12v60c-50 22-70-12-112-6s-58 54-104 60-70-18-107-6z"/><path class="c" d="M20-6c10 40 62 44 76 18S150-20 168 20s60 34 72 10 30-20 80-12M-6 60c34-12 58 20 98 8s48-22 84 2 62 8 84-10 40-8 56-4M-6 108c30-14 46 16 88 10s50-26 80-8"/><path class="r" d="M44 62c30-26 62 28 92 16s34-46 72-38 30 46 62 44"/><circle cx="44" cy="62" r="7"/><circle cx="136" cy="78" r="7"/><circle cx="208" cy="40" r="7"/><circle cx="270" cy="84" r="7"/></svg>`],
@@ -23,25 +23,21 @@ const main=R=>`<section class="ab-sit">
   <div class="ab-fr" aria-hidden="true"><div class="ab-rig"><img src="${R}assets/img/about-backs.webp" alt="" width="1440" height="222" fetchpriority="high"></div></div>
   <h2>Every unforgettable journey begins with someone you can trust</h2>
 </section>
-
-<section class="ab-mem">
-  <p>When people remember an African holiday years later, they usually talk about the sunrise over the Serengeti, the elephant that wandered past their lodge, the laughter around a campfire, or the quiet moment they watched the sun disappear behind the Zambezi River.</p>
-  ${print(R,'river-sunset',600,520,'The sun going down over the islands of the Zambezi River','')}
-</section>
+<!--crumbs-->
 
 <section class="ab-desk"><div class="ab-pin">
   <p class="ab-rare">What they rarely see is everything that happened before those moments became memories.</p>
   <div class="ab-top">
     <p class="ab-papers">${papers.map((p,n)=>paper(R,p,n)).join(' ')}</p>
-    ${print(R,'julia',1349,1166,'Julia Zieve smiling by the sea','ab-jz')}
   </div>
   <p class="ab-in">That is where Julia Zieve comes in.</p>
 </div></section>
 
 <section class="ab-who">
   <p class="ab-l">For many of our clients, Julia is the first person they speak to and the person they remember long after they return home. She has built her reputation not through flashy sales pitches, but through something much more valuable—earning people’s trust.</p>
-  <p>Over many years, Julia has planned luxury holidays, private safaris, family adventures, business travel, golf tours, beach escapes, and complex multi-country itineraries throughout Africa. Every journey is different, but her approach never changes. She listens carefully, asks the right questions, pays attention to the smallest details, and treats every trip as if it were her own.</p>
-  <p>Travel can become complicated very quickly. Flights change. Lodges fill unexpectedly. Connections don’t always work as planned. Families have different priorities. Business schedules shift. Sometimes the smallest change creates a chain reaction that affects an entire itinerary.</p>
+  <div class="ab-pair">${print(R,'julia',1349,1166,'Julia Zieve smiling by the sea','')}${print(R,'julia-evening',2048,1770,'Julia at a restaurant in the evening, smiling','')}</div>
+  <div class="ab-tx"><p>Over many years, Julia has planned luxury holidays, private safaris, family adventures, business travel, golf tours, beach escapes, and complex multi-country itineraries throughout Africa. Every journey is different, but her approach never changes. She listens carefully, asks the right questions, pays attention to the smallest details, and treats every trip as if it were her own.</p>
+  <p>Travel can become complicated very quickly. Flights change. Lodges fill unexpectedly. Connections don’t always work as planned. Families have different priorities. Business schedules shift. Sometimes the smallest change creates a chain reaction that affects an entire itinerary.</p></div>
 </section>
 
 <section class="ab-say">
@@ -49,7 +45,6 @@ const main=R=>`<section class="ab-sit">
 </section>
 
 <section class="ab-calm">
-  ${print(R,'julia-evening',2048,1770,'Julia at a restaurant in the evening, smiling','')}
   <p class="ab-l">Clients regularly describe her as calm under pressure, organised, responsive, reliable and reassuring. One traveller wrote that she <mark>“instils a calm feeling”</mark> because every detail is handled with care. Another described her service as <mark>“nothing short of a gold standard.”</mark> Those words are especially meaningful because they come from people who have experienced her dedication <em>first-hand.</em></p>
   <p>Many of our clients return year after year. Some have trusted Julia to plan their travels for more than a decade, while others have relied on her expertise for over twenty years. Relationships like these aren’t built through <em>marketing—they’re</em> built through consistency, honesty, and always being there when it matters most.</p>
 </section>
@@ -82,8 +77,8 @@ const main=R=>`<section class="ab-sit">
   ${btn('Contact Us',R+'contact-us/','btn-ink')}
 </section>
 
-${videos(R,'Our References','From thrilling adventures to relaxed luxury escapes.')}
+${videos(R)}
 
-${reviews(R,'What Customers Say','Our Most Popular African experience, carefully selected for unforgettable journeys.')}`;
+${reviews(R)}`;
 
-export const build=outRoot=>page({path:'about-us/',title:'Why Choose Keep Travelling Africa? Book Today',desc:'Discover why Keep Travelling Africa is trusted for tailor-made safaris, luxury holidays, expert travel planning, and unforgettable African adventures.',ogAlt:'Two safari chairs on a river bank at dawn',og:'about-og.jpg',ogAlt:'Two folding chairs facing an African river at sunset',css:['about.css'],js:['about.js'],main},outRoot);
+export const build=outRoot=>page({crumbs:[['About Us','about-us/']],path:'about-us/',title:'Why Choose Keep Travelling Africa? Book Today',desc:'Discover why Keep Travelling Africa is trusted for tailor-made safaris, luxury holidays, expert travel planning, and unforgettable African adventures.',ogAlt:'Two safari chairs on a river bank at dawn',og:'about-og.jpg',ogAlt:'Two folding chairs facing an African river at sunset',css:['about.css'],js:['about.js'],main},outRoot);

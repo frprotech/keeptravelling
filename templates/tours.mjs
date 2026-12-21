@@ -42,6 +42,7 @@ export function build(o,outRoot){
   <div class="t1-stub"><span class="t1-b" aria-hidden="true"><i data-l="${big.map(esc).join('&#10;')}"></i></span>
     <div class="t1-in">${o.price?`<p class="t1-pr">${price}</p>`:''}${hi.length?`<ul>${hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}${btn('Enquire Now',R+'contact-us/','btn-ink')}</div></div>
 </section>
+<!--crumbs-->
 
 <div class="t1-trip">
 ${tabs.length<2?'':`<nav class="t1-nav" aria-label="On this page"><div>${tabs.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('')}${btn('Enquire Now',R+'contact-us/')}</div></nav>`}
@@ -58,6 +59,6 @@ ${days.map(day).join('\n')}
 </section>`:''}
 ${maps.length?`<section class="t1-live sec" id="map"><h2>Interactive Map</h2><div class="t1-g${Math.min(maps.length,3)}">${maps.map((m,i)=>{const u=esc(m.replace(/ehbc=\w+/,'ehbc=1f6a69'));return`<div class="t1-frame" data-src="${u}" data-title="Interactive Map of ${esc(o.title)}${i?' '+(i+1):''}"><noscript><iframe src="${u}" title="Interactive Map of ${esc(o.title)}"></iframe></noscript></div>`}).join('')}</div></section>`:''}
 </div>
-${videos(R,'Our References','From thrilling adventures to relaxed luxury escapes.',o.showVideos)}
+${videos(R,undefined,undefined,o.showVideos)}
 ${reviews(R,undefined,undefined,o.showReviews)}`};
-  return page({path:`tours/${o.slug}/`,title:o.seo||o.title,desc:o.desc,og:o.og,ogAlt:o.title,css:['tour.css'],js:['tour.js'],active:'tours',main},outRoot)}
+  return page({crumbs:[['Tours','tours/'],[o.title,`tours/${o.slug}/`]],path:`tours/${o.slug}/`,title:o.seo||o.title,desc:o.desc,og:o.og,ogAlt:o.title,css:['tour.css'],js:['tour.js'],active:'tours',main},outRoot)}

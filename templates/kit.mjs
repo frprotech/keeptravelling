@@ -13,6 +13,12 @@ export const icon={out:ic('M7 17L17 7M8.500 7H17v8.500'),prev:ic('M19 12H5M11 6l
 export const btn=(label,href,cls='')=>`<a class="btn${cls?' '+cls:''}" href="${href}"><span>${esc(label)}</span><i>${icon.out}</i></a>`;
 export const arw=(dir,label)=>`<button class="arw" type="button" data-dir="${dir}" aria-label="${esc(label)}">${dir<0?icon.prev:icon.next}</button>`;
 export const videos=(R,h='Video References',p='Happy clients talk about their Keep Travelling experience',show=true)=>show===false?'':fill(part('videos'),{R,H:esc(h),P:esc(p)});
+// Breadcrumbs: trail is [['Tours','tours/'],['12 Nights Botswana']], the last one is the page itself. Home comes first by itself.
+// nav goes after the page's hero (where the template writes <!--crumbs-->), ld goes in the head for Google.
+export const crumbs=(R,trail)=>{const all=[['Home','']].concat(trail);
+  const nav=`<nav class="crumbs" aria-label="Breadcrumb"><ol>${all.map(([n,h],i)=>i<all.length-1?`<li><a href="${R}${h}">${esc(n)}</a></li>`:`<li><span aria-current="page">${esc(n)}</span></li>`).join('')}</ol></nav>`;
+  const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:all.map(([n,h],i)=>({'@type':'ListItem',position:i+1,name:n,...(i<all.length-1||h!==undefined?{item:SITE+(h??'')}:{})}))})}</script>`;
+  return{nav,ld}};
 export const reviews=(R,h='Written References',p='Traceable references to know that you are dealing with a 100% reputable company',show=true)=>show===false?'':fill(part('reviews'),{R,H:esc(h),P:esc(p)});
 /* page({path:'tours/12-nights-botswana/',title,desc,og:'og-x.jpg',ogAlt,css:['tour.css'],js:['tour.js'],main:R=>'...',active:'tours'}) writes <path>index.html */
 export function page(o,outRoot=ROOT){
@@ -44,13 +50,14 @@ export function page(o,outRoot=ROOT){
 <meta property="og:image:alt" content="${esc(o.ogAlt||o.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${R}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+${o.crumbs?crumbs(R,o.crumbs).ld:''}
 ${['style.css','tours.css','destinations.css',...(o.css||[])].map(c=>`<link rel="stylesheet" href="${R}assets/css/${c}">`).join('\n')}
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 ${head}
 <main id="content">
-${o.main(R)}
+${o.crumbs?o.main(R).replace('<!--crumbs-->',crumbs(R,o.crumbs).nav):o.main(R)}
 </main>
 
 ${foot}

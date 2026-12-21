@@ -324,3 +324,13 @@ p{text-wrap:pretty}
 }
 @media (hover:none){.tour:hover img,.vid:hover img,.prop:hover img,.post:hover img{transform:none}.reel{cursor:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Breadcrumbs: one quiet line under each page's hero */
+.crumbs{padding:20px var(--pad) 0;font-size:14px;line-height:1.4;color:var(--soft)}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;min-width:0}
+.crumbs li+li::before{content:"";width:5px;height:5px;margin:0 12px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.55}
+.crumbs a{color:var(--soft);padding:12px 0;transition:color .3s}
+.crumbs a:hover{color:var(--orange)}
+.crumbs span{color:var(--ink);font-weight:560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(560px,60vw)}
+.p1-h .crumbs,.ep-t .crumbs{padding:0 0 10px}

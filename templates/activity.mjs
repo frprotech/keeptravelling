@@ -52,6 +52,7 @@ export function build(it,outRoot){
   <h1 class="a1-w">${esc(W)}</h1>${P.length>1?`
   <div class="a1-go">${arw(-1,'Previous photo')}${arw(1,'Next photo')}</div>`:''}
 </section>
+<!--crumbs-->
 ${lead?`
 <section class="a1-in">
   <p class="a1-lead">${lead}</p>
@@ -63,4 +64,4 @@ ${plan.join('\n')}
 ${videos(R,it.videos?.h,it.videos?.p,it.showVideos)}
 
 ${reviews(R,it.reviews?.h,it.reviews?.p,it.showReviews)}`};
-  return page({path:`activity/${it.slug}/`,title:it.title,desc:it.desc,og:it.og||'og-activity.jpg',ogAlt:it.ogAlt,css:['act.css'],js:['act.js'],active:'activity',main},outRoot)}
+  return page({crumbs:[['Activities','activity/'],[it.name||it.title,`activity/${it.slug}/`]],path:`activity/${it.slug}/`,title:it.title,desc:it.desc,og:it.og||'og-activity.jpg',ogAlt:it.ogAlt,css:['act.css'],js:['act.js'],active:'activity',main},outRoot)}

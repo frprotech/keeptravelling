@@ -10,5 +10,5 @@ for(const kind of ['tours','destinations','activity','blog','podcast']){
   const {build}=await import(t);
   for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){const slug=f.slice(0,-5);if(want&&want!==kind&&want!==`${kind}/${slug}`)continue;
     console.log(build({slug,...JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'))},out))}}
-for(const n of ['about-us','faqs','privately-guided','prize-draw']){const t=path.join(here,n+'.mjs');if(fs.existsSync(t)&&(!want||want===n))console.log((await import(t)).build(out))}
+for(const n of ['about-us','faqs','privately-guided']){const t=path.join(here,n+'.mjs');if(fs.existsSync(t)&&(!want||want===n))console.log((await import(t)).build(out))}
 const {sync}=await import(path.join(here,'sync-header.mjs'));if(!want)sync(out);

@@ -47,7 +47,8 @@ export function build(it,outRoot){
     </svg>
     <h1>${two.map(esc).join('<br>')}</h1>
   </div>
-</section>`;
+</section>
+<!--crumbs-->`;
     const nav=`<nav class="d1-nav" aria-label="On this page"><div>${tabs.map((t,i)=>i===1&&!it.tours?.length?'':`<a href="#${['overview','tour','activities'][i]}">${esc(t)}</a>`).join('')}${btn('Enquire Now',u)}</div></nav>`;
 
     // the text box: what stands before the first heading, the chapters, the questions
@@ -78,4 +79,4 @@ export function build(it,outRoot){
   <div class="d1-acts${ac.length?' d1-has':''}" id="activities"><h2>${esc(tabs[2])}</h2>${ac.length?`<ul>${ac.map(a=>`<li class="rv"><a href="${to(R,a.href)}">${img(R,a.photo)}<h3>${esc(a.name)}</h3>${a.text?`<p>${esc(a.text)}</p>`:''}</a></li>`).join('')}</ul>`:`<p>${esc(it.noActivities||'No activities found.')}</p>`}</div>
 </section>`;
     return`<div class="d1">\n${[hero,nav,over,chap,call,faq,trips].filter(Boolean).join('\n\n')}\n</div>\n\n${[videos(R,undefined,undefined,it.showVideos),reviews(R,undefined,undefined,it.showReviews)].filter(Boolean).join('\n\n')}`};
-  return page({path:`destinations/${it.slug}/`,title:it.title,desc:it.desc,og:it.og,ogAlt:it.ogAlt,css:['destination.css'],js:['destination.js'],active:'destinations',main},outRoot)}
+  return page({crumbs:[['Destinations','destinations/'],[it.name||it.title,`destinations/${it.slug}/`]],path:`destinations/${it.slug}/`,title:it.title,desc:it.desc,og:it.og,ogAlt:it.ogAlt,css:['destination.css'],js:['destination.js'],active:'destinations',main},outRoot)}

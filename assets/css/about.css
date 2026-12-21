@@ -141,3 +141,16 @@
   .ab-goal{padding-top:96px;padding-bottom:92px}.ab-big{font-size:14.200vw}.ab-sm{margin-top:36px}.ab-goal .ab-xl{margin-top:60px}
   .ab-end{padding:44px 20px 34px}.ab-end .ab-ph{width:82%;margin:0 0 40px}.ab-wel{margin:60px 0 30px;font-size:11.700vw}
 }
+
+/* Round 2: Julia's two photos sit in her own part, the quote and the client words read as one part */
+.ab-pair{grid-column:1/6;position:relative;align-self:start;padding-top:8px}
+.ab-pair .ab-ph{--t:-3deg;width:74%;max-width:400px}
+.ab-pair .ab-ph+.ab-ph{--t:3deg;width:64%;max-width:350px;margin:-20% 0 0 auto;position:relative}
+.ab-tx{grid-column:7/13;align-self:center}
+.ab-tx p+p{margin-top:1.200em}
+.ab-say{margin-bottom:clamp(44px,4.600vw,76px)}
+.ab-calm{align-items:end}
+.ab-calm .ab-l{grid-column:1/8;align-self:start}
+.ab-calm p:not(.ab-l){grid-column:8/13}
+@media (max-width:1000px) and (min-width:701px){.ab-pair{grid-column:1/6}.ab-tx{grid-column:6/13}.ab-calm .ab-l,.ab-calm p:not(.ab-l){grid-column:1/13}}
+@media (max-width:700px){.ab-pair{margin:40px 0 0}.ab-pair .ab-ph{width:76%}.ab-pair .ab-ph+.ab-ph{width:64%}.ab-tx{margin-top:44px}.ab-say{margin-bottom:40px}}

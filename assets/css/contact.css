@@ -69,3 +69,11 @@
   .c-go{flex-wrap:wrap;padding-top:10px;gap:14px}
 }
 @media (max-width:430px){.c-in{grid-template-columns:minmax(0,1fr)}.er{white-space:normal}}
+
+/* the line and the paragraph read as one block, the line first, then the paragraph under it */
+@media (min-width:701px){.m-t{display:block;width:min(100%,560px,var(--cx) - var(--u)*188 - var(--pad) + var(--in))}.m-tag{margin-bottom:12px;max-width:none}.m-t p:not(.m-tag){max-width:34em}}
+/* security check sits beside the Submit button; the empty trap field is off screen */
+.cap .cap-q{color:var(--ink);font-weight:640;white-space:nowrap}
+.cap+.hp+.c-go{grid-column:auto;align-self:end;justify-content:flex-end;padding:0 0 18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:430px){.cap+.hp+.c-go{grid-column:1/-1;justify-content:flex-start;padding:6px 0 0}}

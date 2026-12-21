@@ -21,7 +21,7 @@ export function build(d,outRoot){
   <div class="ep-top">
     <figure class="ep-cov"><img src="${R}${d.cover}" alt="${esc(d.title)}, cover art of Keep Travelling: Your African Story" width="480" height="480" fetchpriority="high"></figure>
     <div class="ep-t">
-      <a class="ep-back" href="../#list">${icon.prev}<span>All Episodes</span></a>
+      <!--crumbs-->
       <p class="ep-n">${label}</p>
       <h1>${esc(d.title)}</h1>
       <p class="meta"><span>${esc(d.date)}</span> <span>${time(d.duration)}</span></p>
@@ -40,4 +40,4 @@ ${apps(R)}
 ${videos(R,undefined,undefined,d.showVideos)}
 
 ${reviews(R,undefined,undefined,d.showReviews)}`;
-  return page({path:`podcast/${d.slug}/`,title:`${label}: ${d.title} | Keep Travelling Podcast`,desc:`${label} of Keep Travelling: Your African Story. ${d.title}.`,og:'og-podcast.jpg',ogAlt:d.title,css:['podcast.css','episode.css'],js:['episode.js'],active:'podcast',main},outRoot)}
+  return page({crumbs:[['Podcast','podcast/'],[label,`podcast/${d.slug}/`]],path:`podcast/${d.slug}/`,title:`${label}: ${d.title} | Keep Travelling Podcast`,desc:`${label} of Keep Travelling: Your African Story. ${d.title}.`,og:'og-podcast.jpg',ogAlt:d.title,css:['podcast.css','episode.css'],js:['episode.js'],active:'podcast',main},outRoot)}
