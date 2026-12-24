@@ -59,7 +59,7 @@
 .t-n{position:absolute;left:0;right:0;top:0;aspect-ratio:1/1.060;display:flex;align-items:flex-end;gap:14px;padding:0 22px 24px;color:#fff;pointer-events:none;font-size:clamp(20px,1.650vw,25px);line-height:1.080;letter-spacing:-.035em;font-weight:560;text-wrap:balance}
 .trip.w .t-n{aspect-ratio:16/9.300;padding:0 30px 30px;gap:20px;font-size:clamp(26px,2.500vw,38px)}
 .t-n b{flex:none;font-size:clamp(96px,9.200vw,140px);font-weight:680;font-stretch:112%;line-height:.735;height:.735em;letter-spacing:-.058em;margin-left:-.04em;transition:transform .6s var(--ease)}.trip.w .t-n b{font-size:clamp(130px,14.500vw,224px)}
-.t-n span{margin-bottom:-.12em;max-width:11em}
+.t-n span{margin-bottom:-.12em;max-width:11em}.t-n small{display:block;margin-top:.25em;font-size:.72em;line-height:1.2;letter-spacing:-.02em}
 .t-b{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 6px 0;line-height:1.4}.t-d{color:var(--soft);font-size:16px;text-wrap:pretty}.t-p{flex:none;font-weight:600;font-size:17px;letter-spacing:-.02em}
 @media (hover:hover){.trip:hover img{transform:scale(1.050)}.trip:hover .t-n b{transform:translateY(-6px)}.trip:hover .t-p{color:#b8440a}}
 .trip:focus-visible{border-radius:24px}

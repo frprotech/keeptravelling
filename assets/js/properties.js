@@ -21,7 +21,7 @@
   $$('.hang,.over').forEach(x => seen.observe(x));
 
   // one list, reached by a key on the wall or by the menus
-  const form = $('.pick'), chips = $$('.chips .chip'), title = $('.pk-t'), sel = new Set(), sort = form.sort, wall = $('.wall'), box = $('.shots'), stays = $$('.stay'), pages = $('.pages'), peg = $('.peg'), hook = $('button', peg), said = $('[role=status]'), list = $('#list');
+  const form = $('.pick'), chips = $$('.chips .chip'), title = $('.pk-t'), sel = new Set(), sort = form.sort, wall = $('.wall'), box = $('.shots'), stays = $$('.stay'), pages = $('.pages'), peg = $('.peg'), said = $('[role=status]'), list = $('#list');
   const name = s => $('h2', s).textContent; let page = 0;
 
   // break the photographs into lines so that every line ends flush and none is cropped much
@@ -34,14 +34,24 @@
   };
 
   const draw = () => {
-    const cs = [...sel], c = cs.length === 1 ? cs[0] : '', dir = sort.value === 'za' ? -1 : 1, all = stays.filter(s => !cs.length || s.dataset.c.split(' ').some(x => sel.has(x))).sort((a, b) => dir * name(a).localeCompare(name(b), 'en'));
+    const cs = [...sel], dir = sort.value === 'za' ? -1 : 1, all = stays.filter(s => !cs.length || s.dataset.c.split(' ').some(x => sel.has(x))).sort((a, b) => dir * name(a).localeCompare(name(b), 'en'));
     const end = Math.max(0, Math.ceil(all.length / PER) - 1); page = Math.max(0, Math.min(page, end));
     stays.forEach(s => s.hidden = true); all.slice(page * PER, page * PER + PER).forEach(s => { s.hidden = false; box.append(s); });
     pages.hidden = !end; $$('button', pages).forEach((b, i) => { b.hidden = i > end; b.classList.toggle('on', i === page); i === page ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-    // the chosen key leaves the wall and hangs beside its properties
-    const key = keys.find(k => k.dataset.c === c); keys.forEach(k => k.parentNode.classList.toggle('gone', k === key));
-    if (key && hook.dataset.c !== c) { hook.className = 'key up'; hook.innerHTML = key.innerHTML; hook.style.cssText = key.style.cssText; hook.style.removeProperty('--a'); hook.toggleAttribute('data-k', 'k' in key.dataset); hung.delete(hook); push(hook, 120); } hook.dataset.c = c;
-    peg.hidden = !key; wall.classList.toggle('has', !!key); wall.hidden = !all.length; lay();
+    // every chosen key leaves the wall and hangs beside its properties; a click on it hangs it back
+    const held = keys.filter(k => sel.has(k.dataset.c)); keys.forEach(k => k.parentNode.classList.toggle('gone', held.includes(k)));
+    $$('li', peg).forEach(li => { if (!sel.has(li.dataset.c)) li.remove(); });
+    held.forEach(k => {
+      let li = $(`li[data-c="${k.dataset.c}"]`, peg);
+      if (!li) {
+        li = document.createElement('li'); li.dataset.c = k.dataset.c; const h = document.createElement('button'); h.type = 'button'; h.className = 'key up'; h.innerHTML = k.innerHTML; h.style.cssText = k.style.cssText; h.style.removeProperty('--a'); h.toggleAttribute('data-k', 'k' in k.dataset); h.setAttribute('data-sw', ''); h.setAttribute('aria-label', 'Remove ' + $('b', k).textContent);
+        h.onclick = () => { sel.delete(k.dataset.c); page = 0; draw(); chips.find(b => b.dataset.c === k.dataset.c)?.focus({ preventScroll: true }); push(k, 90); };
+        li.append(h, k.parentNode.querySelector('.hook').cloneNode(true)); push(h, 120);
+      }
+      peg.append(li);
+    });
+    peg.dataset.n = held.length > 4 ? 'many' : held.length > 2 ? 'four' : held.length;
+    peg.hidden = !held.length; wall.classList.toggle('has', !!held.length); wall.hidden = !all.length; lay();
     const label = cs.length ? chips.filter(b => sel.has(b.dataset.c)).map(b => b.textContent).join(' & ') : chips[0].textContent;
     title.textContent = label; chips.forEach(b => b.setAttribute('aria-pressed', b.dataset.c ? sel.has(b.dataset.c) : !cs.length));
     said.textContent = label + ': ' + all.slice(page * PER, page * PER + PER).map(name).join(', ');
@@ -50,7 +60,6 @@
   };
   const rise = () => scrollTo({ top: list.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(list).paddingTop) - 96, behavior: calm ? 'auto' : 'smooth' });
   keys.forEach(k => k.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); sel.clear(); sel.add(k.dataset.c); page = 0; draw(); rise(); chips.find(b => b.dataset.c === k.dataset.c)?.focus({ preventScroll: true }); }));
-  hook.addEventListener('click', () => { const c = hook.dataset.c; sel.clear(); page = 0; draw(); rise(); chips[0].focus({ preventScroll: true }); push(keys.find(k => k.dataset.c === c), 90); });
   sort.addEventListener('change', () => { page = 0; draw(); });
   // country chips: pick one, two or more; All destinations clears them
   chips.forEach(b => b.addEventListener('click', () => { const v = b.dataset.c; if (!v) sel.clear(); else sel.has(v) ? sel.delete(v) : sel.add(v); page = 0; draw(); }));

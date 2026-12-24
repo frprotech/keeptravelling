@@ -32,7 +32,7 @@ export function build(o,outRoot){
     const stories=[],sheets=[];parts(text(o.overview,R),2).forEach(p=>{const[a,...b]=p.body.split(/(?=<h3\b)/),own=/^<h3/.test(a)?'':a;if(p.head||own)stories.push({head:p.head,body:own});sheets.push(...parts((own?b:[a,...b]).join(''),3).filter(x=>x.head))});
     const no=sheets.filter(x=>out(x.head)),yes=sheets.filter(x=>!out(x.head)),days=parts(text(o.itinerary,R),3);
     const tabs=[['overview','Overview',stories.length],['itinerary','Itinerary',days.length],['map','Interactive Map',maps.length]].filter(t=>t[2]);
-    const story=x=>{const[i,t]=photo(x.body);return`  <article${i?'':' class="t1-txt"'}>${x.head?`<h2${x.head.length>55?' class="t1-lg"':''}>${esc(x.head)}</h2>`:''}<div class="t1-p">${t}</div>${i}</article>`};
+    const story=x=>{const[i,t]=photo(x.body),mid=i&&+(/width="(\d+)"/.exec(i)?.[1]||0)<1400;return`  <article${i?mid?' class="t1-mid"':'':' class="t1-txt"'}>${x.head?`<h2${x.head.length>55?' class="t1-lg"':''}>${esc(x.head)}</h2>`:''}<div class="t1-p">${t}</div>${i}</article>`};
     const day=x=>{const m=/^(Days?)\s*([\d][\d\s–-]*?)\s*(:|$)\s*(.*)$/i.exec(x.head),n=m?m[2].replace(/\s*[–-]\s*/,'-'):'';
       return`<li class="t1-day"><h3>${m?`<span class="t1-d">${esc(m[1])} <b>${esc(n)}</b>${m[3]&&m[4]?'<span class="sr">:</span>':''}</span>`:''}${!m||m[4]?` <span class="t1-t">${esc(m?m[4]:x.head)}</span>`:''}</h3><div class="t1-do">${x.body}</div></li>`};
     return`

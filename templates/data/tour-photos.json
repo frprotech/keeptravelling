@@ -1,0 +1,812 @@
+{
+ "10-nights-zambia": [
+  {
+   "src": "assets/site/tours/10-nights-zambia/pool.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Swimming pool under the trees at Sungani Lodge, Zambia",
+   "from": "https://www.wildsunsets.travel/sungani-lodge-zambia/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zambia/river.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "River and forest from above near Sungani Lodge, Zambia",
+   "from": "https://www.wildsunsets.travel/sungani-lodge-zambia/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zambia/anabezi-evening.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Anabezi Luxury Tented Camp lit up beside the water at dusk",
+   "from": "https://www.wildsunsets.travel/anabezi-luxury-tented-camp-zambia/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zambia/tongabezi-sunset.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Boat on the river at sunset near Tongabezi Lodge, Zambia",
+   "from": "https://www.wildsunsets.travel/tongabezi-lodge-zambia/"
+  }
+ ],
+ "10-nights-zanzibar": [
+  {
+   "src": "assets/site/tours/10-nights-zanzibar/gold-pool.webp",
+   "w": 1024,
+   "h": 681,
+   "alt": "Pool and beach at Gold Zanzibar Beach House and Spa",
+   "from": "https://www.wildsunsets.travel/gold-zanzibar-beach-house-spa-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zanzibar/beach.webp",
+   "w": 1024,
+   "h": 767,
+   "alt": "White beach and blue sea at Gold Zanzibar from above",
+   "from": "https://www.wildsunsets.travel/gold-zanzibar-beach-house-spa-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zanzibar/sandies-table.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Beachfront table under a thatched roof at Sandies Baobab, Zanzibar",
+   "from": "https://www.wildsunsets.travel/sandies-baobab-zanzibar/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zanzibar/sea.webp",
+   "w": 1012,
+   "h": 768,
+   "alt": "Two people in the clear sea near Sandies Baobab, Zanzibar",
+   "from": "https://www.wildsunsets.travel/sandies-baobab-zanzibar/"
+  }
+ ],
+ "10-nights-zimbabwe": [
+  {
+   "src": "assets/site/tours/10-nights-zimbabwe/ilala-pool.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Swimming pool at Ilala Lodge, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/ilala-lodge-zimbabwe/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zimbabwe/matusadona-deck.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Guests on the deck of the MV Matusadona at sunset",
+   "from": "https://www.wildsunsets.travel/mv-matusadona-zimbabwe/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zimbabwe/elephants.webp",
+   "w": 1024,
+   "h": 518,
+   "alt": "Elephants and a safari vehicle at The Hide, Hwange",
+   "from": "https://www.wildsunsets.travel/the-hide-hwange/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-zimbabwe/hide-fire.webp",
+   "w": 1024,
+   "h": 664,
+   "alt": "Campfire at The Hide, Hwange",
+   "from": "https://www.wildsunsets.travel/the-hide-hwange/"
+  }
+ ],
+ "11-days-zambia": [
+  {
+   "src": "assets/site/tours/11-days-zambia/puku-ridge-evening.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Dinner tables under a tree at Puku Ridge, Zambia",
+   "from": "https://www.wildsunsets.travel/puku-ridge-zambia/"
+  },
+  {
+   "src": "assets/site/tours/11-days-zambia/puku-ridge-elephant.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Elephant beside Puku Ridge, Zambia",
+   "from": "https://www.wildsunsets.travel/puku-ridge-zambia/"
+  },
+  {
+   "src": "assets/site/tours/11-days-zambia/lolebezi-deck.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Riverside deck at Lolebezi, Zambia, at sunset",
+   "from": "https://www.wildsunsets.travel/lolebezi-zambia/"
+  },
+  {
+   "src": "assets/site/tours/11-days-zambia/thorntree-table.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Riverside table at Thorntree River Lodge, Zambia",
+   "from": "https://www.wildsunsets.travel/thorntree-river-lodge-zambia/"
+  }
+ ],
+ "11-nights-mozambique": [
+  {
+   "src": "assets/site/tours/11-nights-mozambique/anantara-deck.webp",
+   "w": 647,
+   "h": 432,
+   "alt": "Beach deck at Anantara Bazaruto, Mozambique",
+   "from": "https://www.wildsunsets.travel/anantara-bazaruto-resort-mozambique/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-mozambique/azura-beach.webp",
+   "w": 648,
+   "h": 432,
+   "alt": "Beach lounge at Azura Benguerra Island, Mozambique",
+   "from": "https://www.wildsunsets.travel/azura-benguerra-island-mozambique/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-mozambique/azura-pool.webp",
+   "w": 648,
+   "h": 432,
+   "alt": "Pool at Azura Benguerra Island, Mozambique",
+   "from": "https://www.wildsunsets.travel/azura-benguerra-island-mozambique/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-mozambique/muzimu-deck.webp",
+   "w": 768,
+   "h": 432,
+   "alt": "Room and deck at Muzimu Lodge, Mozambique",
+   "from": "https://www.wildsunsets.travel/muzimu-lodge-mozambique/"
+  }
+ ],
+ "11-nights-south-africa": [
+  {
+   "src": "assets/site/tours/11-nights-south-africa/oubaai-evening.webp",
+   "w": 841,
+   "h": 473,
+   "alt": "Oubaai Hotel Golf and Spa in George at dusk",
+   "from": "https://www.wildsunsets.travel/oubaai-hotel-golf-spa-george/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-south-africa/pinnacle-point.webp",
+   "w": 1024,
+   "h": 681,
+   "alt": "Clifftop golf at Pinnacle Point on the Garden Route",
+   "from": "https://www.wildsunsets.travel/pinnacle-point-golf-estate-garden-route/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-south-africa/fancourt.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Golf course and lake at Fancourt, South Africa",
+   "from": "https://www.wildsunsets.travel/fancourt-hotel-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-south-africa/pezula-terrace.webp",
+   "w": 900,
+   "h": 533,
+   "alt": "Terrace at Pezula Nature Retreat, Knysna, at dusk",
+   "from": "https://www.wildsunsets.travel/pezula-nature-retreat-knysna/"
+  }
+ ],
+ "11-nights-uganda": [
+  {
+   "src": "assets/site/tours/11-nights-uganda/clouds-view.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Two guests look out over the mountains at Clouds Mountain Gorilla Lodge, Uganda",
+   "from": "https://www.wildsunsets.travel/clouds-mountain-gorilla-forest-lodge-uganda/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-uganda/ishasha-river.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Riverside seats at Ishasha Wilderness Camp, Uganda",
+   "from": "https://www.wildsunsets.travel/ishasha-wilderness-camp-uganda/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-uganda/nile-pool.webp",
+   "w": 1024,
+   "h": 632,
+   "alt": "Pool at Nile Safari Lodge, Uganda, at dusk",
+   "from": "https://www.wildsunsets.travel/nile-safari-lodge-uganda/"
+  },
+  {
+   "src": "assets/site/tours/11-nights-uganda/fish-eagle.webp",
+   "w": 1600,
+   "h": 896,
+   "alt": "Fish eagle over the water in Uganda",
+   "from": "https://www.wildsunsets.travel/entebbe-forest-lodge-uganda/"
+  }
+ ],
+ "12-nights-kenya": [
+  {
+   "src": "assets/site/tours/12-nights-kenya/hemingways-pool.webp",
+   "w": 1024,
+   "h": 634,
+   "alt": "Swimming pool at Hemingways Nairobi, Kenya",
+   "from": "https://www.wildsunsets.travel/hemingways-nairobi-kenya/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-kenya/mara-fire.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Fire pit at JW Marriott Masai Mara Lodge, Kenya",
+   "from": "https://www.wildsunsets.travel/jw-marriott-masai-mara-lodge-kenya/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-kenya/ol-lentille-terrace.webp",
+   "w": 1024,
+   "h": 626,
+   "alt": "Terrace at Ol Lentille, Kenya",
+   "from": "https://www.wildsunsets.travel/ol-lentille-kenya/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-kenya/alfajiri-lounge.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Open lounge above the sea at Alfajiri Villas, Kenya",
+   "from": "https://www.wildsunsets.travel/alfajiri-villas-kenya/"
+  }
+ ],
+ "12-nights-namibia": [
+  {
+   "src": "assets/site/tours/12-nights-namibia/meerkats.webp",
+   "w": 1024,
+   "h": 576,
+   "alt": "Meerkats at Bagatelle Kalahari Game Ranch, Namibia",
+   "from": "https://www.wildsunsets.travel/bagatelle-kalahari-game-ranch-namibia/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-namibia/namib-pool.webp",
+   "w": 1000,
+   "h": 563,
+   "alt": "Guest at the pool of Namib Outpost, Namibia, at sunset",
+   "from": "https://www.wildsunsets.travel/namib-outpost-namibia/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-namibia/swakopmund-pool.webp",
+   "w": 950,
+   "h": 400,
+   "alt": "Pool and palms at the Swakopmund Hotel, Namibia",
+   "from": "https://www.wildsunsets.travel/swakopmund-hotel-namibia/"
+  },
+  {
+   "src": "assets/site/tours/12-nights-namibia/omaanda-pool.webp",
+   "w": 850,
+   "h": 567,
+   "alt": "Pool at Zannier Hotels Omaanda, Namibia",
+   "from": "https://www.wildsunsets.travel/zannier-hotels-omaanda-namibia/"
+  }
+ ],
+ "13-nights-south-africa": [
+  {
+   "src": "assets/site/tours/13-nights-south-africa/malamala-deck.webp",
+   "w": 981,
+   "h": 613,
+   "alt": "Deck at MalaMala Sable Camp, South Africa",
+   "from": "https://www.wildsunsets.travel/malamala-sable-camp-kruger-national-park/"
+  },
+  {
+   "src": "assets/site/tours/13-nights-south-africa/leopard-creek.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Antelope on the course at Leopard Creek, South Africa",
+   "from": "https://www.wildsunsets.travel/leopard-creek-country-club/"
+  },
+  {
+   "src": "assets/site/tours/13-nights-south-africa/boulders-penguins.webp",
+   "w": 1024,
+   "h": 720,
+   "alt": "Penguins on Boulders Beach, Cape Town",
+   "from": "https://www.wildsunsets.travel/boulders-beach-cape-town/"
+  },
+  {
+   "src": "assets/site/tours/13-nights-south-africa/chapmans-peak.webp",
+   "w": 1024,
+   "h": 512,
+   "alt": "View over the bay from Chapman’s Peak, Cape Town",
+   "from": "https://www.wildsunsets.travel/chapmans-peak-cape-town/"
+  }
+ ],
+ "14-nights-5-luxury-mauritius": [
+  {
+   "src": "assets/site/tours/14-nights-5-luxury-mauritius/paradis-aerial.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Le Morne and the lagoon at Paradis, Mauritius, from above",
+   "from": "https://www.wildsunsets.travel/paradis-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-5-luxury-mauritius/paradis-beach.webp",
+   "w": 1024,
+   "h": 576,
+   "alt": "Beach chairs under a parasol at Paradis, Mauritius",
+   "from": "https://www.wildsunsets.travel/paradis-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-5-luxury-mauritius/trou-aux-biches-beach.webp",
+   "w": 1024,
+   "h": 575,
+   "alt": "The long beach at Trou aux Biches, Mauritius, from above",
+   "from": "https://www.wildsunsets.travel/trou-aux-biches-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-5-luxury-mauritius/trou-aux-biches-pool.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Pool and palms at Trou aux Biches, Mauritius",
+   "from": "https://www.wildsunsets.travel/trou-aux-biches-mauritius/"
+  }
+ ],
+ "21-nights-5-luxury-mauritius": [
+  {
+   "src": "assets/site/tours/21-nights-5-luxury-mauritius/belle-mare-pool.webp",
+   "w": 720,
+   "h": 480,
+   "alt": "Pool and palms at Constance Belle Mare Plage, Mauritius",
+   "from": "https://www.wildsunsets.travel/constance-belle-mare-plage-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/21-nights-5-luxury-mauritius/le-meridien-beach.webp",
+   "w": 720,
+   "h": 480,
+   "alt": "Le Meridien Ile Maurice, Mauritius, from the sea",
+   "from": "https://www.wildsunsets.travel/le-meridien-ile-maurice-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/21-nights-5-luxury-mauritius/le-meridien-terrace.webp",
+   "w": 720,
+   "h": 480,
+   "alt": "Garden terrace by the sea at Le Meridien Ile Maurice, Mauritius",
+   "from": "https://www.wildsunsets.travel/le-meridien-ile-maurice-mauritius/"
+  },
+  {
+   "src": "assets/site/tours/21-nights-5-luxury-mauritius/westin-aerial.webp",
+   "w": 720,
+   "h": 480,
+   "alt": "Pool and shore at The Westin Turtle Bay, Mauritius, from above",
+   "from": "https://www.wildsunsets.travel/the-westin-mauritius-turtle-bay-mauritius/"
+  }
+ ],
+ "5-nights-uganda-rwanda": [
+  {
+   "src": "assets/site/tours/5-nights-uganda-rwanda/gahinga-view.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Volcano view from the terrace of Mount Gahinga Lodge, Uganda",
+   "from": "https://www.wildsunsets.travel/mount-gahinga-lodge-uganda/"
+  },
+  {
+   "src": "assets/site/tours/5-nights-uganda-rwanda/retreat-pool.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Pool at The Retreat by Heaven, Rwanda",
+   "from": "https://www.wildsunsets.travel/the-retreat-by-heaven-rwanda/"
+  },
+  {
+   "src": "assets/site/tours/5-nights-uganda-rwanda/gahinga-dancers.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Local dancers near Mount Gahinga Lodge, Uganda",
+   "from": "https://www.wildsunsets.travel/mount-gahinga-lodge-uganda/"
+  },
+  {
+   "src": "assets/site/tours/5-nights-uganda-rwanda/retreat-evening.webp",
+   "w": 1024,
+   "h": 670,
+   "alt": "The Retreat by Heaven, Rwanda, in the evening",
+   "from": "https://www.wildsunsets.travel/the-retreat-by-heaven-rwanda/"
+  }
+ ],
+ "6-nights-tanzania": [
+  {
+   "src": "assets/site/tours/6-nights-tanzania/thanda-dhow.webp",
+   "w": 1000,
+   "h": 562,
+   "alt": "Dhow on the water in front of Thanda Island, Tanzania",
+   "from": "https://www.wildsunsets.travel/thanda-island-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania/thanda-house.webp",
+   "w": 1000,
+   "h": 667,
+   "alt": "Thatched beach house on Thanda Island, Tanzania",
+   "from": "https://www.wildsunsets.travel/thanda-island-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania/whale-shark.webp",
+   "w": 1000,
+   "h": 375,
+   "alt": "Diver and whale shark near Thanda Island, Tanzania",
+   "from": "https://www.wildsunsets.travel/thanda-island-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania/thanda-evening.webp",
+   "w": 1000,
+   "h": 667,
+   "alt": "The villa and pool on Thanda Island, Tanzania, in the evening",
+   "from": "https://www.wildsunsets.travel/thanda-island-tanzania/"
+  }
+ ],
+ "6-nights-tanzania-rwanda": [
+  {
+   "src": "assets/site/tours/6-nights-tanzania-rwanda/migration-camp-pool.webp",
+   "w": 1024,
+   "h": 685,
+   "alt": "Pool at Elewana Serengeti Migration Camp, Tanzania",
+   "from": "https://www.wildsunsets.travel/elewana-serengeti-migration-camp-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania-rwanda/pioneer-drive.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Elephants beside a safari vehicle near Elewana Serengeti Pioneer Camp",
+   "from": "https://www.wildsunsets.travel/elewana-serengeti-pioneer-camp-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania-rwanda/sabyinyo-cottage.webp",
+   "w": 1024,
+   "h": 687,
+   "alt": "Cottage at Wilderness Sabyinyo, Rwanda",
+   "from": "https://www.wildsunsets.travel/wilderness-sabyinyo-rwanda/"
+  },
+  {
+   "src": "assets/site/tours/6-nights-tanzania-rwanda/rwanda-dancers.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Traditional dancers near Wilderness Sabyinyo, Rwanda",
+   "from": "https://www.wildsunsets.travel/wilderness-sabyinyo-rwanda/"
+  }
+ ],
+ "7-night-bush-and-beach-kenya": [
+  {
+   "src": "assets/site/tours/7-night-bush-and-beach-kenya/mara-tree.webp",
+   "w": 1024,
+   "h": 594,
+   "alt": "Safari vehicle under an acacia in the Masai Mara, Kenya",
+   "from": "https://www.wildsunsets.travel/elewana-sand-river-masai-mara-kenya/"
+  },
+  {
+   "src": "assets/site/tours/7-night-bush-and-beach-kenya/sand-river-dinner.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Dinner table under lit trees at Elewana Sand River, Kenya",
+   "from": "https://www.wildsunsets.travel/elewana-sand-river-masai-mara-kenya/"
+  },
+  {
+   "src": "assets/site/tours/7-night-bush-and-beach-kenya/kilindi-pool.webp",
+   "w": 1024,
+   "h": 575,
+   "alt": "Pool at Elewana Kilindi, Zanzibar, at sunset",
+   "from": "https://www.wildsunsets.travel/elewana-kilindi-zanzibar/"
+  },
+  {
+   "src": "assets/site/tours/7-night-bush-and-beach-kenya/hemingways-breakfast.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Breakfast at Hemingways Nairobi, Kenya",
+   "from": "https://www.wildsunsets.travel/hemingways-nairobi-kenya/"
+  }
+ ],
+ "7-nights-mount-kenya-trek": [
+  {
+   "src": "assets/site/tours/7-nights-mount-kenya-trek/soames-water.webp",
+   "w": 1024,
+   "h": 441,
+   "alt": "Soames Hotel, Kenya, beside the water",
+   "from": "https://www.wildsunsets.travel/soames-hotel-and-jacks-bar-kenya/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-mount-kenya-trek/soames-room.webp",
+   "w": 1024,
+   "h": 526,
+   "alt": "Bedroom at Soames Hotel, Kenya",
+   "from": "https://www.wildsunsets.travel/soames-hotel-and-jacks-bar-kenya/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-mount-kenya-trek/hemingways-evening.webp",
+   "w": 1024,
+   "h": 511,
+   "alt": "Hemingways Nairobi, Kenya, in the evening",
+   "from": "https://www.wildsunsets.travel/hemingways-nairobi-kenya/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-mount-kenya-trek/hemingways-suite.webp",
+   "w": 1024,
+   "h": 608,
+   "alt": "Suite at Hemingways Nairobi, Kenya",
+   "from": "https://www.wildsunsets.travel/hemingways-nairobi-kenya/"
+  }
+ ],
+ "7-nights-zimbabwe": [
+  {
+   "src": "assets/site/tours/7-nights-zimbabwe/boat-elephants.webp",
+   "w": 1008,
+   "h": 465,
+   "alt": "Guests watch elephants from a boat with Tiger Safaris, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/tiger-safaris-zimbabwe/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-zimbabwe/riverside-lawn.webp",
+   "w": 1008,
+   "h": 567,
+   "alt": "Riverside lawn and lodge at Tiger Safaris, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/tiger-safaris-zimbabwe/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-zimbabwe/fishing-boat.webp",
+   "w": 1008,
+   "h": 465,
+   "alt": "Fishing boat at Tiger Safaris, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/tiger-safaris-zimbabwe/"
+  },
+  {
+   "src": "assets/site/tours/7-nights-zimbabwe/hippos-night.webp",
+   "w": 1024,
+   "h": 768,
+   "alt": "Hippos grazing outside the lodge at night, Tiger Safaris, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/tiger-safaris-zimbabwe/"
+  }
+ ],
+ "8-nights-cameroon": [
+  {
+   "src": "assets/site/tours/8-nights-cameroon/camp-table.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Dining deck beside the river at Gassa Camp, Cameroon",
+   "from": "https://www.wildsunsets.travel/cameroon-gassa-camp/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-cameroon/tigerfish.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Angler with his catch at Gassa Camp, Cameroon",
+   "from": "https://www.wildsunsets.travel/cameroon-gassa-camp/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-cameroon/tent-view.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "River view from a tent at Gassa Camp, Cameroon",
+   "from": "https://www.wildsunsets.travel/cameroon-gassa-camp/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-cameroon/river-catch.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Angler in the river with a large fish at Gassa Camp, Cameroon",
+   "from": "https://www.wildsunsets.travel/cameroon-gassa-camp/"
+  }
+ ],
+ "8-nights-gabon": [
+  {
+   "src": "assets/site/tours/8-nights-gabon/surf-sunset.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Angler in the surf at sunset, Sette Cama, Gabon",
+   "from": "https://www.wildsunsets.travel/sette-cama-gabon/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-gabon/beach-catch.webp",
+   "w": 1010,
+   "h": 768,
+   "alt": "Angler with his catch on the beach at Sette Cama, Gabon",
+   "from": "https://www.wildsunsets.travel/sette-cama-gabon/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-gabon/beach-lunch.webp",
+   "w": 1024,
+   "h": 662,
+   "alt": "Lunch on the beach at Sette Cama, Gabon",
+   "from": "https://www.wildsunsets.travel/sette-cama-gabon/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-gabon/camp-lounge.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Lounge at Sette Cama, Gabon",
+   "from": "https://www.wildsunsets.travel/sette-cama-gabon/"
+  }
+ ],
+ "9-nights-family-kenya": [
+  {
+   "src": "assets/site/tours/9-nights-family-kenya/giraffes.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Giraffes near El Karama Lodge, Kenya",
+   "from": "https://www.wildsunsets.travel/el-karama-lodge/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-family-kenya/house-in-the-wild.webp",
+   "w": 1600,
+   "h": 1067,
+   "alt": "Pool and garden at House in the Wild, Kenya",
+   "from": "https://www.wildsunsets.travel/house-in-the-wild/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-family-kenya/family-lunch.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Family lunch on the beach at Kinondo Kwetu, Kenya",
+   "from": "https://www.wildsunsets.travel/kinondo-kwetua-kenya/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-family-kenya/tree-tent.webp",
+   "w": 1024,
+   "h": 681,
+   "alt": "Children in a tree tent at El Karama Lodge, Kenya",
+   "from": "https://www.wildsunsets.travel/el-karama-lodge/"
+  }
+ ],
+ "9-nights-mozambique": [
+  {
+   "src": "assets/site/tours/9-nights-mozambique/shalati-pool.webp",
+   "w": 648,
+   "h": 432,
+   "alt": "Pool at Kruger Shalati, South Africa",
+   "from": "https://www.wildsunsets.travel/kruger-shalati-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-mozambique/shalati-bridge.webp",
+   "w": 765,
+   "h": 432,
+   "alt": "Kruger Shalati, the train on the bridge",
+   "from": "https://www.wildsunsets.travel/kruger-shalati-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-mozambique/polana-pool-view.webp",
+   "w": 918,
+   "h": 432,
+   "alt": "Pool at the Polana Serena Hotel, Mozambique",
+   "from": "https://www.wildsunsets.travel/polana-serena-hotel-mozambique/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-mozambique/santorini-evening.webp",
+   "w": 647,
+   "h": 432,
+   "alt": "Santorini Mozambique in the evening",
+   "from": "https://www.wildsunsets.travel/santorini-mozambique/"
+  }
+ ],
+ "9-nights-south-africa": [
+  {
+   "src": "assets/site/tours/9-nights-south-africa/cape-grace-harbour.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Cape Grace Hotel and Table Mountain, Cape Town",
+   "from": "https://www.wildsunsets.travel/cape-grace-hotel-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-south-africa/erinvale.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Erinvale Golf Club below the mountains, South Africa",
+   "from": "https://www.wildsunsets.travel/erinvale-golf-club-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-south-africa/steenberg-estate.webp",
+   "w": 768,
+   "h": 432,
+   "alt": "Steenberg Hotel and Spa and its vineyards, South Africa",
+   "from": "https://www.wildsunsets.travel/steenberg-hotel-spa-south-africa/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-south-africa/clovelly.webp",
+   "w": 1024,
+   "h": 572,
+   "alt": "Clovelly Golf Club, South Africa",
+   "from": "https://www.wildsunsets.travel/clovelly-golf-club-south-africa/"
+  }
+ ],
+ "9-nights-zimbabwe": [
+  {
+   "src": "assets/site/tours/9-nights-zimbabwe/changa-boat.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Boat at sunset near Changa Safari Camp, Zimbabwe",
+   "from": "https://www.wildsunsets.travel/changa-safari-camp/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-zimbabwe/mana-elephant.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Elephant and canoes near John’s Camp, Mana Pools",
+   "from": "https://www.wildsunsets.travel/johns-camp-mana-pools/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-zimbabwe/johns-camp-view.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Guests look over the river plain at John’s Camp, Mana Pools",
+   "from": "https://www.wildsunsets.travel/johns-camp-mana-pools/"
+  },
+  {
+   "src": "assets/site/tours/9-nights-zimbabwe/hide-pool.webp",
+   "w": 1024,
+   "h": 682,
+   "alt": "Pool and elephants at The Hide, Hwange",
+   "from": "https://www.wildsunsets.travel/the-hide-hwange/"
+  }
+ ],
+ "10-nights-congo": [
+  {
+   "src": "assets/site/tours/10-nights-congo/gorilla.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Gorilla in the forest, Republic of Congo",
+   "from": "https://keeptravelling.africa/tours/10-nights-congo/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-congo/elephant.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Elephant at the forest edge, Republic of Congo",
+   "from": "https://keeptravelling.africa/tours/10-nights-congo/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-congo/lodge.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Rainforest lodge among the trees, Republic of Congo",
+   "from": "https://keeptravelling.africa/tours/10-nights-congo/"
+  },
+  {
+   "src": "assets/site/tours/10-nights-congo/lounge.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Open lounge of a rainforest lodge, Republic of Congo",
+   "from": "https://keeptravelling.africa/tours/10-nights-congo/"
+  }
+ ],
+ "14-nights-morocco": [
+  {
+   "src": "assets/site/tours/14-nights-morocco/desert-pool.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Pool looking out over the desert, Morocco",
+   "from": "https://keeptravelling.africa/tours/14-nights-morocco/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-morocco/atlas-valley.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Valley view in the Atlas Mountains, Morocco",
+   "from": "https://keeptravelling.africa/tours/14-nights-morocco/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-morocco/lodge-sunset.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Desert lodge at sunset, Morocco",
+   "from": "https://keeptravelling.africa/tours/14-nights-morocco/"
+  },
+  {
+   "src": "assets/site/tours/14-nights-morocco/craft-workshop.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Local women at a craft workshop, Morocco",
+   "from": "https://keeptravelling.africa/tours/14-nights-morocco/"
+  }
+ ],
+ "8-nights-tanzania": [
+  {
+   "src": "assets/site/tours/8-nights-tanzania/river-fishing.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Anglers in the river, Tanzania",
+   "from": "https://keeptravelling.africa/tours/8-nights-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-tanzania/tigerfish.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Angler with a tigerfish, Tanzania",
+   "from": "https://keeptravelling.africa/tours/8-nights-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-tanzania/tent.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Safari tent at the fishing camp, Tanzania",
+   "from": "https://keeptravelling.africa/tours/8-nights-tanzania/"
+  },
+  {
+   "src": "assets/site/tours/8-nights-tanzania/camp-table.webp",
+   "w": 1600,
+   "h": 764,
+   "alt": "Camp table at sunset, Tanzania",
+   "from": "https://keeptravelling.africa/tours/8-nights-tanzania/"
+  }
+ ]
+}

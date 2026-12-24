@@ -121,3 +121,6 @@
   .t1-live h2{font-size:46px}.t1-frame,.t1-g2 .t1-frame,.t1-g3>:not(:nth-child(3n+1)){height:min(70svh,480px)}
 }
 @media (max-width:380px){.t1-in ul{column-gap:12px}.t1-in li,.t1-pr+ul li:first-child{font-size:14.500px;letter-spacing:-.03em}}
+
+/* the opening picture under 1400 wide: it stands beside the words instead of under them, so it stays sharp */
+@media (min-width:761px){.t1-over article.t1-mid:nth-child(4n+1){align-items:center;grid-template-rows:auto auto}.t1-over article.t1-mid:nth-child(4n+1) img{grid-area:1/1/3/8;margin:0;aspect-ratio:3/2;object-position:50% 50%}.t1-over article.t1-mid:nth-child(4n+1) h2{grid-area:1/8/2/13;align-self:end;margin-left:clamp(12px,2vw,36px);font-size:clamp(28px,3.4vw,54px);line-height:1.05}.t1-over article.t1-mid:nth-child(4n+1) .t1-p{grid-area:2/8/3/13;align-self:start;margin:22px 0 0 clamp(12px,2vw,36px)}}

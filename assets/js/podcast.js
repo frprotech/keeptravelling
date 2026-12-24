@@ -12,7 +12,7 @@
     if (loaded >= 0 && loaded !== n && loaded < E.length) where[loaded] = audio.currentTime;
     if (loaded !== n) { audio.src = E[n][1]; loaded = n; at ??= where[n] || 0; if (at) audio.currentTime = at; } else if (at != null) audio.currentTime = at;
   };
-  const start = (n, at) => { cur = n; shut = false; $$('iframe', $('.gst')).forEach(f => f.remove()); $$('.gst .on').forEach(b => b.classList.remove('on')); load(n, at); audio.play().catch(() => {}); tune(n); paint(); };
+  const start = (n, at) => { cur = n; shut = false; $$('iframe', $('.ps-g')).forEach(f => f.remove()); $$('.ps-g .on').forEach(b => b.classList.remove('on')); load(n, at); audio.play().catch(() => {}); tune(n); paint(); };
   const toggle = n => { if (loaded === n && !audio.paused) audio.pause(); else start(n); };
   const long = () => isFinite(audio.duration) && audio.duration ? audio.duration : E[cur][2];
   const paint = () => {
@@ -63,20 +63,13 @@
   glass.addEventListener('keydown', e => { const k = { ArrowRight: -1, ArrowUp: -1, ArrowLeft: 1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[e.key], n = e.key === 'Home' ? N - 1 : e.key === 'End' ? 0 : k ? (cur > N - 1 ? 0 : cur) + k : null;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return toggle(cur); } if (n == null) return; e.preventDefault(); grab(); turn(n); clearTimeout(drag.t); drag.t = setTimeout(release, 450); });
 
-  // ---- the words in the paragraph move the radio from one place to the next
-  const words = $$('.fnd-t button'), shots = $$('.rig2 img'), g2 = $('.g2'); let wi = 0, timer = 0; marks($('.band', g2), 41, 10);
-  const go = i => { if (i === wi && g2.dataset.up) return; g2.dataset.up = 1; shots.forEach((s, k) => { s.classList.toggle('was', k === wi && i !== wi); s.classList.toggle('on', k === i); s.loading = 'eager'; }); wi = i; words.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); }); g2.style.setProperty('--at', i / 4); g2.classList.toggle('lft', i > 2); $('.now span', g2).textContent = words[i].textContent; };
-  go(0); const stop = () => { clearInterval(timer); timer = -1; };
-  words.forEach((b, i) => { b.onclick = () => { stop(); go(i); }; b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stop(); go(i); } }); });
-  if (!calm) new IntersectionObserver(es => { if (timer === -1) return; clearInterval(timer); timer = es[0].isIntersecting ? setInterval(() => go((wi + 1) % 5), 3400) : 0; }, { threshold: .4 }).observe($('.fnd-p'));
-
   // ---- interview clips open upright, the way they were filmed. The two guest shows load only when asked for
   const phone = $('.phone'), slot = $('div', phone), disk = location.protocol === 'file:', local = 'http://localhost:4173/player.html'; let served = false;
   // YouTube refuses pages opened straight from disk, so there the local preview server carries the clip, or YouTube itself
   if (disk) fetch(local, { mode: 'no-cors' }).then(() => served = true, () => {});
   $$('.clip').forEach(b => b.onclick = () => { audio.pause(); const v = b.dataset.clip, f = document.createElement('iframe'); if (disk && !served && !v.startsWith('http')) return open(`https://www.youtube.com/watch?v=${v}`, '_blank', 'noopener'); f.src = v.startsWith('http') ? v : disk ? `${local}?v=${v}` : `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label'); slot.replaceChildren(f); phone.setAttribute('aria-label', f.title); phone.showModal(); });
   phone.addEventListener('close', () => slot.replaceChildren()); $('.q-x', phone).onclick = () => phone.close(); phone.addEventListener('click', e => e.target === phone && phone.close());
-  $$('[data-frame]').forEach(b => b.onclick = () => { const a = b.parentNode, old = $('iframe', a); $$('.gst iframe').forEach(f => f.remove()); $$('.gst .on').forEach(x => x.classList.remove('on')); if (old) return; audio.pause(); const f = document.createElement('iframe'); f.src = b.dataset.frame; f.height = b.dataset.h; f.title = $('h2', a).textContent; f.allow = 'autoplay; encrypted-media; clipboard-write'; a.append(f); b.classList.add('on'); });
+  $$('[data-frame]').forEach(b => b.onclick = () => { const a = b.parentNode, old = $('iframe', a); $$('.ps-g iframe').forEach(f => f.remove()); $$('.ps-g .on').forEach(x => x.classList.remove('on')); if (old) return; audio.pause(); const f = document.createElement('iframe'); f.src = b.dataset.frame; f.height = b.dataset.h; f.title = $('h2,h3', a).textContent; f.allow = 'autoplay; encrypted-media; clipboard-write'; a.append(f); b.classList.add('on'); });
 
   // ---- find an episode
   const form = $('.guide .seek'), q = form.q, sort = form.sort, list = $('.epis'), rows = $$('.epi'), pages = $('.pages'), said = $('.guide [role=status]'), sec = $('#list'); let page = 0;

@@ -8,7 +8,7 @@ const part=n=>fs.readFileSync(path.join(ROOT,'templates/parts',n+'.html'),'utf8'
 const fill=(s,o)=>s.replace(/\{\{(\w+)\}\}/g,(_,k)=>o[k]??'');
 export const esc=s=>String(s??'').replace(/&(?!\w+;|#\d+;)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-export const icon={out:ic('M7 17L17 7M8.500 7H17v8.500'),prev:ic('M19 12H5M11 6l-6 6 6 6'),next:ic('M5 12h14M13 6l6 6-6 6'),close:ic('M6 6l12 12M18 6L6 18')};
+export const icon={out:ic('M7 17L17 7M8.500 7H17v8.500'),prev:ic('M19 12H5M11 6l-6 6 6 6'),next:ic('M5 12h14M13 6l6 6-6 6'),close:ic('M6 6l12 12M18 6L6 18'),play:ic('M8 5.5v13l11-6.500z')};
 // label without its arrow; cls: "", "btn-ink"
 export const btn=(label,href,cls='')=>`<a class="btn${cls?' '+cls:''}" href="${href}"><span>${esc(label)}</span><i>${icon.out}</i></a>`;
 export const arw=(dir,label)=>`<button class="arw" type="button" data-dir="${dir}" aria-label="${esc(label)}">${dir<0?icon.prev:icon.next}</button>`;
@@ -19,6 +19,11 @@ export const crumbs=(R,trail)=>{const all=[['Home','']].concat(trail);
   const nav=`<nav class="crumbs" aria-label="Breadcrumb"><ol>${all.map(([n,h],i)=>i<all.length-1?`<li><a href="${R}${h}">${esc(n)}</a></li>`:`<li><span aria-current="page">${esc(n)}</span></li>`).join('')}</ol></nav>`;
   const ld=`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:all.map(([n,h],i)=>({'@type':'ListItem',position:i+1,name:n,...(i<all.length-1||h!==undefined?{item:SITE+(h??'')}:{})}))})}</script>`;
   return{nav,ld}};
+// questions and answers in the form Google and the AI search tools read: qs = [{q, a}], the answer may hold HTML
+const bare=h=>String(h||'').replace(/<\/(p|li|h\d)>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+export const faqLd=qs=>{const on=(qs||[]).filter(x=>bare(x.a));return on.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:on.map(x=>({'@type':'Question',name:bare(x.q),acceptedAnswer:{'@type':'Answer',text:bare(x.a)}}))}).replace(/</g,'\\u003c')}</script>`:''};
+// every question of a text box that uses Details blocks
+export const details=h=>[...String(h||'').matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(m=>({q:m[1].replace(/<[^>]+>/g,'').trim(),a:m[2].trim()}));
 export const reviews=(R,h='Written References',p='Traceable references to know that you are dealing with a 100% reputable company',show=true)=>show===false?'':fill(part('reviews'),{R,H:esc(h),P:esc(p)});
 /* page({path:'tours/12-nights-botswana/',title,desc,og:'og-x.jpg',ogAlt,css:['tour.css'],js:['tour.js'],main:R=>'...',active:'tours'}) writes <path>index.html */
 export function page(o,outRoot=ROOT){
@@ -50,7 +55,7 @@ export function page(o,outRoot=ROOT){
 <meta property="og:image:alt" content="${esc(o.ogAlt||o.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${R}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-${o.crumbs?crumbs(R,o.crumbs).ld:''}
+${o.crumbs?crumbs(R,o.crumbs).ld:''}${o.ld?`\n${o.ld}`:''}
 ${['style.css','tours.css','destinations.css',...(o.css||[])].map(c=>`<link rel="stylesheet" href="${R}assets/css/${c}">`).join('\n')}
 <script>document.documentElement.className='js'</script>
 </head>

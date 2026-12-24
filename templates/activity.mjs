@@ -7,7 +7,7 @@
    content       one normal WordPress text box. Text before the first Heading 2 = intro, its first sentence is set large.
                  Heading 2 = a part, what stands before a colon is set large. One picture under it is optional. Links, bold and lists are allowed.
                  The layouts and colours take turns by themselves */
-import {page,arw,esc,videos,reviews,text,parts,photo} from './kit.mjs';
+import {page,arw,btn,esc,videos,reviews,text,parts,photo} from './kit.mjs';
 // width of each letter of the big word in em, so every name fits its line
 const L={A:78,B:72,C:79,D:77,E:66,F:64,G:83,H:82,I:29,J:43,K:76,L:58,M:94,N:81,O:83,P:69,Q:86,R:75,S:69,T:65,U:76,V:79,W:106,X:78,Y:75,Z:66,a:66,b:66,c:61,d:66,e:61,f:35,g:64,h:65,i:27,j:27,k:64,l:27,m:101,n:65,o:63,p:66,q:66,r:41,s:56,t:38,u:65,v:60,w:84,x:63,y:59,z:55,' ':21,'-':41,':':28};
 const em=(s,track=6)=>([...s].reduce((n,c)=>n+(L[c]??62)-track,0)/100).toFixed(2);
@@ -56,9 +56,11 @@ export function build(it,outRoot){
 ${lead?`
 <section class="a1-in">
   <p class="a1-lead">${lead}</p>
-  <div class="a1-say">${rest?`<p>${rest}</p>`:''}${more}</div>
+  <div class="a1-say">${rest?`<p>${rest}</p>`:''}${more}${btn('Plan Your African Journey',R+'contact-us/')}</div>
 </section>`:''}
 ${plan.join('\n')}
+
+<section class="a1-end panel"><h2>Plan Your African Journey</h2>${btn('Contact Us',R+'contact-us/','btn-ink')}</section>
 
 
 ${videos(R,it.videos?.h,it.videos?.p,it.showVideos)}

@@ -8,7 +8,7 @@
                     A Heading 2 with Details blocks under it = the questions. A question without an answer links to Contact Us
    tours            [{name,text,from,price,href,photo}], 0 to 6     activities   [{name,text?,href,photo}], any number, none shows noActivities ("No activities found.")
    Paths of pictures and pages count from the site root. */
-import {page,esc,btn,icon,data,videos,reviews,text,parts,blocks,isImg} from './kit.mjs';
+import {page,esc,btn,icon,data,videos,reviews,text,parts,blocks,isImg,details,faqLd} from './kit.mjs';
 const LAND=data('outlines.json');
 // advance of every letter in the headline cut of Mona Sans, so a name always fills the panel
 const EM={A:78,B:72,C:79,D:77,E:66,F:64,G:83,H:81,I:29,J:43,K:76,L:58,M:94,N:81,O:83,P:69,Q:86,R:75,S:69,T:65,U:76,V:79,W:106,X:78,Y:75,Z:66,a:66,b:66,c:61,d:66,e:61,f:37,g:64,h:65,i:27,j:27,k:64,l:27,m:101,n:65,o:63,p:66,q:66,r:41,s:56,t:41,u:65,v:60,w:83,x:63,y:59,z:55,' ':21};
@@ -36,7 +36,7 @@ export function build(it,outRoot){
     const u=to(R,'contact-us/'),two=lines(it.name),f=Math.max(...two.map(em)),ph=it.photo;
     // the photo covers the box of the land, shown at most a little over its real size
     const s=ph?Math.max(W/ph.w,H/ph.h):1,iw=ph?ph.w*s:0,ih=ph?ph.h*s:0,at=ph?`x="${((W-iw)/2).toFixed(1)}" y="${((H-ih)/2).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"`:'',mw=ph?Math.round(Math.min(1.15*W/s,1100)):760;
-    const box=`viewBox="0 0 ${W} ${H}"`,ny=.66;
+    const box=`viewBox="0 0 ${W} ${H}"`,ny=.74;
     const hero=`<section class="d1-land${L.near?'':' d1-sea'}" style="--a:${(W/H).toFixed(4)};--mw:${mw}px;--em:${f.toFixed(2)};--n:${two.length}">
   <div class="d1-box">
     <svg class="d1-g" ${box}${ph?` role="img" aria-label="${esc(ph.alt)}"`:' aria-hidden="true"'}>
@@ -79,4 +79,4 @@ export function build(it,outRoot){
   <div class="d1-acts${ac.length?' d1-has':''}" id="activities"><h2>${esc(tabs[2])}</h2>${ac.length?`<ul>${ac.map(a=>`<li class="rv"><a href="${to(R,a.href)}">${img(R,a.photo)}<h3>${esc(a.name)}</h3>${a.text?`<p>${esc(a.text)}</p>`:''}</a></li>`).join('')}</ul>`:`<p>${esc(it.noActivities||'No activities found.')}</p>`}</div>
 </section>`;
     return`<div class="d1">\n${[hero,nav,over,chap,call,faq,trips].filter(Boolean).join('\n\n')}\n</div>\n\n${[videos(R,undefined,undefined,it.showVideos),reviews(R,undefined,undefined,it.showReviews)].filter(Boolean).join('\n\n')}`};
-  return page({crumbs:[['Destinations','destinations/'],[it.name||it.title,`destinations/${it.slug}/`]],path:`destinations/${it.slug}/`,title:it.title,desc:it.desc,og:it.og,ogAlt:it.ogAlt,css:['destination.css'],js:['destination.js'],active:'destinations',main},outRoot)}
+  return page({ld:faqLd(details(it.content)),crumbs:[['Destinations','destinations/'],[it.name||it.title,`destinations/${it.slug}/`]],path:`destinations/${it.slug}/`,title:it.title,desc:it.desc,og:it.og,ogAlt:it.ogAlt,css:['destination.css'],js:['destination.js'],active:'destinations',main},outRoot)}

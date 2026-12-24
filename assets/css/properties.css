@@ -36,8 +36,11 @@
 @media (hover:hover){.stay:hover img{transform:scale(1.045)}a.stay:hover h2{text-decoration-color:var(--orange)}}.stay:focus-visible{border-radius:20px;outline-offset:5px}
 .peg[hidden]{display:none}
 .wall.has{display:grid;grid-template-columns:clamp(150px,15vw,200px) minmax(0,1fr);gap:clamp(28px,3.600vw,56px)}
-.peg{--w:clamp(150px,15vw,200px);position:sticky;top:92px;align-self:start;height:calc(var(--w)*2.550 + 30px);margin-top:calc(clamp(40px,4vw,60px)*-1)}
+.peg{--w:clamp(150px,15vw,200px);position:sticky;top:92px;align-self:start;margin-top:calc(clamp(40px,4vw,60px)*-1);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0}
+.peg li{position:relative;flex:none;width:var(--w);height:calc(var(--w)*2.420 + 34px)}.peg .hook{left:50%}
 .peg button{border:0;background:none;padding:0;font:inherit;cursor:pointer;text-align:left}.peg .key{top:24px}.peg .key img{filter:drop-shadow(8px 14px 9px rgba(43,43,49,.3))}
+/* two countries or more: smaller keys, two in a row */
+.peg:is([data-n="2"],[data-n="four"]){--w:clamp(75px,7.4vw,98px)}.peg[data-n="many"]{--w:clamp(75px,6.6vw,86px)}
 .stays .pages{margin-top:clamp(44px,4.600vw,68px)}
 
 /* the key is handed over */
@@ -75,7 +78,7 @@
   .rack{--w:clamp(128px,20vw,168px);--drop:calc(var(--w)*.52);min-height:0;padding-top:104px;gap:8px}
   .r-h{flex-direction:column;align-items:flex-start;gap:22px}.r-h p{margin:0;max-width:30em;font-size:16.500px}.r-b{font-size:17.400vw}.r-a{font-size:5vw}
   .rail{overflow:hidden;margin-top:30px}.keys{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-left:calc(var(--pad) - 24px);padding-right:calc(var(--pad) - 24px);overscroll-behavior-x:contain}.keys::-webkit-scrollbar{display:none}.keys li{flex:0 0 calc(var(--w)*.72)}
-  .wall.has{grid-template-columns:130px minmax(0,1fr);gap:28px}.peg{--w:130px}
+  .wall.has{grid-template-columns:130px minmax(0,1fr);gap:28px}.peg{--w:130px}.peg:is([data-n="2"],[data-n="four"],[data-n="many"]){--w:65px}
   .door{padding-left:12px;padding-right:12px}.doors{grid-template-columns:minmax(0,1fr)}.door{--kw:180px;--d:92px;padding:var(--d) 24px 150px}.hang{width:min(100%,440px)}.hang p{font-size:17px}
   .over p{max-width:44%;font-size:24px}.over img{max-width:52%}
 }
@@ -98,5 +101,7 @@
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:calc(clamp(40px,4vw,60px)*-1 + 22px) 0 clamp(40px,4vw,60px)}
 .chip{height:46px;padding:0 20px;border:1.500px solid var(--haze);border-radius:46px;background:#fff;color:var(--ink);font:inherit;font-weight:560;font-size:16px;letter-spacing:-.015em;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* a cross shows that a chosen country can be taken off again */
+.chip[data-c]:not([data-c=""])[aria-pressed="true"]{padding-right:14px}.chip:not([data-c=""])[aria-pressed="true"]::after{content:"";display:inline-block;width:12px;height:12px;margin-left:10px;background:currentColor;clip-path:polygon(14% 0,50% 36%,86% 0,100% 14%,64% 50%,100% 86%,86% 100%,50% 64%,14% 100%,0 86%,36% 50%,0 14%)}
 @media (hover:hover){.chip:hover{border-color:var(--ink)}}
 @media (max-width:760px){.chips{gap:8px;margin-top:-14px;margin-bottom:34px}.chip{height:42px;padding:0 16px;font-size:15px}.pk{flex:1 1 100%;font-size:28px;white-space:normal}}

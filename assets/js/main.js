@@ -20,7 +20,7 @@
   // Privately Guided: the full section lives on the home page only. Every other page offers it in a small card
   // that comes up after a while or half way down the page. Closed, it stays away for three days; opened, for a month.
   const root = $('.brand')?.getAttribute('href') || './';
-  if (root !== './' && !/\/privately-guided\//.test(location.pathname)) {
+  if (root !== './' && !/\/privately-guided\//.test(location.pathname) && !$('.lg-body')) {
     const key = 'kt-guided', until = +(localStorage.getItem(key) || 0);
     if (Date.now() > until) {
       const card = document.createElement('aside');
@@ -39,6 +39,25 @@
       $('.pg-x', card).onclick = () => { away(3); card.classList.remove('in'); setTimeout(() => card.remove(), 400); };
       $('a', card).onclick = () => away(30);
     }
+  }
+
+  // Read more: opens the rest of a text in place
+  $$('.rm').forEach((box, i) => {
+    const b = document.createElement('button'), body = $('.rm-in', box); body.id = 'more-' + i;
+    b.type = 'button'; b.className = 'rm-b'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', body.id);
+    b.innerHTML = '<span>Read More</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i>'; box.append(b);
+    b.onclick = () => { const on = box.classList.toggle('open'); b.setAttribute('aria-expanded', on); $('span', b).textContent = on ? 'Read Less' : 'Read More'; if (!on) box.parentNode.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+  });
+
+  // the floating call to action: comes up after the hero, steps aside for the footer, for any other contact button on screen,
+  // for the Privately Guided card and for the podcast player. Pages with their own bar at the foot keep that one
+  if (!/\/contact-us\//.test(location.pathname) && !$('.t1-nav, .d1-nav')) {
+    const fab = document.createElement('a'); fab.className = 'btn fab'; fab.href = root + 'contact-us/';
+    fab.innerHTML = '<span>Plan Your African Journey</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></i>'; document.body.append(fab);
+    const near = new Set(), set = () => fab.classList.toggle('in', scrollY > innerHeight * .8 && !near.size && !$('.pg-pop.in') && !$('.deck:not([hidden])'));
+    const io = new IntersectionObserver(es => { es.forEach(e => near[e.isIntersecting ? 'add' : 'delete'](e.target)); set(); });
+    [$('.foot'), ...$$('main .btn[href*="contact-us"]')].forEach(x => x && io.observe(x));
+    addEventListener('scroll', set, { passive: true }); addEventListener('click', () => setTimeout(set, 450)); set();
   }
 
   // inner pages share this file, so every section below first checks that it is on the page

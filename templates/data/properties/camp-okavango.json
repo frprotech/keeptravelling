@@ -1,0 +1,56 @@
+{
+ "showVideos": true,
+ "showReviews": true,
+ "title": "Camp Okavango, Botswana | Keep Travelling",
+ "desc": "Camp Okavango hosts only twenty-four guests. There are eleven cozy safari suites and one family suite with two bedrooms, each featuring an en-suite bathroom.",
+ "name": "Camp Okavango",
+ "country": "Botswana",
+ "countryPage": "destinations/botswana/",
+ "photo": {
+  "src": "assets/site/properties/camp-okavango/camp-evening.webp",
+  "w": 1024,
+  "h": 644,
+  "alt": "Raised patio and firepit deck at Camp Okavango, Botswana"
+ },
+ "content": "<h2>The Camp</h2>\n<img src=\"{R}assets/site/properties/camp-okavango/pool.webp\" width=\"1024\" height=\"681\" alt=\"Swimming pool on the wooden deck of Camp Okavango, Botswana\">\n<p>Camp Okavango central hub features a series of connected pathways leading to two lounge spaces, a dining area, a library, a self-service bar, and a gift shop. Expansive ramps descend to the lower deck, which includes two open-air fire pits and cozy seating areas perfect for unwinding and enjoying the natural scenery. Another deck boasts a rim-flow swimming pool and a shaded lounge area for relaxing on warm summer days.</p>\n<h2>Accommodation</h2>\n<img src=\"{R}assets/site/properties/camp-okavango/suite-lounge.webp\" width=\"1024\" height=\"681\" alt=\"Safari suite with open doors at Camp Okavango, Botswana\">\n<p>To provide a serene and authentic safari experience, Camp Okavango hosts only twenty-four guests. There are eleven cozy safari suites and one family suite with two bedrooms, each featuring an en-suite bathroom. Each suite is constructed on an individual elevated wooden platform nestled under the dense Okavango Delta foliage. The en-suite bathrooms include dual vanities, double showers, and a separate water closet with a view. Sliding doors open onto a private open-air viewing deck, offering stunning vistas of the Okavango Delta.</p>\n<h2>Activities and Wildlife</h2>\n<img src=\"{R}assets/site/properties/camp-okavango/mokoro.webp\" width=\"1024\" height=\"682\" alt=\"Guide poling a mokoro through the Okavango Delta\">\n<p>Water excursions are led by skilled professional guides who adeptly steer guests through the intricate, reed-lined channels. Explore the expansive waters from a modern motorboat or delve into the Okavango Delta’s details the traditional way, in a mokoro (dugout canoe).</p>\n<p>For those seeking a closer encounter with nature, guided bush walks on nearby islands offer the chance to track larger terrestrial species inhabiting this aquatic wilderness. Birdwatching opportunities are exceptional, and anglers can test their skills against bream and tiger fish. As a water-based camp, Camp Okavango does not offer game drives using safari vehicles.</p>\n<p>Guests staying three nights or more can enjoy a night on the new Camp Okavango sleep-out deck. This open deck allows you to sleep under the stars and embrace the vastness of the Okavango Delta. The sleep-out deck includes a comfortable bed (with mosquito net), bathroom, and all the amenities needed for a restful night outdoors.</p>\n<h2>Safari Expeditions</h2>\n<p><em>POWERBOAT ADVENTURES</em> – Guided explorations through the deeper channels and lagoons of the Okavango Delta aboard hard-bottom aluminum boats. Equipped with cozy seating, a retractable canvas roof, and life jackets.<br /><em>MOKORO (CANOE) JOURNEYS</em> – Guided mokoro outings in traditional dugout canoes, navigating the shallower channels and floodplains of the Okavango Delta.<br /><em>GUIDED TREKS</em> – Island excursions for tracking the larger species inhabiting the aquatic wilderness. Conducted in small groups with two guides.<br /><em>ANGLING</em> – Optional fishing trips to reel in bream (seasonal). Lodge provides all necessary fishing gear.<br /><em>HELICOPTER TOURS (EXTRA FEE)</em> – Enjoy scenic flights over the Okavango Delta from Camp Okavango for an additional charge.<br /><em>UNDER-THE-STARS EXPERIENCE</em> – Spend a night beneath the celestial canopy on the Camp Okavango sleep-out platform (For stays of 3 nights or more).</p>\n<h2>Camp Amenities</h2>\n<p><em>FAMILY-FRIENDLY</em> – Welcomes children aged six and older.<br /><em>GUEST ACCOMMODATIONS</em> – 11 Suites and 1 Family Suite (2 en-suite bedrooms), hosting a maximum of 24 guests.<br /><em>PILOT/GUIDE QUARTERS</em> – 1 x Pilot/Guide Tent (standard differs from guest rooms).<br /><em>DINING OPTIONS</em> – Various indoor and outdoor dining venues.<br /><em>BONFIRE</em> – Two open-air fire decks on the raised platform with views over the Okavango Delta.<br /><em>SWIMMING SPOT</em> – Positioned near the main lodge on a separate deck, offering stunning Delta views.<br /><em>BAR SERVICE</em> – Fully stocked self-service bar.<br /><em>GIFT SHOP</em> – Accepts cash and credit card payments.<br /><em>LAUNDRY SERVICE</em> – Daily, inclusive laundry offerings.<br /><em>WATER SUPPLY</em> – Drinking water provided by reverse osmosis water treatment plant (bottled water available on request).<br /><em>POWER SOURCE</em> – 24-hour solar-powered electricity, with 220V AC plugs in guest rooms.<br /><em>INTERNET ACCESS</em> – Wi-Fi accessible in rooms via remote satellite link (continuous connectivity not guaranteed).</p>\n<h2>Guest Room Features</h2>\n<p><em>ELEVATED PLATFORMS</em> – Erected on raised wooden platforms connected by wooden walkways.<br /><em>PRIVATE BALCONIES</em> – Expansive private balconies overlooking the delta and lush vegetation.<br /><em>EN-SUITE FACILITIES</em> – Featuring his and hers shower, double basin, and separate toilet.<br /><em>VENTILATION</em> – Fans provided in all rooms (no air-conditioning).<br /><em>POWER SUPPLY</em> – 220V multi-adaptor plugs available for charging photographic equipment.<br /><em>SECURITY</em> – Small pass-code protected safes for storing valuables.<br /><em>ILLUMINATION</em> – Flashlights provided for nighttime use.<br /><em>HAIR CARE</em> – Small hairdryers available in each room.<br /><em>TOILETRY AMENITIES</em> – A selection of bathroom essentials including biodegradable soaps and shower gels.<br /><em>BEVERAGE SERVICE</em> – Small kettles with tea and coffee offerings.</p>",
+ "gallery": [
+  {
+   "src": "assets/site/properties/camp-okavango/lounge.webp",
+   "w": 1024,
+   "h": 680,
+   "alt": "Thatched lounge at Camp Okavango, Botswana"
+  },
+  {
+   "src": "assets/site/properties/camp-okavango/suite.webp",
+   "w": 1024,
+   "h": 689,
+   "alt": "Suite with a private viewing deck at Camp Okavango"
+  },
+  {
+   "src": "assets/site/properties/camp-okavango/dinner-deck.webp",
+   "w": 1024,
+   "h": 680,
+   "alt": "Dinner on the deck at Camp Okavango at dusk"
+  },
+  {
+   "src": "assets/site/properties/camp-okavango/sleep-out.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Sleep out deck at Camp Okavango, Botswana"
+  },
+  {
+   "src": "assets/site/properties/camp-okavango/boat.webp",
+   "w": 1024,
+   "h": 683,
+   "alt": "Guests on a boat safari in the Okavango Delta"
+  }
+ ],
+ "tours": [
+  {
+   "name": "12 Nights Botswana",
+   "price": "USD $965 PPPN",
+   "href": "tours/12-nights-botswana/",
+   "photo": "assets/site/tours/12-nights-botswana.webp"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+/* One property (templates/properties.mjs). Uses style.css for tokens, destinations.css and tours.css for the references */
+.p1-hero{margin:var(--in);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:clamp(480px,calc(100svh - 90px),680px);border-radius:var(--R);overflow:hidden;background:#1f6a69;color:#fff}
+.p1-t{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:clamp(26px,3vw,44px);padding:120px clamp(24px,3vw,48px) clamp(32px,4vw,64px) calc(var(--pad) - var(--in))}
+.p1-t h1{margin:0;font-weight:640;font-stretch:106%;font-size:clamp(46px,5.2vw,84px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}.p1-t h1 span{display:block;margin-top:.5em;font-weight:560;font-stretch:100%;font-size:.36em;letter-spacing:-.035em;line-height:1.1}
+.p1-hero figure{min-height:0}.p1-hero img{width:100%;height:100%;object-fit:cover}
+
+/* the story: a picture beside each part, sides take turns */
+.p1-story{display:grid;gap:clamp(56px,6.5vw,112px)}
+.p1-story article{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center}
+.p1-story article:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.p1-story article:nth-child(even) figure{order:1}
+.p1-story .p1-bare,.p1-story .p1-bare:nth-child(even){grid-template-columns:minmax(0,46em)}
+.p1-story figure{border-radius:var(--R);overflow:hidden;aspect-ratio:3/2}.p1-story img{width:100%;height:100%;object-fit:cover}
+.p1-story h2{margin-bottom:.55em}.p1-story p{line-height:1.65}.p1-story p+p{margin-top:1em}
+
+/* more pictures, edge to edge */
+.p1-gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--in);padding:0 var(--in)}
+.p1-gal figure{grid-column:span 2;border-radius:20px;overflow:hidden;aspect-ratio:3/2}.p1-gal img{width:100%;height:100%;object-fit:cover}
+.p1-g5 figure:nth-child(-n+2),.p1-g2 figure,.p1-g4 figure{grid-column:span 3}.p1-g1 figure{grid-column:1/-1;aspect-ratio:2/1}
+
+/* the lists: label on one side, words on the other */
+.p1-facts{display:grid;gap:clamp(48px,5vw,84px)}
+.p1-f{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,88px)}
+.p1-f h2{font-size:clamp(28px,2.7vw,42px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.p1-f dl{margin:0}.p1-f dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(16px,2vw,32px);padding:18px 0;border-top:1px solid var(--line)}
+.p1-f dt{font-weight:600;letter-spacing:-.02em;line-height:1.35;text-transform:lowercase}.p1-f dt::first-letter{text-transform:uppercase}.p1-f dd{margin:0;line-height:1.55;color:var(--soft)}
+
+/* what to do next */
+.p1-end{margin-bottom:var(--in);background:var(--haze);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center;padding:clamp(44px,5vw,84px) calc(var(--pad) - var(--in))}
+.p1-end h2{max-width:9em;margin-bottom:clamp(24px,2.4vw,36px)}.p1-end ul{display:grid;gap:12px}
+.p1-end li a{display:flex;align-items:center;gap:18px;padding:12px;border-radius:22px;background:#fff}.p1-end li img{width:clamp(96px,9vw,132px);aspect-ratio:1;object-fit:cover;border-radius:14px}.p1-end li span{flex:1;line-height:1.4;color:var(--soft)}.p1-end li b{display:block;font-weight:600;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.03em;color:var(--ink)}
+.p1-end li i{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:8px;border-radius:50%;background:var(--orange);color:#fff}.p1-end li svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}@media (hover:hover){.p1-end li a:hover svg{transform:rotate(45deg)}}
+
+@media (max-width:940px){
+  .p1-hero{grid-template-columns:minmax(0,1fr);height:auto}.p1-hero figure{order:-1;aspect-ratio:1.2}.p1-t{padding:34px calc(var(--pad) - var(--in)) 40px}
+  .p1-story article,.p1-story article:nth-child(even){grid-template-columns:minmax(0,1fr);gap:26px}.p1-story article:nth-child(even) figure{order:0}
+  .p1-f,.p1-end{grid-template-columns:minmax(0,1fr)}.p1-f{gap:16px}
+}
+@media (max-width:760px){
+  .p1-t{padding:28px 20px 32px}.p1-gal,.p1-gal figure:nth-child(n){grid-template-columns:repeat(2,minmax(0,1fr));grid-column:span 1}.p1-gal figure:first-child:nth-last-child(odd){grid-column:1/-1}
+  .p1-f dl>div{grid-template-columns:minmax(0,1fr)}.p1-end{padding:36px 20px 20px}.p1-end li a{gap:14px;padding:10px}
+}
