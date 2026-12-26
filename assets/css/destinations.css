@@ -17,18 +17,18 @@
 .flag{position:absolute;left:0;top:0;width:3px;height:64px;margin:-64px 0 0 -1px;background:#fff;border-radius:3px;pointer-events:none;opacity:0;transform-origin:50% 100%}
 .flag.on{opacity:1;animation:plant .6s var(--ease)}
 @keyframes plant{from{transform:translateY(-26px);opacity:0}60%{transform:translateY(3px)}to{transform:none;opacity:1}}
-.flag b{position:absolute;left:2px;top:0;background:var(--yellow);color:var(--ink);font-weight:640;font-size:17px;line-height:1;letter-spacing:-.025em;white-space:nowrap;padding:10px 24px 10px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%)}
+.flag b{position:absolute;left:2px;top:0;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;line-height:1;letter-spacing:-.009em;white-space:nowrap;padding:10px 24px 10px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%)}
 .flag.l b{left:auto;right:2px;padding:10px 12px 10px 24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,11px 50%)}
 .sea h1,.sea>p{position:absolute;left:calc(var(--pad) - var(--in));z-index:3;pointer-events:none}.sea p a{pointer-events:auto;text-decoration:underline 2px var(--yellow);text-underline-offset:5px}
 .sea h1{bottom:calc(clamp(30px,3.200vw,48px) + 108px);font-weight:inherit;line-height:1}
-.s-a{display:block;font-size:clamp(26px,3.050vw,48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em;margin:0 0 .28em .1em}
-.s-b{display:block;font-size:min(9.600vw,146px);font-weight:680;font-stretch:110%;letter-spacing:-.06em;line-height:.8;margin-left:-.05em}
+.s-a{display:block;font-size:clamp(26px,3.050vw,48px);font-weight:500;letter-spacing:-.017em;margin:0 0 .28em -.03em}
+.s-b{display:block;font-size:min(9.600vw,146px);font-weight:700;letter-spacing:-.03em;line-height:.8;margin-left:-.034em}
 .sea>p{bottom:clamp(28px,3vw,46px);max-width:35em;line-height:1.5;text-wrap:pretty}
 
 /* search, then every country behind its own outline */
 .lands{padding-top:clamp(72px,7vw,112px);padding-bottom:0}
 .seek{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:clamp(40px,4vw,60px)}
-.seek input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0;font-weight:560;font-size:clamp(26px,3.100vw,48px);line-height:1.2;letter-spacing:-.042em;-webkit-appearance:none;appearance:none}.seek input::placeholder{color:#8d919c}.seek input::-webkit-search-cancel-button{display:none}
+.seek input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0;font-weight:500;font-size:clamp(26px,3.100vw,48px);line-height:1.2;letter-spacing:-.018em;-webkit-appearance:none;appearance:none}.seek input::placeholder{color:#8d919c}.seek input::-webkit-search-cancel-button{display:none}
 .seek:focus-within{border-color:var(--orange)}
 .seek .btn:hover svg{transform:translateX(3px)}.seek .sort select{height:56px}
 .places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px;padding-bottom:72px}
@@ -37,13 +37,13 @@
 .p-ph{display:block;aspect-ratio:600/860;border-radius:24px;overflow:hidden;background:var(--c)}
 .p-ph img{width:100%;height:100%;object-fit:cover;clip-path:var(--a);transition:clip-path .95s cubic-bezier(.45,.05,.15,1)}
 .js .place:not(.in) img{clip-path:var(--z)}
-.place h2{margin-top:16px;font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.038em;padding-left:4px;transition:transform .5s var(--ease)}
+.place h2{margin-top:16px;font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.016em;padding-left:4px;transition:transform .5s var(--ease)}
 @media (hover:hover){.place.in:hover img{clip-path:var(--z);transition-duration:.7s;transition-timing-function:cubic-bezier(.2,.75,.2,1)}.place:hover h2{transform:translateX(6px)}}
 .place:focus-visible{outline-offset:6px;border-radius:24px}.place.in:focus-visible img{clip-path:var(--z)}
 .ask{position:relative;grid-column:span 3;isolation:isolate;overflow:hidden;border-radius:var(--R);background:var(--teal);padding:clamp(24px,3.200vw,46px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:28px;min-height:420px}
 .ask>svg{position:absolute;z-index:-1;right:-5%;top:7%;height:104%;width:auto;max-width:none}/* yellow = the countries Keep Travelling covers, pale = the ones it does not (yet) */
 .a-on{fill:var(--yellow)}.a-off{fill:#93d5d3;stroke:var(--teal);stroke-width:2.500}
-.ask p{font-weight:560;font-size:clamp(24px,2.500vw,38px);line-height:1.12;letter-spacing:-.04em;max-width:11em;text-wrap:balance}
+.ask p{font-weight:500;font-size:clamp(24px,2.500vw,38px);line-height:1.12;letter-spacing:-.017em;max-width:11em;text-wrap:balance}
 .ask.one p{font-size:clamp(20px,2.100vw,28px)}.ask.one>svg{height:54%;right:-12%;top:-3%}
 
 /* the two people behind it */
@@ -60,8 +60,8 @@
 .d-plain{position:absolute;z-index:-2;left:0;bottom:0;width:100%;height:auto;max-width:none;-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
 .d-air{position:absolute;z-index:-1;right:calc(var(--pad) - var(--in) + 1%);bottom:9vw;width:min(27vw,390px);height:auto;will-change:transform}
 .d-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,3vw,48px);width:min(64%,860px)}
-.d-t h2,.d-1{grid-column:1/-1}.d-t h2{font-size:clamp(48px,7.200vw,112px);line-height:.92;letter-spacing:-.055em}
-.d-t p{font-size:17px;line-height:1.6}.d-t .d-1{font-weight:540;font-size:clamp(21px,1.800vw,27px);line-height:1.36;letter-spacing:-.03em}
+.d-t h2,.d-1{grid-column:1/-1}.d-t h2{font-size:clamp(48px,7.200vw,112px);line-height:.92;letter-spacing:-.028em}
+.d-t p{font-size:17px;line-height:1.6}.d-t .d-1{font-weight:500;font-size:clamp(21px,1.800vw,27px);line-height:1.36;letter-spacing:-.013em}
 .dawn+*{margin-top:var(--in)}
 
 @media (min-width:1500px){.s-map{right:calc((var(--pad) - var(--in))*.2)}}

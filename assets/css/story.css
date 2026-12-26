@@ -1,8 +1,8 @@
 /* The two story parts of About Us and Privately Guided. Three sizes only: the site's heading, a lead, and the text */
-.st-lead{font-size:clamp(20px,1.7vw,25px);line-height:1.42;letter-spacing:-.022em;font-weight:520}
+.st-lead{font-size:clamp(20px,1.7vw,25px);line-height:1.42;letter-spacing:-.008em;font-weight:500}
 .st-t h2+.st-lead,.pg-met h2+.st-lead{margin-top:clamp(22px,2.2vw,34px)}
 .st-t .st-lead+p{margin-top:1.3em}.st-t p+p{margin-top:1.1em}
-.st-more{padding-top:1.1em}.st-more p+p{margin-top:1.1em}.st-more h3{margin:1.7em 0 .5em;font-size:clamp(20px,1.7vw,25px);line-height:1.3;letter-spacing:-.022em;font-weight:600;text-wrap:balance}
+.st-more{padding-top:1.1em}.st-more p+p{margin-top:1.1em}.st-more h3{margin:1.7em 0 .5em;font-size:clamp(20px,1.7vw,25px);line-height:1.3;letter-spacing:-.008em;font-weight:700;text-wrap:balance}
 .st-t mark{color:inherit;background:var(--yellow);border-radius:4px;padding:.08em .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .st-ph{overflow:hidden;border-radius:var(--R)}.st-ph img{width:100%;height:100%;object-fit:cover}
 .st .btn{margin-top:clamp(26px,2.4vw,36px)}

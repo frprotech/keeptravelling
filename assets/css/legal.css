@@ -1,8 +1,8 @@
 /* Payment Terms, Privacy Policy, Cookies, Terms and Conditions: quiet pages made for reading. Uses style.css */
 .lg-top{margin:var(--in);padding:clamp(150px,13vw,190px) calc(var(--pad) - var(--in)) 0;border-radius:var(--R);background:var(--mist)}
 .lg-top .crumbs{padding:0 0 14px}
-.lg-top h1{margin:0;font-weight:600;font-size:clamp(40px,5.4vw,84px);line-height:1;letter-spacing:-.045em}
-.lg-tabs{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:clamp(34px,4vw,60px);font-weight:560}
+.lg-top h1{margin:0;font-weight:700;font-size:clamp(40px,5.4vw,84px);line-height:1;letter-spacing:-.019em}
+.lg-tabs{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:clamp(34px,4vw,60px);font-weight:500}
 .lg-tabs a{padding:14px 0 18px;border-bottom:3px solid transparent;transition:border-color .3s}.lg-tabs a:hover{border-color:var(--haze)}.lg-tabs [aria-current]{border-color:var(--orange)}
 .lg-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(36px,6vw,104px);padding:clamp(56px,6vw,96px) var(--pad) clamp(96px,10vw,150px)}
 .lg-one{grid-template-columns:minmax(0,1fr)}
@@ -10,12 +10,13 @@
 .lg-nav a{padding:9px 0;transition:color .2s}.lg-nav a:hover{color:var(--ink)}
 .lg-tx{max-width:46em}.lg-tx p+p,.lg-tx ul+p,.lg-tx p+ul{margin-top:.9em}
 .lg-tx section{scroll-margin-top:110px}.lg-tx section+section,.lg-tx>p+section,.lg-tx>ul+section{margin-top:clamp(40px,3.6vw,56px)}
-.lg-tx h2{margin-bottom:.6em;font-size:clamp(21px,1.7vw,26px);font-weight:600;font-stretch:100%;line-height:1.25;letter-spacing:-.025em}
+.lg-tx h2{margin-bottom:.6em;font-size:clamp(21px,1.7vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.009em}
 .lg-tx ul{display:grid;gap:12px}.lg-tx li{position:relative;padding-left:26px}.lg-tx li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
-.lg-tx b{font-weight:600;margin-right:.3em}.lg-tx .lg-3{padding-left:28px}
-.lg-tx p{overflow-wrap:anywhere}.lg-tx a{font-weight:600;text-decoration:underline 2px var(--orange);text-underline-offset:5px}
+.lg-tx b{font-weight:700;margin-right:.3em}.lg-tx .lg-3{padding-left:28px}
+.lg-tx p{overflow-wrap:anywhere}.lg-tx a{font-weight:700;text-decoration:underline 2px var(--orange);text-underline-offset:5px}
 /* pale page: the menu is dark from the start */
 .top:not(.solid):not(.open){color:var(--ink)}.top:not(.solid):not(.open) .wa{background:var(--ink);color:#fff}
 .top:not(.solid):not(.open) .btn-nav{--bg:var(--ink);--fg:#fff;--dot:var(--orange);--on:#fff}
 @media (max-width:940px){.lg-body{grid-template-columns:minmax(0,1fr)}.lg-nav{display:none}.lg-tabs{gap:0 24px}.lg-tabs a{padding:10px 0 12px}}
 @media (max-width:760px){.lg-top{padding-top:124px}.lg-tabs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 28px;padding-bottom:14px}.lg-tabs a{padding:9px 0 6px;justify-self:start;border-bottom-width:2px}.lg-tx .lg-3{padding-left:14px}}
+@media (max-width:360px){.lg-tabs{gap:0 16px;font-size:15px}.lg-tabs a{white-space:nowrap;letter-spacing:-.01em}}

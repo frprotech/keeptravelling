@@ -9,9 +9,9 @@
    map         ["https://www.google.com/maps/d/embed?mid=..."]   one or more Google maps */
 import {page,btn,esc,videos,reviews,text,parts,photo,items,rows} from './kit.mjs';
 
-// width of each letter of Mona Sans 680 / 110%, in hundredths of an em: lets the headline fill the ticket exactly, whatever the name
-const EM={i:27,l:27,j:27,I:29,J:43,f:37,r:41,t:41,' ':21,'-':41,'/':47,s:56,z:55,v:60,y:59,c:61,e:61,o:63,u:65,n:65,h:65,x:63,k:64,g:64,w:84,m:101,M:94,W:106,E:66,F:64,L:58,T:65,P:69,S:69,B:72,R:75,A:78,C:79,K:76,Z:66,"'":20,'’':22,'&':78};
-const em=s=>[...s].reduce((n,c)=>n+(EM[c]??(/[A-Z]/.test(c)?80:66))-6,0)/100;
+// width of each letter of Museo 700, in hundredths of an em: lets the headline fill the ticket exactly, whatever the name
+const EM={'A':67,'B':63,'C':71,'D':72,'E':58,'F':53,'G':74,'H':77,'I':34,'J':54,'K':63,'L':56,'M':87,'N':77,'O':79,'P':60,'Q':79,'R':63,'S':55,'T':65,'U':74,'V':68,'W':99,'X':61,'Y':62,'Z':59,'a':56,'b':62,'c':54,'d':62,'e':56,'f':34,'g':61,'h':64,'i':30,'j':30,'k':55,'l':29,'m':94,'n':64,'o':62,'p':62,'q':62,'r':41,'s':47,'t':37,'u':64,'v':55,'w':84,'x':51,'y':55,'z':51,' ':26,'-':43,'/':37,':':31,"'":21,'’':24,'&':65};
+const em=s=>[...s].reduce((n,c)=>n+(EM[c]??(/[A-Z]/.test(c)?70:58))-3,0)/100;
 // "12 Nights" + the name. A name wider than max goes on two lines: always on a phone, on a desktop only if it is very long
 const name=t=>{const m=t.match(/^(\d+ (?:Nights?|Days?)) +(.+)$/i);return m?[m[1],m[2]]:['',t]};
 const lines=(b,max)=>{const w=b.split(' ');let best=[b],low=1e9;if(em(b)>max)for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],n=Math.max(...l.map(em));if(n<low){low=n;best=l}}return best};

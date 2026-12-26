@@ -1,6 +1,6 @@
 /* FAQS page. Uses style.css for tokens, tours.css for the video panel */
 /* the top of the grass lies in shade so the white menu reads like on the other pages */
-.top:not(.solid) nav a{font-weight:600}
+.top:not(.solid) nav a{font-weight:700}
 .fq-hero::after{content:"";position:absolute;inset:0 0 auto;height:230px;background:linear-gradient(rgba(66,44,16,.88),rgba(70,48,18,.74) 36%,rgba(78,54,20,.3) 72%,transparent);mix-blend-mode:multiply;pointer-events:none}
 .fq-hero h1,.fq-trees,.fq-car,.fq-sh{z-index:1}
 
@@ -15,7 +15,7 @@
 .fq-land{left:calc(var(--u)*-620);top:calc(var(--u)*-150);width:calc(var(--u)*3308);height:calc(var(--u)*1662)}
 /* a cloud passes over the words: the grass darkens, the white stays white */
 .fq-cloud{left:calc(var(--u)*-900);top:calc(var(--u)*80);width:calc(var(--u)*2800);height:calc(var(--u)*1700);background:radial-gradient(50% 50%,#a08a5c 20%,rgba(160,138,92,.86) 48%,rgba(160,138,92,.4) 74%,transparent);mix-blend-mode:multiply}
-.fq-hero h1{left:calc(var(--u)*-92);top:calc(var(--u)*478);font-size:calc(var(--u)*316);font-weight:700;font-stretch:108%;letter-spacing:-.06em;line-height:.84;color:#fff;white-space:nowrap}.fq-hero h1 span{display:block}
+.fq-hero h1{left:calc(var(--u)*-92);top:calc(var(--u)*478);font-size:calc(var(--u)*316);font-weight:700;letter-spacing:-.03em;line-height:.84;color:#fff;white-space:nowrap}.fq-hero h1 span{display:block}
 .fq-trees{left:calc(var(--u)*780);top:calc(var(--u)*700);width:calc(var(--u)*720);height:calc(var(--u)*460);filter:brightness(.74);pointer-events:none}
 .fq-path{width:calc(var(--u)*2688);height:calc(var(--u)*1512);visibility:hidden}
 .fq-car,.fq-sh{--w:calc(var(--u)*80);left:calc(var(--w)*-.5);top:calc(var(--w)*-1.010);width:var(--w);height:calc(var(--w)*2.020);transform:translate(calc(var(--u)*var(--cx,1866)),calc(var(--u)*var(--cy,1008))) rotate(var(--ca,180deg));will-change:transform}
@@ -37,12 +37,12 @@
 .fq-q summary{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:clamp(14px,1.350vw,20px) clamp(20px,2.800vw,42px);cursor:pointer;list-style:none;border-radius:var(--R);transition:padding .45s var(--ease)}.fq-q summary::-webkit-details-marker{display:none}
 .fq-q.on summary{padding-top:clamp(24px,2.600vw,38px)}
 .fq-q summary:focus-visible{border-radius:var(--R);outline-offset:-3px;outline-color:var(--ink)}
-.fq-q h2{font-size:clamp(27px,2.700vw,42px);line-height:1.100;letter-spacing:-.042em;max-width:21em}
+.fq-q h2{font-size:clamp(27px,2.700vw,42px);line-height:1.100;letter-spacing:-.018em;max-width:21em}
 .fq-q summary i{position:relative;flex:none;width:26px;height:26px;margin-top:.5vw}
 .fq-q summary i::before,.fq-q summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.500px;border-radius:3px;background:currentColor;transition:transform .45s var(--ease)}.fq-q summary i::after{transform:rotate(90deg)}.fq-q[open] summary i::after,.fq-q.on summary i::after{transform:none}.fq-q:not(.on)[open] summary i::after{transform:rotate(90deg)}html:not(.js) .fq-q[open] summary i::after{transform:none}
 @media (hover:hover){.fq-q:not(.on) summary:hover{color:#b4470c}}
 .fq-a{overflow:hidden}.fq-a>div{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:2px clamp(20px,2.800vw,42px) clamp(26px,2.800vw,42px)}
-.fq-a p{max-width:36em;font-size:clamp(18px,1.500vw,23px);line-height:1.480;font-weight:480;letter-spacing:-.015em}
+.fq-a p{max-width:36em;font-size:clamp(18px,1.500vw,23px);line-height:1.480;font-weight:300;letter-spacing:-.005em}
 .fq-next{flex:none;width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;cursor:pointer;transition:transform .3s var(--ease)}.fq-next svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
 .fq-next:focus-visible{border-radius:50%;outline-color:var(--ink)}@media (hover:hover){.fq-next:hover{transform:translateY(4px)}}html:not(.js) .fq-next{display:none}
 
@@ -63,33 +63,33 @@
 @media (prefers-reduced-motion:reduce){.fq-q *,.fq-q,.fq-mini img{transition:none!important}}
 
 /* The arrow inside an open answer says what it does */
-.fq-next{width:auto;height:48px;padding:0 6px 0 20px;border-radius:48px;display:inline-flex;align-items:center;gap:12px;font:640 15px/1 "Mona Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.fq-next{width:auto;height:48px;padding:0 6px 0 20px;border-radius:48px;display:inline-flex;align-items:center;gap:12px;font:700 15px/1 "Museo",system-ui,sans-serif;letter-spacing:0}
 .fq-next svg{width:36px;height:36px;padding:9px;border-radius:50%;background:#fff;color:var(--ink)}
 @media (max-width:700px){.fq-next{display:flex}}
 
 /* Still have a question? A short form under the list */
 .fq-ask{background:var(--mist);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:clamp(48px,5.600vw,92px) calc(var(--pad) - var(--in));margin-bottom:var(--in)}
 .fq-ask-t{grid-column:1/6}
-.fq-ask-t h2{font-size:clamp(40px,4.600vw,72px);line-height:.98;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+.fq-ask-t h2{font-size:clamp(40px,4.600vw,72px);line-height:.98;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .fq-ask-t p{margin-top:18px;color:var(--soft);font-size:clamp(17px,1.300vw,20px);max-width:22em}
 .fq-box{grid-column:7/13;display:grid;background:#fff;border-radius:22px;box-shadow:0 30px 60px -36px rgba(43,43,49,.4)}
 .fq-form{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:18px 30px 28px}
 .fq-form.gone{visibility:hidden}
 .fq-ask .fl{position:relative;padding:18px 0}
-.fq-ask .fl input,.fq-ask .fl textarea{display:block;width:100%;margin:0;border:0;border-bottom:1.5px solid var(--haze);border-radius:0;background:none;padding:4px 0 6px;height:38px;font:560 17px/1.4 "Mona Sans",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+.fq-ask .fl input,.fq-ask .fl textarea{display:block;width:100%;margin:0;border:0;border-bottom:1.5px solid var(--haze);border-radius:0;background:none;padding:4px 0 6px;height:38px;font:500 17px/1.4 "Museo",system-ui,sans-serif;letter-spacing:0;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
 .fq-ask .fl label{position:absolute;left:0;top:23px;font-size:16px;line-height:1.5;color:var(--soft);pointer-events:none;transform-origin:0 0;transition:transform .25s var(--ease)}
 .fq-ask .fl :focus+label,.fq-ask .fl :not(:placeholder-shown)+label,.fq-ask .fl :-webkit-autofill+label{transform:translateY(-23px) scale(.844)}
 .fq-ask .fl :focus{border-color:var(--orange);box-shadow:0 1.5px 0 var(--orange)}
 .fq-ask .ms{grid-column:1/-1}.fq-ask .ms textarea{height:auto;min-height:114px;line-height:38px;padding:0;resize:vertical;border:0;background:repeating-linear-gradient(transparent 0 35.8px,var(--haze) 36.6px 37.2px,transparent 38px) local}
 .fq-ask .ms :focus{box-shadow:none;background:repeating-linear-gradient(transparent 0 35.8px,var(--orange) 36.6px 37.2px,transparent 38px) local}
-.fq-ask .er{position:absolute;left:0;bottom:1px;font-size:12.5px;line-height:1.4;color:#b3261e;font-weight:560;white-space:nowrap}
+.fq-ask .er{position:absolute;left:0;bottom:1px;font-size:12.5px;line-height:1.4;color:#b3261e;font-weight:500;white-space:nowrap}
 .fq-ask .fl [aria-invalid=true]{border-color:#b3261e}
-.fq-ask .cap-q{color:var(--ink);font-weight:640;white-space:nowrap}
+.fq-ask .cap-q{color:var(--ink);font-weight:700;white-space:nowrap}
 .fq-ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fq-go{align-self:end;display:flex;justify-content:flex-end;padding-bottom:18px}.fq-go .btn{--h:54px}
 .fq-ok{grid-area:1/1;align-self:center;padding:28px 34px;outline:0}.fq-ok[hidden]{display:none}
-.fq-ty{font-size:clamp(32px,2.800vw,42px);line-height:1.06;letter-spacing:-.04em;font-weight:560;margin-bottom:12px;overflow-wrap:anywhere}.fq-ok p+p{max-width:24em;color:var(--char)}
-.fq-ok button{margin-top:22px;border:0;background:none;padding:10px 0;font:inherit;font-weight:640;text-decoration:underline 2px var(--orange);text-underline-offset:5px;cursor:pointer}
+.fq-ty{font-size:clamp(32px,2.800vw,42px);line-height:1.06;letter-spacing:-.017em;font-weight:700;margin-bottom:12px;overflow-wrap:anywhere}.fq-ok p+p{max-width:24em;color:var(--char)}
+.fq-ok button{margin-top:22px;border:0;background:none;padding:10px 0;font:inherit;font-weight:700;text-decoration:underline 2px var(--orange);text-underline-offset:5px;cursor:pointer}
 @media (max-width:1000px){.fq-ask-t{grid-column:1/-1}.fq-box{grid-column:1/-1}}
 @media (max-width:700px){.fq-ask{display:block;padding:44px 16px 16px}.fq-box{margin-top:30px;border-radius:18px}.fq-form{padding:10px 20px 24px;gap:0 18px}}
 @media (max-width:430px){.fq-form{grid-template-columns:minmax(0,1fr)}.fq-go{justify-content:flex-start;padding:8px 0 0}.fq-ask .er{white-space:normal}}

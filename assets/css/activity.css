@@ -2,15 +2,15 @@
    In this font, at line-height 1: capitals start .156em from the top, small letters .349em, the baseline is at .885em.
    style.css has the tokens, tours.css the video panel, destinations.css the two people */
 .top:not(.solid):not(.open){color:var(--ink)}.top:not(.solid):not(.open) .btn-nav{--bg:var(--ink);--fg:#fff;--dot:#fff;--on:var(--ink)}
-.wd{position:relative;display:block;width:max-content;line-height:1;font-weight:680;font-stretch:110%;letter-spacing:-.06em;white-space:nowrap}
+.wd{position:relative;display:block;width:max-content;line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 .fig{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;max-width:none;pointer-events:none}
 
 /* hero: thrilling on the left, relaxed on the right */
 .stunt{--f:min(calc((100vw - 2*var(--in) - 2*clamp(16px,3.400vw,52px))/4.160),max(calc((100svh - 262px)/1.700),16.500vw));position:relative;margin:var(--in);min-height:min(calc(100svh - 24px),62vw);border-radius:var(--R);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:calc(84px + .84*var(--f)) 0 clamp(26px,2.600vw,42px);background:linear-gradient(#8fdad4,#4bbebb 46%,#2f9f9d)}
 .stunt::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/hide.svg) 0 0/440px;opacity:.1;-webkit-mask:linear-gradient(200deg,#000,transparent 70%);mask:linear-gradient(200deg,#000,transparent 70%)}
 .stunt h1{font-weight:inherit;line-height:1}.stunt .wd{font-size:var(--f)}.st-w{color:#fff}
-.st-a{position:absolute;z-index:3;top:clamp(112px,14.500svh,150px);left:min(calc(var(--pad) - var(--in)),calc(50% - 2.078*var(--f)));font-size:clamp(26px,min(3.050vw,.150*var(--f)),48px);font-weight:540;font-stretch:104%;letter-spacing:-.04em}
-.stunt p{display:flex;justify-content:space-between;gap:20px;width:calc(4.180*var(--f));translate:calc(.020*var(--f)) 0;margin-top:clamp(2px,.600vw,10px);font-weight:560;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.035em}
+.st-a{position:absolute;z-index:3;top:clamp(112px,14.500svh,150px);left:min(calc(var(--pad) - var(--in)),calc(50% - 2.078*var(--f)));font-size:clamp(26px,min(3.050vw,.150*var(--f)),48px);font-weight:500;letter-spacing:-.017em}
+.stunt p{display:flex;justify-content:space-between;gap:20px;width:calc(4.180*var(--f));translate:calc(.020*var(--f)) 0;margin-top:clamp(2px,.600vw,10px);font-weight:500;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.015em}
 .stunt .fig{filter:drop-shadow(0 10px 9px rgba(10,66,70,.28))}
 /* the client's activities, each one being done: safari, fishing, golf, the beach */
 .f-hs{--w:.470em;--x:.560em;--y:-.590em}
@@ -72,13 +72,13 @@
 /* more about activities: the client's own photographs drop onto one pile as the text goes by */
 .tale{padding:var(--gap) var(--pad) clamp(40px,4vw,72px);isolation:isolate}
 .tl-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px);align-items:start;margin-bottom:clamp(56px,6.500vw,104px)}
-.tl-h h2{font-size:clamp(44px,5.800vw,90px);line-height:.96;letter-spacing:-.052em}.tl-h p{font-size:clamp(18px,1.500vw,21px);line-height:1.5;letter-spacing:-.015em}
+.tl-h h2{font-size:clamp(44px,5.800vw,90px);line-height:.96;letter-spacing:-.026em}.tl-h p{font-size:clamp(18px,1.500vw,21px);line-height:1.5;letter-spacing:-.005em}
 .tl{display:grid;grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,6vw,96px)}
 .print{grid-column:1;grid-row:var(--i)/-1;position:sticky;top:calc(50vh - min(17vw,235px));align-self:start;justify-self:center;width:min(30vw,410px);padding:14px 14px 48px;background:#fff;border-radius:6px;box-shadow:0 0 0 1px rgba(43,43,49,.07),0 26px 44px -26px rgba(43,43,49,.5);rotate:var(--r)}
 .print img{width:100%;height:auto;aspect-ratio:1/1.040;object-fit:cover;border-radius:2px}
 .print:nth-of-type(1){--r:-3deg}.print:nth-of-type(2){--r:2.600deg;translate:14px 6px}.print:nth-of-type(3){--r:-1.200deg;translate:-10px 10px}.print:nth-of-type(4){--r:4deg;translate:8px -6px}.print:nth-of-type(5){--r:-4.400deg;translate:-6px 4px}.print:nth-of-type(6){--r:1.400deg}.print:nth-of-type(6) img{object-position:60% 78%}
 .bit{grid-column:2;grid-row:var(--i);min-height:min(60vh,480px);display:flex;flex-direction:column;justify-content:center}
-.bit h3{text-wrap:balance;font-weight:560;font-stretch:106%;font-size:clamp(28px,2.800vw,42px);line-height:1.080;letter-spacing:-.042em;margin-bottom:18px}.bit p{max-width:34em}
+.bit h3{text-wrap:balance;font-weight:700;font-size:clamp(28px,2.800vw,42px);line-height:1.080;letter-spacing:-.018em;margin-bottom:18px}.bit p{max-width:34em}
 
 @media (max-width:940px){.stunt{min-height:0;padding-top:calc(138px + .840*var(--f))}.st-a{top:98px}}
 @media (max-width:760px){
@@ -101,7 +101,7 @@
 .dp{position:relative;display:block;border-radius:var(--R);overflow:hidden;isolation:isolate;color:#fff;aspect-ratio:16/11}
 .dp-i,.dp-i img{position:absolute;inset:0;width:100%;height:100%}.dp-i img{object-fit:cover;transition:transform 1.100s var(--ease)}
 .dp-i::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(30,30,34,.72))}
-.dp h2{position:absolute;z-index:2;left:clamp(20px,2.200vw,32px);bottom:clamp(16px,1.800vw,26px);font-size:clamp(30px,3.100vw,48px);line-height:1;letter-spacing:-.045em}
+.dp h2{position:absolute;z-index:2;left:clamp(20px,2.200vw,32px);bottom:clamp(16px,1.800vw,26px);font-size:clamp(30px,3.100vw,48px);line-height:1;letter-spacing:-.019em}
 .dp .go{background:#fff;color:var(--ink)}
 @media (hover:hover){.dp:hover .dp-i img{transform:scale(1.050)}.dp:hover .go{background:var(--orange);color:#fff}.dp:hover .go svg{transform:rotate(45deg)}}
 .dp:focus-visible{border-radius:var(--R)}

@@ -5,7 +5,7 @@
 .pg-hero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 /* a soft morning haze keeps the heading readable where the sky meets the trees */
 .pg-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(238,242,238,.82) 0%,rgba(238,242,238,.62) 26%,rgba(238,242,238,.28) 42%,rgba(238,242,238,0) 58%)}
-.pg-hero h1{position:absolute;left:calc(var(--pad) - var(--in) - .04em);top:clamp(112px,10.5vw,168px);margin:0;font-size:clamp(56px,9.2vw,150px);font-weight:660;font-stretch:108%;line-height:.86;letter-spacing:-.06em;word-spacing:.14em;white-space:nowrap}
+.pg-hero h1{position:absolute;left:calc(var(--pad) - var(--in) - .04em);top:clamp(112px,10.5vw,168px);margin:0;font-size:clamp(56px,9.2vw,150px);font-weight:700;line-height:.86;letter-spacing:-.03em;word-spacing:.02em;white-space:nowrap}
 @media (max-width:760px){.pg-hero{height:min(calc(100svh - 16px),150vw);min-height:520px}.pg-hero img{object-position:46% 60%}.pg-hero h1{font-size:min(19vw,96px);line-height:.9}.pg-hero h1 span{display:block}
   .pg-hero::before{background:linear-gradient(180deg,rgba(238,242,238,.86) 0%,rgba(238,242,238,.66) 34%,rgba(238,242,238,.3) 48%,rgba(238,242,238,0) 62%)}}
 @media (max-width:1000px) and (max-height:500px) and (orientation:landscape){.pg-hero{height:max(calc(100svh - 2*var(--in)),300px);min-height:0}.pg-hero h1{top:72px;font-size:min(12vw,84px)}.pg-hero h1 span{display:inline}}
@@ -19,13 +19,13 @@
 .pg-sky h2{position:absolute;left:calc(var(--w)*.262);top:calc(var(--w)*.052);width:10.5em;font-size:calc(var(--w)*.062);line-height:.98}
 .pg-tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);padding:clamp(48px,5vw,84px) var(--pad) 0}
 @media (max-width:940px){.pg-tx{grid-template-columns:minmax(0,1fr);gap:26px}}
-@media (max-width:760px){.pg-sky{height:calc(var(--w)*1.4)}.pg-sky img{object-position:50% 100%}.pg-sky h2{left:16px;right:8px;top:28px;width:auto;font-size:calc((100vw - 42px)/9.35)}}
+@media (max-width:760px){.pg-sky{height:calc(var(--w)*1.4)}.pg-sky img{object-position:50% 100%}.pg-sky h2{left:16px;right:8px;top:28px;width:auto;font-size:calc((100vw - 42px)/10.1)}}
 
 /* 2 Rael, and the one call to action */
 .pg-me{margin-top:var(--gap);margin-bottom:var(--in);min-height:max(min(56vw,100svh - 24px),620px);overflow:hidden;color:#fff;background:#16394d;display:grid;align-items:center}
 .pg-me figure{position:absolute;inset:0 0 auto;height:max(min(56vw,100svh - 24px),620px)}.pg-me img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
 .pg-me figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,42,60,.9),rgba(13,42,60,.72) 32%,rgba(13,42,60,0) 56%),linear-gradient(0deg,#16394d,rgba(22,57,77,0) 12%)}
 .pg-met{position:relative;width:min(50%,660px);box-sizing:content-box;padding:clamp(56px,6vw,96px) 0 clamp(56px,6vw,96px) calc(var(--pad) - var(--in))}
-.pg-sign{margin:clamp(28px,3vw,44px) 0 28px}.pg-sign b{display:block;margin-top:.9em;font-weight:600}.pg-sign span{display:block;opacity:.8}
+.pg-sign{margin:clamp(28px,3vw,44px) 0 28px}.pg-sign b{display:block;margin-top:.9em;font-weight:700}.pg-sign span{display:block;opacity:.8}
 @media (max-width:1000px){.pg-met{width:54%}}
 @media (max-width:760px){.pg-me{display:block;min-height:0}.pg-me figure{position:relative;height:104vw}.pg-me img{object-position:100% 10%}.pg-me figure::after{background:linear-gradient(0deg,#16394d,rgba(22,57,77,0) 26%)}.pg-met{width:auto;box-sizing:border-box;padding:12px 20px 36px}}

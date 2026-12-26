@@ -10,9 +10,9 @@
    Paths of pictures and pages count from the site root. */
 import {page,esc,btn,icon,data,videos,reviews,text,parts,blocks,isImg,details,faqLd} from './kit.mjs';
 const LAND=data('outlines.json');
-// advance of every letter in the headline cut of Mona Sans, so a name always fills the panel
-const EM={A:78,B:72,C:79,D:77,E:66,F:64,G:83,H:81,I:29,J:43,K:76,L:58,M:94,N:81,O:83,P:69,Q:86,R:75,S:69,T:65,U:76,V:79,W:106,X:78,Y:75,Z:66,a:66,b:66,c:61,d:66,e:61,f:37,g:64,h:65,i:27,j:27,k:64,l:27,m:101,n:65,o:63,p:66,q:66,r:41,s:56,t:41,u:65,v:60,w:83,x:63,y:59,z:55,' ':21};
-const em=s=>[...s].reduce((n,c)=>n+(EM[c]??60)/100-.06,0);
+// advance of every letter in the headline cut of Museo 700, so a name always fills the panel
+const EM={'A':67,'B':63,'C':71,'D':72,'E':58,'F':53,'G':74,'H':77,'I':34,'J':54,'K':63,'L':56,'M':87,'N':77,'O':79,'P':60,'Q':79,'R':63,'S':55,'T':65,'U':74,'V':68,'W':99,'X':61,'Y':62,'Z':59,'a':56,'b':62,'c':54,'d':62,'e':56,'f':34,'g':61,'h':64,'i':30,'j':30,'k':55,'l':29,'m':94,'n':64,'o':62,'p':62,'q':62,'r':41,'s':47,'t':37,'u':64,'v':55,'w':84,'x':51,'y':55,'z':51,' ':26,'-':43,'/':37,':':31,"'":21,'’':24,'&':65};
+const em=s=>[...s].reduce((n,c)=>n+(EM[c]??58)/100-.03,0);
 const lines=n=>{const w=n.split(' ');if(w.length<2)return[n];let best;for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...l.map(em));if(!best||m<best.m)best={m,l}}return best.l};
 const img=(R,p,cls='',lazy=true)=>`<img${cls?` class="${cls}"`:''} src="${R}${p.src}" alt="${esc(p.alt||'')}" width="${p.w}" height="${p.h}"${lazy?' loading="lazy"':''}>`;
 const to=(R,h)=>/^https?:/.test(h)?h:R+h;

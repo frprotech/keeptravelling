@@ -54,7 +54,8 @@ export function page(o,outRoot=ROOT){
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(o.ogAlt||o.title)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="${R}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${R}assets/fonts/museo-300.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="${R}assets/fonts/museo-700.otf" as="font" type="font/otf" crossorigin>
 ${o.crumbs?crumbs(R,o.crumbs).ld:''}${o.ld?`\n${o.ld}`:''}
 ${['style.css','tours.css','destinations.css',...(o.css||[])].map(c=>`<link rel="stylesheet" href="${R}assets/css/${c}">`).join('\n')}
 <script>document.documentElement.className='js'</script>
