@@ -7,6 +7,7 @@
    video        the YouTube id of the whole episode            videoPhoto        its still, 1280 x 720
    reels        the social media reels, any number: {url: embed address, photo: still}
    blog         {title, href, photo?}  the blog post that belongs to the episode
+   photos       pictures of the place, any number: {src, alt, w, h}
    faqs         one text box, any number of questions, each one a Details block (summary = question). Google and AI search read them as an FAQPage
    content      one normal text box: the episode notes from Buzzsprout, pasted as they are
    showVideos, showReviews   tick boxes for Video References and Written References */
@@ -43,7 +44,8 @@ export function build(d,outRoot){
     </div>
     <aside class="ep-side">${reels.length?`
       <div class="ep-reels"><p class="ep-h">Interview Highlights</p>${reels.map(r=>play(R,r.url,r.photo,'Interview Highlights','ep-reel')).join('')}</div>`:''}${blog?`
-      <a class="ep-blog" href="${/^https?:/.test(blog.href)?blog.href:R+blog.href}">${blog.photo?`<img src="${R}${blog.photo}" alt="" loading="lazy">`:''}<span class="ep-h">Blog</span><b>${esc(blog.title)}</b></a>`:''}
+      <a class="ep-blog" href="${/^https?:/.test(blog.href)?blog.href:R+blog.href}">${blog.photo?`<img src="${R}${blog.photo}" alt="" loading="lazy">`:''}<span class="ep-h">Blog</span><b>${esc(blog.title)}</b></a>`:''}${(d.photos||[]).length?`
+      <div class="ep-pics">${d.photos.map(p=>`<img src="${R}${p.src}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy">`).join('')}</div>`:''}
       ${btn('Plan Your African Journey',R+'contact-us/','btn-ink')}</aside>
   </div>
 </section>

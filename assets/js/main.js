@@ -50,11 +50,11 @@
   });
 
   // the floating call to action: comes up after the hero, steps aside for the footer, for any other contact button on screen,
-  // for the Privately Guided card and for the podcast player. Pages with their own bar at the foot keep that one
+  // and for the podcast player. The Privately Guided card stands on top of it. Pages with their own bar at the foot keep that one
   if (!/\/contact-us\//.test(location.pathname) && !$('.t1-nav, .d1-nav')) {
     const fab = document.createElement('a'); fab.className = 'btn fab'; fab.href = root + 'contact-us/';
     fab.innerHTML = '<span>Plan Your African Journey</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></i>'; document.body.append(fab);
-    const near = new Set(), set = () => fab.classList.toggle('in', scrollY > innerHeight * .8 && !near.size && !$('.pg-pop.in') && !$('.deck:not([hidden])'));
+    const near = new Set(), set = () => fab.classList.toggle('in', scrollY > innerHeight * .5 && !near.size && !$('.deck:not([hidden])'));
     const io = new IntersectionObserver(es => { es.forEach(e => near[e.isIntersecting ? 'add' : 'delete'](e.target)); set(); });
     [$('.foot'), ...$$('main .btn[href*="contact-us"]')].forEach(x => x && io.observe(x));
     addEventListener('scroll', set, { passive: true }); addEventListener('click', () => setTimeout(set, 450)); set();

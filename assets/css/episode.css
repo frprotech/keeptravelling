@@ -31,6 +31,9 @@
 .ep-faq summary svg{flex:none;width:24px;fill:none;stroke:var(--orange);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}.ep-faq [open] summary svg{transform:rotate(180deg)}
 .ep-faq details>div{padding:0 44px 24px 0;max-width:44em;line-height:1.65}
 .epg~.apps{padding-top:clamp(96px,10vw,160px)}
+/* photos of the place: the column is then taller than the screen, so it scrolls along */
+.ep-side:has(.ep-pics){position:static}.ep-pics{display:grid;gap:16px;width:100%}.ep-pics img{width:100%;height:auto;border-radius:20px}
+@media (max-width:940px){.ep-pics{grid-template-columns:1fr 1fr;gap:10px}.ep-pics img{border-radius:14px}}
 @media (max-width:940px){.ep-top,.ep-in{grid-template-columns:minmax(0,1fr)}.ep-cov{width:min(360px,70%)}.ep-side{position:static;max-width:420px}}
 @media (max-width:760px){.epg{padding-top:calc(72px + 40px)}.epg h1{font-size:29px}.ep-in{margin-top:56px}}
 /* white page: the menu is dark from the start */
