@@ -92,7 +92,7 @@
   .over{padding:30px 20px 64vw;justify-content:flex-start}.over p{max-width:none;font-size:27px}.over img{top:auto;bottom:5%;width:96%;max-width:none;height:auto}
   .hall h2{font-size:15.500vw;margin-bottom:26px}.door{--d:84px;padding:var(--d) 16px 132px}.hang{padding-left:24px;padding-right:24px}.hang p{font-size:16.500px}
 }
-@media (max-width:360px){.pages button{width:40px;height:44px}}
+@media (max-width:360px){.pages button{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.s-ph img,.over img{transition:none}.js .over:not(.in) img{transform:none}}
 @media (max-width:940px) and (max-height:500px) and (orientation:landscape){.rack{--w:112px;padding-top:88px}.r-h{flex-direction:row;align-items:flex-end}.r-a{font-size:20px}.r-b{font-size:10.500vw}.r-h p{font-size:14px;max-width:19em;margin-bottom:14px}.rail{margin-top:8px}}
 

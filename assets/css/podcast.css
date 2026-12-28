@@ -126,7 +126,9 @@
 @media (max-width:360px){.clip>i span{display:none!important}.guide .pages{flex-wrap:wrap}}
 
 /* one card left in the pair (Plan Your African Journey) */
-.pair.one{grid-template-columns:minmax(0,1fr)}.pair.one article{min-height:clamp(420px,34vw,580px)}
+.pair.one{grid-template-columns:minmax(0,1fr)}.pair.one article{min-height:0;padding:clamp(28px,2.600vw,40px) calc(var(--pad) - var(--in))}.pair.one h2{font-size:clamp(28px,2.600vw,40px)}.pair.one p{margin:.7em 0 1.300em;font-size:17px}
+@media (min-width:761px){.pair.one .plan img{height:clamp(220px,19vw,300px)}}
+@media (max-width:760px){.pair.one article{padding:30px 22px}.pair.one .plan{gap:0}.pair.one .plan img{width:104px;align-self:flex-end;margin-top:-88px}}
 .pair.one .plan div{max-width:36em}
 /* trailers: Season One and Season Two side by side, no yellow */
 
@@ -170,3 +172,5 @@
 /* the episode page shows the apps in one wide block */
 .apps h2{max-width:14em;margin-bottom:clamp(24px,2.6vw,40px)}.apps .apl{grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:1000px){.apps .apl{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:760px){.apps .apl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* nine page numbers on a phone: round, five and four */
+@media (max-width:760px){.guide .pages{flex-wrap:wrap;gap:10px;max-width:290px;margin-left:auto;margin-right:auto}.guide .pages button{width:48px;height:48px;font-size:17px}}

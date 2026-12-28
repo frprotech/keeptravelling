@@ -19,22 +19,26 @@
 .ep-v img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.ep-v:hover img{transform:scale(1.03)}
 .ep-v i{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}.ep-v i svg{width:22px;fill:var(--ink)}.ep-wide i{left:50%;top:50%;bottom:auto;width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--orange)}.ep-wide i svg{width:36px;fill:#fff}
 .ep-reel.on{aspect-ratio:9/16;max-width:320px}.ep-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* beside the text: the reels, the blog post, the call to action */
-.ep-side{position:sticky;top:110px;display:grid;gap:26px;justify-items:start}.ep-reels{display:grid;gap:16px;width:100%}
-.ep-h{font-weight:700;font-size:20px;letter-spacing:-.009em}
-.ep-blog{display:grid;gap:10px;width:100%}.ep-blog img{width:100%;height:auto;border-radius:20px}.ep-blog b{font-weight:500;font-size:18px;line-height:1.35;text-decoration:underline 2px transparent;text-underline-offset:5px}.ep-blog:hover b{text-decoration-color:var(--orange)}
-/* the questions */
-.ep-faq{margin-bottom:clamp(48px,5vw,80px)}.ep-faq h2{margin-bottom:.5em}
-.ep-faq details{border-top:1px solid var(--line)}.ep-faq>details:last-of-type{border-bottom:1px solid var(--line)}
-.ep-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none}.ep-faq summary::-webkit-details-marker{display:none}
-.ep-faq h3{font-weight:500;font-size:clamp(18px,1.45vw,22px);line-height:1.3;letter-spacing:-.009em}
+/* the tabs stand beside the open part and stay in sight */
+.ep-in{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.ep-side{grid-column:2;grid-row:1;position:sticky;top:110px;display:grid;gap:22px;justify-items:start}.ep-main{grid-column:1;grid-row:1}
+.ep-tabs{display:grid;width:100%;border-radius:var(--R);background:var(--mist);padding:10px}
+.ep-tabs a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 22px;border-radius:20px;font-weight:500;font-size:clamp(18px,1.400vw,21px);letter-spacing:-.009em;transition:background .25s,color .25s}
+.ep-tabs small{font-size:15px;font-weight:700;color:var(--soft);transition:color .25s}
+@media (hover:hover){.ep-tabs a:hover{background:#fff}}.ep-tabs a[aria-selected=true]{background:var(--ink);color:#fff}.ep-tabs [aria-selected=true] small{color:var(--yellow)}
+.ep-pan+.ep-pan{margin-top:clamp(48px,5vw,80px)}.js .ep-pan[hidden]{display:none}.js .ep-pan{margin-top:0}
+.ep-pan>h2{margin-bottom:.6em}
+.ep-net+.ep-net{margin-top:44px}.ep-net h3{font-size:20px;letter-spacing:-.009em;margin-bottom:14px}.ep-net>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px;align-items:start}
+.ep-blog{max-width:640px}.ep-blog img{width:100%;height:auto;border-radius:20px}.ep-blog h3{margin-top:24px;font-size:clamp(24px,2.100vw,32px);line-height:1.15;letter-spacing:-.016em;text-wrap:balance}.ep-blog h3 a:hover{color:#b8440a}.ep-blog p{margin:14px 0 26px;line-height:1.6}
+/* the questions, in groups */
+.ep-faq>h3{text-wrap:balance;font-weight:700;font-size:clamp(21px,1.800vw,27px);line-height:1.2;letter-spacing:-.014em;margin:clamp(38px,3.600vw,56px) 0 14px}.ep-faq>h3:first-child{margin-top:0}
+.ep-faq details{border-top:1px solid var(--line)}.ep-faq details:last-child{border-bottom:1px solid var(--line)}
+.ep-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;cursor:pointer;list-style:none}.ep-faq summary::-webkit-details-marker{display:none}
+.ep-faq summary>:first-child{margin:0;text-wrap:pretty;font-weight:500;font-size:clamp(18px,1.300vw,20px);line-height:1.35;letter-spacing:-.009em}
 .ep-faq summary svg{flex:none;width:24px;fill:none;stroke:var(--orange);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}.ep-faq [open] summary svg{transform:rotate(180deg)}
 .ep-faq details>div{padding:0 44px 24px 0;max-width:44em;line-height:1.65}
 .epg~.apps{padding-top:clamp(96px,10vw,160px)}
-/* photos of the place: the column is then taller than the screen, so it scrolls along */
-.ep-side:has(.ep-pics){position:static}.ep-pics{display:grid;gap:16px;width:100%}.ep-pics img{width:100%;height:auto;border-radius:20px}
-@media (max-width:940px){.ep-pics{grid-template-columns:1fr 1fr;gap:10px}.ep-pics img{border-radius:14px}}
-@media (max-width:940px){.ep-top,.ep-in{grid-template-columns:minmax(0,1fr)}.ep-cov{width:min(360px,70%)}.ep-side{position:static;max-width:420px}}
+@media (max-width:940px){.ep-top,.ep-in{grid-template-columns:minmax(0,1fr)}.ep-cov{width:min(360px,70%)}.ep-side,.ep-main{grid-column:1;grid-row:auto}.ep-side{position:static}.ep-side>.btn{display:none}.ep-tabs{grid-template-columns:repeat(4,auto)}.ep-tabs a{min-height:52px;justify-content:center;padding:0 14px;text-align:center;font-size:17px}}
+@media (max-width:760px){.ep-tabs{grid-template-columns:1fr 1fr;gap:4px}}
 @media (max-width:760px){.epg{padding-top:calc(72px + 40px)}.epg h1{font-size:29px}.ep-in{margin-top:56px}}
 /* white page: the menu is dark from the start */
 .top:not(.solid):not(.open){color:var(--ink)}.top:not(.solid):not(.open) .wa{background:var(--ink);color:#fff}

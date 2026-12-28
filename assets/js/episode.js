@@ -5,3 +5,18 @@ document.querySelectorAll('.ep-v').forEach(b => b.addEventListener('click', () =
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
   document.querySelector('.ep-play')?.pause(); b.classList.add('on'); b.append(f);
 }));
+
+// Four tabs: FAQs, Social Media Videos, Blog, Show Notes. Without this script they simply stand one under the other
+(() => {
+  const tabs = [...document.querySelectorAll('.ep-tabs a')], pans = tabs.map(t => document.querySelector(t.hash)), bar = tabs[0]?.parentNode; if (!bar) return;
+  bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', document.querySelector('h1').textContent);
+  tabs.forEach((t, i) => { t.id = 'tab-' + t.hash.slice(1); t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', pans[i].id); pans[i].setAttribute('role', 'tabpanel'); pans[i].setAttribute('aria-labelledby', t.id); });
+  const open = n => tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; pans[i].hidden = !on; if (!on) pans[i].querySelectorAll('.ep-v.on').forEach(v => { v.classList.remove('on'); v.querySelector('iframe')?.remove(); }); });
+  // a long tab may be scrolled far down: the next one starts at its top
+  const top = () => { const y = document.querySelector('.ep-in').getBoundingClientRect().top + scrollY - 110; if (scrollY > y) scrollTo({ top: y }); };
+  tabs.forEach((t, i) => t.addEventListener('click', e => { e.preventDefault(); open(i); top(); try { history.replaceState(null, '', t.hash); } catch { } }));
+  bar.addEventListener('keydown', e => { const i = tabs.indexOf(document.activeElement), n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (i < 0 || n == null) return; e.preventDefault(); const m = (n + tabs.length) % tabs.length; tabs[m].focus(); open(m); });
+  const from = () => tabs.findIndex(t => t.hash === location.hash); open(Math.max(0, from()));
+  if (from() >= 0) requestAnimationFrame(() => document.querySelector('.ep-in').scrollIntoView());
+  addEventListener('hashchange', () => from() >= 0 && open(from()));
+})();

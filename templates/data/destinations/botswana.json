@@ -29,6 +29,15 @@
   }
  ],
  "activities": [
-  {"name": "Safari", "href": "activity/african-safari-holidays/#botswana", "photo": {"src": "assets/site/safari/lions-riverbank.webp", "w": 1800, "h": 860, "alt": "Lions resting on a sandy riverbank above the water in a quiet safari setting"}}
+  {
+   "name": "Safari",
+   "href": "activity/african-safari-holidays/#botswana",
+   "photo": {
+    "src": "assets/img/act-safari.webp",
+    "w": 2200,
+    "h": 1238,
+    "alt": "A safari vehicle watching lions on granite boulders at sunset", "at": "91% 50%"
+   }
+  }
  ]
 }

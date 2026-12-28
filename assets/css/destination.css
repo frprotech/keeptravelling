@@ -32,7 +32,7 @@
 .d1-tall{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,8vw,120px)}.d1-tall .d1-p{align-self:end;padding-bottom:7%}.d1-tall p{font-size:clamp(18px,1.600vw,22px);line-height:1.55;letter-spacing:-.005em}
 .d1-wide{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);margin-right:calc(var(--in) - var(--pad))}.d1-wide img{order:2;border-radius:var(--R)}
 .d1-tall+.d1-wide{margin-top:calc(clamp(64px,7.500vw,120px)*-.4)}
-.d1-first{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px)}.d1-first img{order:2}.d1-first .d1-lead{font-size:clamp(23px,2.200vw,32px);max-width:none}
+.d1-first{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px)}.d1-first img{order:2}.d1-first .d1-lead{font-size:clamp(21px,1.800vw,27px);max-width:none}
 .d1-bare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,90px)}
 
 /* chapters: the name on the left, the text on the right, as many as there are */

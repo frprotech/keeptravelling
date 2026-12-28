@@ -6,7 +6,7 @@
    content          text before the first Heading 2 = overview, its first paragraph is set large, a picture stands beside the paragraph after it.
                     Heading 2 = a chapter (Culture, People, ...). A last paragraph that begins with "Contact us" becomes the big link, a picture before it stands beside it.
                     A Heading 2 with Details blocks under it = the questions. A question without an answer links to Contact Us
-   tours            [{name,text,from,price,href,photo}], 0 to 6     activities   [{name,text?,href,photo}], any number, none shows noActivities ("No activities found.")
+   tours            [{name,text,from,price,href,photo}], 0 to 6     activities   [{name,text?,href,photo}], any number, the photo is the one of that card on the Activities page (photo.at = its focus point), none shows noActivities ("No activities found.")
    Paths of pictures and pages count from the site root. */
 import {page,esc,btn,icon,data,videos,reviews,text,parts,blocks,isImg,details,faqLd} from './kit.mjs';
 const LAND=data('outlines.json');
@@ -14,7 +14,7 @@ const LAND=data('outlines.json');
 const EM={'A':67,'B':63,'C':71,'D':72,'E':58,'F':53,'G':74,'H':77,'I':34,'J':54,'K':63,'L':56,'M':87,'N':77,'O':79,'P':60,'Q':79,'R':63,'S':55,'T':65,'U':74,'V':68,'W':99,'X':61,'Y':62,'Z':59,'a':56,'b':62,'c':54,'d':62,'e':56,'f':34,'g':61,'h':64,'i':30,'j':30,'k':55,'l':29,'m':94,'n':64,'o':62,'p':62,'q':62,'r':41,'s':47,'t':37,'u':64,'v':55,'w':84,'x':51,'y':55,'z':51,' ':26,'-':43,'/':37,':':31,"'":21,'’':24,'&':65};
 const em=s=>[...s].reduce((n,c)=>n+(EM[c]??58)/100-.03,0);
 const lines=n=>{const w=n.split(' ');if(w.length<2)return[n];let best;for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...l.map(em));if(!best||m<best.m)best={m,l}}return best.l};
-const img=(R,p,cls='',lazy=true)=>`<img${cls?` class="${cls}"`:''} src="${R}${p.src}" alt="${esc(p.alt||'')}" width="${p.w}" height="${p.h}"${lazy?' loading="lazy"':''}>`;
+const img=(R,p,cls='',lazy=true)=>`<img${cls?` class="${cls}"`:''} src="${R}${p.src}" alt="${esc(p.alt||'')}" width="${p.w}" height="${p.h}"${p.at?` style="object-position:${p.at}"`:''}${lazy?' loading="lazy"':''}>`;
 const to=(R,h)=>/^https?:/.test(h)?h:R+h;
 
 // the land as a slab of earth: layers below, light on the walls, then the top

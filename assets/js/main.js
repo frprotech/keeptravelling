@@ -17,7 +17,7 @@
   addEventListener('keydown', e => e.key === 'Escape' && !drawer.hidden && menu(false));
   matchMedia('(min-width:1101px)').addEventListener('change', e => e.matches && menu(false));
 
-  // Privately Guided: the full section lives on the home page only. Every other page offers it in a small card
+  // Privately Guided has its own page. The home page only links to it in the footer, every other page offers it in a small card
   // that comes up after a while or half way down the page. Closed, it stays away for three days; opened, for a month.
   const root = $('.brand')?.getAttribute('href') || './';
   if (root !== './' && !/\/privately-guided\//.test(location.pathname) && !$('.lg-body')) {
@@ -26,7 +26,7 @@
       const card = document.createElement('aside');
       card.className = 'pg-pop'; card.setAttribute('aria-label', 'Privately Guided'); card.hidden = true;
       card.innerHTML = `<button class="pg-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<img src="${root}assets/site/destinations/rael.webp" alt="Rael Zieve with a young family member at a beach resort" width="692" height="380" loading="lazy">
+<img src="${root}assets/img/guided-card.webp" alt="Two travellers met beside a small plane on a bush airstrip" width="692" height="380" loading="lazy">
 <div><p class="pg-q">Do you want to be privately guided?</p><p>Travel Africa with Rael Zieve, enjoying personal guidance from departure to return on a seamless, luxury private journey</p>
 <a class="btn btn-ink" href="${root}privately-guided/"><span>Read More</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></i></a></div>`;
       if ($('.t1-nav, .deck')) card.classList.add('lift');

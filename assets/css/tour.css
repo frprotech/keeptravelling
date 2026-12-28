@@ -23,7 +23,7 @@
 .t1-in ul{width:100%;margin:clamp(8px,1.800svh,20px) 0 auto}.t1-in li{padding:clamp(3px,.720svh,8px) 0;font-weight:500;font-size:clamp(15.500px,2.050svh,19px);line-height:1.350;letter-spacing:-.007em;border-top:1.500px dashed rgba(43,43,49,.26)}.t1-in li:first-child{border:0}.t1-pr+ul li:first-child{border-top:1.500px dashed rgba(43,43,49,.26)}
 .t1-in .btn{margin-top:14px}
 .t1-bare .t1-body::after{inset:0;height:auto;mix-blend-mode:normal;background:url(../img/hide.svg) 0 0/440px;opacity:.12}
-@media (min-width:1700px){.t1-stub{transform:rotate(1deg)}.t1-in{max-width:480px}.t1-in li{font-size:22px;padding:12px 0}.top:not(.solid) .nav{transform:translateX(-26px)}}
+@media (min-width:1700px){.t1-stub{transform:rotate(1deg)}.t1-in{max-width:480px}.t1-in li{font-size:22px;padding:12px 0}}
 
 /* Overview, Itinerary, Interactive Map: rides along at the foot of the window */
 .t1-nav{position:sticky;z-index:20;top:calc(100svh - 96px);height:0;pointer-events:none}
@@ -124,3 +124,8 @@
 
 /* the opening picture under 1400 wide: it stands beside the words instead of under them, so it stays sharp */
 @media (min-width:761px){.t1-over article.t1-mid:nth-child(4n+1){align-items:center;grid-template-rows:auto auto}.t1-over article.t1-mid:nth-child(4n+1) img{grid-area:1/1/3/8;margin:0;aspect-ratio:3/2;object-position:50% 50%}.t1-over article.t1-mid:nth-child(4n+1) h2{grid-area:1/8/2/13;align-self:end;margin-left:clamp(12px,2vw,36px);font-size:clamp(28px,3.4vw,54px);line-height:1.05}.t1-over article.t1-mid:nth-child(4n+1) .t1-p{grid-area:2/8/3/13;align-self:start;margin:22px 0 0 clamp(12px,2vw,36px)}}
+/* the menu stays on the photo at every width and never runs onto the yellow stub */
+@media (min-width:1181px){.top:not(.solid) .nav{transform:translateX(-44px)}}
+@media (min-width:1181px) and (max-width:1320px){.top:not(.solid) .nav{gap:26px}}
+@media (min-width:1700px){.top:not(.solid) .nav{transform:translateX(-78px)}}
+@media (min-width:2300px){.top:not(.solid) .nav{transform:translateX(-112px)}}

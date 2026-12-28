@@ -31,9 +31,9 @@
 .seek input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0;font-weight:500;font-size:clamp(26px,3.100vw,48px);line-height:1.2;letter-spacing:-.018em;-webkit-appearance:none;appearance:none}.seek input::placeholder{color:#8d919c}.seek input::-webkit-search-cancel-button{display:none}
 .seek:focus-within{border-color:var(--orange)}
 .seek .btn:hover svg{transform:translateX(3px)}.seek .sort select{height:56px}
-.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px;padding-bottom:72px}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px;padding-bottom:clamp(72px,7vw,112px)}
 .place{position:relative;top:0}.place[hidden]{display:none}
-@media (min-width:941px){.place.low,.ask{top:72px}}
+@media (min-width:941px){.place.low,.ask{top:72px}/* its foot stands level with the foot of the photo beside it */.js .ask,.ask{margin-bottom:calc(88px + 1.1*clamp(22px,2vw,30px));min-height:0}}
 .p-ph{display:block;aspect-ratio:600/860;border-radius:24px;overflow:hidden;background:var(--c)}
 .p-ph img{width:100%;height:100%;object-fit:cover;clip-path:var(--a);transition:clip-path .95s cubic-bezier(.45,.05,.15,1)}
 .js .place:not(.in) img{clip-path:var(--z)}
