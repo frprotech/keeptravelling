@@ -344,6 +344,11 @@ p{text-wrap:pretty}
 
 /* the floating call to action. Not on phones, where Contact Us already stays in the bar at the top */
 .fab{position:fixed;z-index:29;right:calc(var(--in) + 12px);bottom:calc(var(--in) + 12px);box-shadow:0 18px 34px -14px rgba(43,43,49,.6);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .35s,visibility .35s,transform .5s var(--ease),gap .4s var(--ease)}
+.ck{position:fixed;z-index:45;left:var(--in);bottom:var(--in);width:min(430px,calc(100vw - 2*var(--in)));background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 20px;box-shadow:0 0 0 1px rgba(182,189,203,.35),0 40px 70px -30px rgba(43,43,49,.55);opacity:0;transform:translateY(24px);transition:opacity .4s,transform .5s var(--ease)}
+.ck.in{opacity:1;transform:none}.ck p{font-size:16px;line-height:1.5}.ck a{font-weight:500;text-decoration:underline 2px var(--orange);text-underline-offset:4px}
+.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.ck .btn{--h:48px;justify-content:center;padding:0 18px;font-size:16px}.ck-no{--bg:var(--mist);--fg:var(--ink)}
+@media (min-width:1101px){.ck{width:max-content;display:flex;align-items:center;gap:26px;padding:11px 11px 11px 26px;border-radius:40px}.ck div{display:flex;margin:0}}.ck.lift{bottom:calc(var(--in) + 96px)}
+@media (max-width:760px){.ck{border-radius:20px;padding:16px}.ck p{font-size:15px}.ck.lift{bottom:calc(var(--in) + 76px)}.ck div{margin-top:12px}.ck .btn{--h:46px}}
 .fab.in{opacity:1;visibility:visible;transform:none}
 @media (max-width:760px){.fab{display:none}}
 

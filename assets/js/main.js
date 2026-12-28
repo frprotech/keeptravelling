@@ -17,6 +17,22 @@
   addEventListener('keydown', e => e.key === 'Escape' && !drawer.hidden && menu(false));
   matchMedia('(min-width:1101px)').addEventListener('change', e => e.matches && menu(false));
 
+  // Cookies: a small card until the visitor chooses. The choice is kept in the browser ('yes' or 'no') and told to the page as the event kt-cookies.
+  // Google Analytics and Microsoft Clarity may only be loaded after 'yes'. The Cookies page has a button that opens the card again
+  const home = $('.brand')?.getAttribute('href') || './', CK = 'kt-cookies';
+  const cookies = () => {
+    if ($('.ck')) return;
+    const c = document.createElement('section'); c.className = 'ck'; c.setAttribute('aria-label', 'Cookies');
+    c.innerHTML = `<p>We use cookies to see how visitors use our website, so that we can improve it. <a href="${home}cookies/">Read more</a></p><div><button type="button" class="btn btn-ink" data-ck="yes"><span>Accept</span></button><button type="button" class="btn ck-no" data-ck="no"><span>Decline</span></button></div>`;
+    if ($('.t1-nav, .d1-nav')) c.classList.add('lift');
+    c.addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (!b) return;
+      try { localStorage.setItem(CK, b.dataset.ck); } catch {} c.classList.remove('in'); setTimeout(() => c.remove(), 400); dispatchEvent(new CustomEvent('kt-cookies', { detail: b.dataset.ck })); });
+    document.body.append(c); setTimeout(() => c.classList.add('in'), 60);
+  };
+  let chosen = null; try { chosen = localStorage.getItem(CK); } catch {}
+  if (!chosen) setTimeout(cookies, 1200);
+  $$('[data-cookies]').forEach(b => b.onclick = cookies);
+
   // Privately Guided has its own page. The home page only links to it in the footer, every other page offers it in a small card
   // that comes up after a while or half way down the page. Closed, it stays away for three days; opened, for a month.
   const root = $('.brand')?.getAttribute('href') || './';
@@ -33,9 +49,9 @@
       document.body.append(card);
       const away = days => { try { localStorage.setItem(key, Date.now() + days * 864e5); } catch {} };
       let shown = false, timer;
-      const show = () => { if (shown) return; shown = true; clearTimeout(timer); removeEventListener('scroll', half); card.hidden = false; requestAnimationFrame(() => card.classList.add('in')); };
+      const show = () => { if (shown || $('.ck')) return; shown = true; clearTimeout(timer); removeEventListener('scroll', half); card.hidden = false; requestAnimationFrame(() => card.classList.add('in')); };
       const half = () => scrollY > (document.documentElement.scrollHeight - innerHeight) * .45 && show();
-      timer = setTimeout(show, 25000); addEventListener('scroll', half, { passive: true });
+      timer = setTimeout(show, 25000); addEventListener('kt-cookies', () => { clearTimeout(timer); timer = setTimeout(show, 20000); }); addEventListener('scroll', half, { passive: true });
       $('.pg-x', card).onclick = () => { away(3); card.classList.remove('in'); setTimeout(() => card.remove(), 400); };
       $('a', card).onclick = () => away(30);
     }

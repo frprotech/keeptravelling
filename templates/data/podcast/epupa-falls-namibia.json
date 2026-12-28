@@ -13,9 +13,49 @@
  "videoPhoto": "assets/site/podcast/video-19971898.webp",
  "reels": [
   {
-   "url": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2319577542172186%2F&show_text=false&width=267&t=0",
-   "photo": "assets/site/podcast/19971898.webp",
-   "on": "Facebook"
+   "url": "https://www.facebook.com/reel/1156668693492449/",
+   "title": "Who Should Make the Journey to Epupa?",
+   "photo": "assets/site/podcast/epupa-facebook-1.webp"
+  },
+  {
+   "url": "https://www.facebook.com/reel/2915204242170475/",
+   "title": "What Does Remote Namibia Really Feel Like?",
+   "photo": "assets/site/podcast/epupa-facebook-2.webp"
+  },
+  {
+   "url": "https://www.facebook.com/reel/2319577542172186/",
+   "title": "This isn't a 'living museum'",
+   "photo": "assets/site/podcast/epupa-facebook-3.webp"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfFtbeIj-2F/",
+   "title": "Already done Namibia’s classic route? Go here next.",
+   "photo": "assets/site/podcast/epupa-instagram-1.webp"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfDFIY3n7mQ/",
+   "title": "The right way to visit a Himba village.",
+   "photo": "assets/site/podcast/epupa-instagram-2.webp"
+  },
+  {
+   "url": "https://www.instagram.com/reel/De97kjqCMw5/",
+   "title": "This is what “off the beaten track” really looks like.",
+   "photo": "assets/site/podcast/epupa-instagram-3.webp"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7516545500435890176/",
+   "title": "Why repeat Namibia visitors head north.",
+   "photo": "assets/site/podcast/epupa-linkedin-1.webp"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7516545095769161728/",
+   "title": "Authentic cultural tourism starts with permission.",
+   "photo": "assets/site/podcast/epupa-linkedin-2.webp"
+  },
+  {
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7516544693501911040/",
+   "title": "A one-month job became a life in tourism.",
+   "photo": "assets/site/podcast/epupa-linkedin-3.webp"
   }
  ],
  "blog": {

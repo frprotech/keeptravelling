@@ -2,5 +2,5 @@
  "title": "Cookies",
  "seo": "Cookies | Keep Travelling",
  "desc": "Cookies of Keep Travelling.",
- "content": "<p>We dont use cookies to track you!</p>\n<p><a href=\"{R}contact-us/\">Contact Us Today</a></p>"
+ "content": "<p>We use cookies to see how visitors use our website, so that we can improve it.</p>\n<h2>What We Use</h2>\n<ul><li><b>Google Analytics</b> counts visits and shows us which pages are read.</li><li><b>Microsoft Clarity</b> shows us how visitors move through a page.</li></ul>\n<p>Videos and podcast players from YouTube, Facebook, Instagram, LinkedIn and Buzzsprout may set their own cookies when you play them.</p>\n<h2>Your Choice</h2>\n<p>We only use Google Analytics and Microsoft Clarity if you choose Accept. If you choose Decline, the website works in the same way. Your choice is saved in your browser and you can change it at any time.</p>\n<p><button type=\"button\" class=\"btn btn-ink\" data-cookies><span>Change Your Choice</span></button></p>\n<p>Read more in our <a href=\"{R}privacy-policy/\">Privacy Policy</a>, or <a href=\"{R}contact-us/\">contact us today</a>.</p>"
 }
