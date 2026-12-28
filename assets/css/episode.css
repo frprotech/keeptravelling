@@ -41,7 +41,7 @@
 @media (max-width:760px){.ep-tabs{grid-template-columns:1fr 1fr;gap:4px}}
 @media (max-width:760px){.epg{padding-top:calc(72px + 40px)}.epg h1{font-size:29px}.ep-in{margin-top:56px}}
 /* white page: the menu is dark from the start */
-.top:not(.solid):not(.open){color:var(--ink)}.top:not(.solid):not(.open) .wa{background:var(--ink);color:#fff}
+.top:not(.solid):not(.open){color:var(--ink)}
 .top:not(.solid):not(.open) .btn-nav{--bg:var(--ink);--fg:#fff;--dot:var(--orange);--on:#fff}
 .ep-body ul{list-style:disc}
 @media (max-width:760px){.ep-wide i{width:62px;height:62px;margin:-31px 0 0 -31px}.ep-wide i svg{width:26px}.ep-faq details>div{padding-right:0}}
