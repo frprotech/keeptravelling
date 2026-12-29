@@ -52,5 +52,27 @@
    "href": "tours/12-nights-botswana/",
    "photo": "assets/site/tours/12-nights-botswana.webp"
   }
+ ],
+ "faqs": [
+  {
+   "q": "How many guests stay at Camp Okavango?",
+   "a": "Camp Okavango hosts a maximum of 24 guests, in eleven safari suites and one family suite with two en-suite bedrooms."
+  },
+  {
+   "q": "Are children welcome at Camp Okavango?",
+   "a": "Yes, children aged six and older are welcome."
+  },
+  {
+   "q": "Does Camp Okavango offer game drives?",
+   "a": "No. Camp Okavango is a water-based camp and does not offer game drives in safari vehicles. You explore by motorboat, by mokoro and on guided bush walks on nearby islands."
+  },
+  {
+   "q": "Is there Wi-Fi and electricity in the rooms?",
+   "a": "Yes. There is 24-hour solar-powered electricity with 220V plugs in the guest rooms, and Wi-Fi in the rooms via a satellite link. A continuous connection cannot be guaranteed."
+  },
+  {
+   "q": "Can I sleep under the stars in the Okavango Delta?",
+   "a": "Yes, if you stay three nights or more. The sleep-out deck has a comfortable bed with a mosquito net, a bathroom and everything you need for a restful night outdoors."
+  }
  ]
 }

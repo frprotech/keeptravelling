@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, PER = 6;
-  const E = JSON.parse($('#eps').textContent), N = E.length - 1, audio = new Audio(); audio.preload = 'none';
+  const E = JSON.parse($('#eps').textContent), N = $$('.epi').length, audio = new Audio(); audio.preload = 'none';
   const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const glass = $('.air .glass'), knobR = $('.k-r'), knobL = $('.k-l'), deck = $('.deck'), air = $('.air'), where = {};
   let cur = 0, loaded = -1, away = false, shut = true;
@@ -70,11 +70,11 @@
   // an episode with its own page links to it from its cover, title and highlights. The pop-up is only for the ones whose page is not made yet
   $$('button.clip').forEach(b => b.onclick = () => { audio.pause(); const v = b.dataset.clip, f = document.createElement('iframe'); if (disk && !served && !v.startsWith('http')) return open(`https://www.youtube.com/watch?v=${v}`, '_blank', 'noopener'); f.src = v.startsWith('http') ? v : disk ? `${local}?v=${v}` : `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label'); slot.replaceChildren(f); phone.setAttribute('aria-label', f.title); phone.showModal(); });
   phone.addEventListener('close', () => slot.replaceChildren()); $('.q-x', phone).onclick = () => phone.close(); phone.addEventListener('click', e => e.target === phone && phone.close());
-  $$('[data-frame]').forEach(b => b.onclick = () => { const a = b.parentNode, old = $('iframe', a); $$('.ps-g iframe').forEach(f => f.remove()); $$('.ps-g .on').forEach(x => x.classList.remove('on')); if (old) return; audio.pause(); const f = document.createElement('iframe'); f.src = b.dataset.frame; f.height = b.dataset.h; f.title = $('div p', a).textContent + ': ' + $('h3', a).textContent; f.allow = 'autoplay; encrypted-media; clipboard-write'; a.append(f); b.classList.add('on'); });
+  $$('[data-frame]').forEach(b => b.onclick = () => { const a = b.closest('article'), old = $('iframe', a); $$('.ps-g iframe').forEach(f => f.remove()); $$('.ps-g .on').forEach(x => x.classList.remove('on')); if (old) return; audio.pause(); const f = document.createElement('iframe'); f.src = b.dataset.frame; f.height = b.dataset.h; f.title = $('h3', a).textContent + ': ' + $('.gst-e', a).textContent; f.allow = 'autoplay; encrypted-media; clipboard-write'; a.append(f); b.classList.add('on'); });
 
   // ---- find an episode. Every season opens and closes like a question on the FAQ page and turns its own pages; the newest season stands open
   const form = $('.guide .seek'), q = form.q, sort = form.sort, said = $('.guide [role=status]'), sec = $('#list'), box = $('.szns');
-  const seas = $$('.szn', box).map(d => ({ d, no: d.dataset.s, rows: $$('.epi', d), list: $('.epis', d), nav: $('.pages', d), trl: $('.trl', d), page: 0 }));
+  const seas = $$('.szn', box).map(d => ({ d, no: d.dataset.s, rows: $$('.epi', d), list: $('.epis', d), nav: $('.pages', d), page: 0 }));
   const name = r => E[r.dataset.n][0], bare = r => name(r).replace(/^.*?Episode \d+\s*:\s*/, ''), by = { new: (a, b) => a.dataset.n - b.dataset.n, old: (a, b) => b.dataset.n - a.dataset.n, az: (a, b) => bare(a).localeCompare(bare(b), 'en', { numeric: true }), za: (a, b) => bare(b).localeCompare(bare(a), 'en', { numeric: true }), idn: (a, b) => b.dataset.i - a.dataset.i, ido: (a, b) => a.dataset.i - b.dataset.i };
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase();
   // first, last and the ones around the open page: 1 … 7 8 9 … 15
@@ -83,7 +83,7 @@
   const draw = () => { const w = words(), seen = [];
     seas.forEach(s => { const all = s.rows.filter(r => { const t = plain(name(r)); return w.every(x => t.includes(x)); }).sort(by[sort.value] || by.new), n = Math.ceil(all.length / PER); s.page = Math.max(0, Math.min(s.page, n - 1));
       s.rows.forEach(r => r.hidden = true); const show = all.slice(s.page * PER, s.page * PER + PER); show.forEach(r => r.hidden = false); s.list.prepend(...show); if (s.d.open) seen.push(...show);
-      s.d.hidden = !all.length; s.trl.hidden = !!w.length; $('.szn-n', s.d).textContent = all.length + (all.length === 1 ? ' Episode' : ' Episodes');
+      s.d.hidden = !all.length; $('.szn-n', s.d).textContent = all.length + (all.length === 1 ? ' Episode' : ' Episodes');
       s.nav.hidden = n < 2; s.nav.replaceChildren(...nums(s.page, n).map(i => { if (i < 0) { const g = document.createElement('span'); g.textContent = '…'; return g; } const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', `Page ${i + 1}`); if (i === s.page) { b.className = 'on'; b.setAttribute('aria-current', 'true'); } b.onclick = () => { s.page = i; draw(); rise(s.d); $('.on', s.nav).focus({ preventScroll: true }); }; return b; })); });
     const any = seas.some(s => !s.d.hidden); let none = $('.none', sec); if (!any && !none) { none = document.createElement('p'); none.className = 'none'; none.textContent = 'No episodes found.'; box.after(none); } else if (any) none?.remove(); said.textContent = any ? seen.map(name).join(', ') : 'No episodes found.';
     const u = new URLSearchParams(); if (q.value.trim()) u.set('q', q.value.trim()); if (sort.value !== 'new') u.set('sort', sort.value); seas.forEach(s => s.page && u.set('s' + s.no, s.page + 1)); try { history.replaceState(null, '', location.pathname + (u.size ? '?' + u : '') + location.hash); } catch { } };

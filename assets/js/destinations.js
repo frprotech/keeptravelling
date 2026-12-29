@@ -35,9 +35,4 @@
   // a card first shows its country, then the photograph opens out of it
   const open = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { open.unobserve(e.target); setTimeout(() => e.target.classList.add('in'), calm ? 0 : 260 + i * 130); }), { threshold: .3 });
   places.forEach(p => open.observe(p));
-
-  // the balloon climbs while the section passes
-  const dawn = $('.dawn'), air = $('.d-air');
-  const fly = () => { const r = dawn.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const k = calm ? .5 : Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + innerHeight * .2))), room = innerWidth > 940 ? Math.max(0, r.height - air.offsetHeight - innerWidth * .09 - 110) : innerWidth * (innerWidth > 760 ? .08 : .16); air.style.transform = `translate(${Math.sin(k * 5) * 12}px,${-room * k}px) rotate(${Math.sin(k * 7) * 1.2}deg)`; };
-  fly(); addEventListener('scroll', fly, { passive: true }); addEventListener('resize', fly);
 })();

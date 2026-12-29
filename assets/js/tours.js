@@ -59,17 +59,4 @@
   const u = new URLSearchParams(location.search); q = find.q.value = word(u.get('q') || '');
   boxes.forEach(b => b.checked = u.getAll(b.name).includes(b.value));
   draw();
-
-  // explore more: a dotted trail past the pictures, with the sun on it
-  const more = $('.more'), path = $('.trail path'), sun = $('.t-sun'); let len = 0;
-  const lay = () => {
-    if (!wide.matches) return len = 0;
-    const o = more.getBoundingClientRect(), at = s => { const r = $(s, more).getBoundingClientRect(), k = r.left - o.left, y = r.top - o.top; return { l: k, t: y, r: k + r.width, b: y + r.height, x: k + r.width / 2, y: y + r.height / 2 }; };
-    const h = at('h2'), a = at('.m-a'), c = at('.m-c'), p = at('.m-3 p');
-    const x0 = h.l + 34, y0 = h.b + 44, gap = (a.b + c.t) / 2;
-    path.setAttribute('d', `M${x0} ${y0} C${x0 + 30} ${a.t - 10} ${a.x - 160} ${a.t - 120} ${a.x} ${a.t + 40} S${a.x - 260} ${a.b - 60} ${a.x - 200} ${a.b + 10} S${a.x + 120} ${gap + 40} ${c.x - 60} ${gap} S${c.r - 40} ${c.t - 50} ${c.r - 90} ${c.t + 60} S${c.x} ${c.b - 80} ${c.x - 120} ${c.b + 20} S${p.x} ${c.b + 70} ${p.l} ${c.b + 34}`);
-    len = path.getTotalLength(); walk();
-  };
-  const walk = () => { if (!len) return; const r = more.getBoundingClientRect(), k = calm ? 0 : Math.max(0, Math.min(1, (innerHeight * .62 - r.top) / (r.height - innerHeight * .1))), d = path.getPointAtLength(len * k); sun.style.transform = `translate(${d.x}px,${d.y}px)`; };
-  lay(); addEventListener('resize', lay); addEventListener('load', lay); new ResizeObserver(lay).observe(more); addEventListener('scroll', walk, { passive: true });
 })();

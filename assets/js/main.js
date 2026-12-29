@@ -42,8 +42,8 @@
       const card = document.createElement('aside');
       card.className = 'pg-pop'; card.setAttribute('aria-label', 'Privately Guided'); card.hidden = true;
       card.innerHTML = `<button class="pg-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<img src="${root}assets/img/guided-card.webp" alt="Two travellers met beside a small plane on a bush airstrip" width="692" height="380" loading="lazy">
-<div><p class="pg-q">Do you want to be privately guided?</p><p>Travel Africa with Rael Zieve, enjoying personal guidance from departure to return on a seamless, luxury private journey</p>
+<div class="pg-ph"><img src="${root}assets/img/guided-rael.webp" alt="Rael Zieve, founder of Keep Travelling" width="692" height="380" loading="lazy"><p><b>Rael Zieve</b>Founder,<br>Keep Travelling</p></div>
+<div class="pg-tx2"><p class="pg-q">Do you want to be privately guided?</p><p>Travel Africa with Rael Zieve, enjoying personal guidance from departure to return on a seamless, luxury private journey</p>
 <a class="btn btn-ink" href="${root}privately-guided/"><span>Read More</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg></i></a></div>`;
       if ($('.t1-nav, .deck')) card.classList.add('lift');
       document.body.append(card);

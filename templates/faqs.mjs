@@ -1,16 +1,8 @@
-// The FAQS page. A new question = one more line in QA: [address after the #, question, answer]
+// The FAQS page. Every question is written once, in templates/data/faqs.json: {id: address after the #, q: question, a: answer}.
+// Tours and properties show a few of them by naming their id (WordPress: one post type "FAQ" and a field on the page to pick from it)
 import {page,esc,icon,videos,reviews} from './kit.mjs';
-const QA=[
-['best-time','What is the best time to visit Africa?','Africa covers a very vast area as it is the biggest continent on the planet. Based on the fact that it covers both Southern and Northern hemispheres, makes the different countries, optionally, year-round destinations. each country does have its own ideal times of the year based on climate and other anomolies.'],
-['combine','Can I combine different destinations on the African continent into one package?','Of course you can, and we encourage our guests to do just that. Africa has an extraordinary geographic diversity and guests are encouraged to see as much as they can, since they have travelled so far to get here in the first instance.'],
-['visa','Do you handle visa arrangements?','No, we do not assist with visas. We can of course assist with the visa requirements for each country, but we suggest that if any visas are necessary prior to leaving your country of departure, you obtain them there. Based on your nationality, some African countries issue visas on arrival.'],
-['customize','Can I customize my trip?','Keep Travelling is all about customizing trips for our clients. We believe that no two adventures are the same and for that reason, we personally customize every client\'s needs.'],
-['refund','Can I get a refund if I need to cancel or reschedule my trip?','Dependent on when you may need to cancel or reschedule your trip, refunds or partial refunds may be applicable. This is all dependent on the time frame from, when you need to cancel or reschedule, to when the trip was actually planned to commence.'],
-['guides','Are English speaking guides available?','Yes, English speaking, as well as other language proficient guides are available on request.'],
-['when-to-book','How long in advance should I book my trip?','The best pricing and availability is usually obtainable as early as you can commit to your journey. To avoid disappointment, we suggest that you plan your journey with us 3-6 months in advance.'],
-['packing','What should I pack for my trip to Africa?','Africa\'s micro climates are extremely diverse and together with the different activities that you have booked for makes packing for your trip very important. Once you have finalised your adventure, we will gladly give you a full list of what you should pack and what accessories you should also include.'],
-['special-occasions','Can you help with special occasions like birthdays or anniversaries?','Not only will we help with special occasions but we\'ll make sure our suppliers throw in something special for a memorable occasion.'],
-['payment','What payment methods do you accept?','Either bank transfers or credit card payments are accepted.']];
+import {FAQS} from './kit.mjs';
+const QA=FAQS.map(x=>[x.id,x.q,x.a]);
 // the middle of the track in the pixels of the photograph, from the top left end of the curve to the water
 const ROAD='M1545 411 1553 376 1565 342 1581 310 1600 280 1622 252 1647 228 1674 206 1703 187 1735 171 1767 159 1801 151 1835 148 1870 147 1906 151 1941 158 1976 168 2009 181 2040 198 2069 218 2094 242 2116 268 2132 298 2143 331 2149 364 2150 399 2144 432 2133 464 2115 494 2093 521 2068 546 2041 571 2014 596 1988 621 1964 647 1942 674 1923 703 1907 733 1894 765 1884 798 1877 833 1872 869 1869 905 1867 941 1866 976 1866 1008';
 const ld={'@context':'https://schema.org','@type':'FAQPage',mainEntity:QA.map(([id,q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};

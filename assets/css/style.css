@@ -232,13 +232,13 @@ p{text-wrap:pretty}
 .pg-pop{position:fixed;z-index:30;right:var(--in);bottom:var(--in);width:min(360px,calc(100vw - 2*var(--in)));background:#fff;color:var(--ink);border-radius:24px;padding:10px 10px 22px;box-shadow:0 0 0 1px rgba(182,189,203,.35),0 40px 70px -30px rgba(43,43,49,.55);opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s var(--ease),bottom .5s var(--ease)}
 .pg-pop.in{opacity:1;transform:none}.pg-pop.lift{bottom:calc(var(--in) + 96px)}
 @media (min-width:761px){body:has(.fab.in) .pg-pop{bottom:calc(var(--in) + 88px)}}
-.pg-pop img{width:100%;height:auto;aspect-ratio:692/300;object-fit:cover;border-radius:16px}
-.pg-pop div{padding:18px 12px 0}.pg-q{font-weight:700;font-size:23px;line-height:1.150;letter-spacing:-.015em;text-wrap:balance;padding-right:6px}
-.pg-pop p+p{margin:10px 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
+.pg-ph{position:relative}.pg-pop img{display:block;width:100%;height:auto;aspect-ratio:692/340;object-fit:cover;border-radius:16px}.pg-pop .pg-ph p{position:absolute;left:51%;right:12px;bottom:18px;margin:0;font-size:14px;line-height:1.35;font-weight:500;color:var(--ink)}.pg-ph b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.012em}
+.pg-tx2{padding:18px 12px 0}.pg-q{font-weight:700;font-size:23px;line-height:1.150;letter-spacing:-.015em;text-wrap:balance;padding-right:6px}
+.pg-tx2 p+p{margin:10px 0 18px;font-size:15px;line-height:1.5;color:var(--soft)}
 .pg-pop .btn{--h:48px;font-size:15.500px;padding-left:20px;gap:12px}
-.pg-x{position:absolute;right:18px;top:18px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(43,43,49,.4)}.pg-x svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round}
+.pg-x{position:absolute;z-index:1;right:18px;top:18px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(43,43,49,.4)}.pg-x svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round}
 @media (hover:hover){.pg-x:hover{background:var(--ink);color:#fff}}
-@media (max-width:760px){.pg-pop{width:auto;left:var(--in);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 12px;padding:10px 10px 14px;border-radius:20px}.pg-pop img{aspect-ratio:auto;height:100%;max-height:150px;border-radius:14px}.pg-pop div{padding:4px 34px 0 0}.pg-q{font-size:18px}.pg-pop p+p{display:none}.pg-pop .btn{--h:42px;font-size:14.500px;margin-top:12px;padding-left:16px}.pg-x{right:8px;top:8px;width:36px;height:36px}.pg-pop.lift{bottom:calc(var(--in) + 76px)}}
+@media (max-width:760px){.pg-pop{width:auto;left:var(--in);display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 12px;padding:10px 10px 14px;border-radius:20px}.pg-pop img{aspect-ratio:auto;height:100%;max-height:150px;border-radius:14px;object-position:0 50%}.pg-pop .pg-ph p{display:none}.pg-tx2{padding:4px 34px 0 0}.pg-q{font-size:18px}.pg-tx2 p+p{display:none}.pg-pop .btn{--h:42px;font-size:14.500px;margin-top:12px;padding-left:16px}.pg-x{right:8px;top:8px;width:36px;height:36px}.pg-pop.lift{bottom:calc(var(--in) + 76px)}}
 
 .js .rv{opacity:0;transform:translateY(26px)}.js .rv.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
 
@@ -365,3 +365,28 @@ p{text-wrap:pretty}
 .give+.vids{margin-top:var(--in)}
 .v-dark .play svg{transition:fill .3s}@media (hover:hover){.v-dark .vid:hover{border-color:var(--orange)}.v-dark .vid:hover .play svg{fill:#fff}}
 @media (max-width:1100px){.wa{margin-right:0}}
+
+/* More About ...: the same closing block on Tours, Destinations, Activities, Properties, Podcast and Blog.
+   Heading, one large text, two small texts and one cut-out picture that stands on the sand */
+.xm{position:relative;display:grid;grid-template-columns:minmax(0,1.420fr) minmax(0,1fr);column-gap:clamp(32px,5vw,90px);align-items:end;padding:var(--gap) var(--pad) 0;overflow:hidden;background:url(../img/more-sand.webp) 50% calc(100% - 3px)/2400px auto repeat-x}
+.xm-t{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,2.600vw,44px);padding-bottom:222px}
+.xm-t h2,.xm-1{grid-column:1/-1}.xm-t p{text-wrap:pretty;font-size:17px;line-height:1.620}.xm-t .xm-1{margin:clamp(20px,2vw,30px) 0 clamp(26px,2.600vw,40px);font-size:clamp(20px,1.600vw,25px);font-weight:500;line-height:1.450;letter-spacing:-.008em}
+.xm-t a{font-weight:500;text-decoration:underline 2px var(--orange);text-underline-offset:4px;transition:color .25s}
+@media (hover:hover){.xm-t a:hover{color:#c2480a}}
+.xm-b{position:relative;margin-bottom:134px;display:flex;justify-content:center}.xm-b img{position:relative;display:block;width:auto;height:var(--ph,clamp(380px,39vw,580px));max-width:100%;object-fit:contain;object-position:50% 100%}
+/* the soft shadow under its feet */
+.xm-b::before{content:"";position:absolute;left:12%;right:12%;bottom:-15px;height:34px;background:radial-gradient(50% 50%,rgba(58,40,18,.62),rgba(58,40,18,.28) 52%,transparent)}
+/* the blog keeps its bird, which leaves its own prints in the sand. The standing foot is 1700 of 2400 px along the strip and 113 px down */
+.xm-bird{background:none}.xm-bird .xm-b::before{display:none}.xm-bird .xm-b{display:block;width:min(100%,600px);justify-self:end}.xm-bird .xm-b img{width:100%;height:auto}
+.xm-bird .xm-b .xm-s{--w:2400px;position:absolute;left:calc(47% - var(--w)*.7083);bottom:calc(var(--w)*-.0545);width:var(--w);max-width:none}
+@media (max-width:940px){.xm{grid-template-columns:minmax(0,1fr)}.xm-t{padding-bottom:0}.xm-b,.xm-bird .xm-b{width:min(78%,440px);margin:36px 0 134px;justify-self:end}.xm-b img{height:min(var(--ph,440px),440px)}.xm-bird .xm-b img{height:auto}}
+@media (max-width:760px){.xm{padding:72px 20px 0;background-size:1500px auto}.xm-t{display:block}.xm-t p+p{margin-top:18px}.xm-t .xm-1{font-size:20px;margin-bottom:22px}.xm-t p{font-size:16px}.xm-b,.xm-bird .xm-b{margin-bottom:84px}.xm-b img{height:min(var(--pm,340px),340px)}.xm-bird .xm-b img{height:auto}.xm-b::before{height:24px;bottom:-11px}.xm-bird .xm-b .xm-s{--w:1500px}}
+
+/* a few questions on a tour or a property, the same look as the questions of a destination */
+.fqs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,100px);align-items:start}
+.fqs h2{font-size:clamp(64px,9.500vw,150px);line-height:.85;letter-spacing:-.031em;font-weight:700;margin:0 0 clamp(28px,3vw,44px) -.04em}
+.fqs h3{font-weight:700;font-size:clamp(20px,1.700vw,26px);line-height:1.25;letter-spacing:-.013em;text-wrap:balance}
+.fqs summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px;padding:16px 0;border-top:1px solid var(--haze);cursor:pointer;list-style:none}.fqs summary::-webkit-details-marker{display:none}.fqs details:last-child{border-bottom:1px solid var(--haze)}
+.fqs summary svg{flex:none;width:26px;margin-right:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}.fqs [open] summary svg{transform:rotate(180deg)}
+.fqs details>div{max-width:38em;padding:0 40px 28px 0;font-size:18px;line-height:1.6;color:var(--soft)}
+@media (max-width:940px){.fqs{grid-template-columns:minmax(0,1fr);gap:26px}.fqs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}.fqs h2{font-size:clamp(64px,19vw,120px);margin-bottom:0}.fqs summary{min-height:72px}.fqs details>div{font-size:17px;padding-right:20px}}

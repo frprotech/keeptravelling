@@ -22,6 +22,13 @@ export const crumbs=(R,trail)=>{const all=[['Home','']].concat(trail);
 // questions and answers in the form Google and the AI search tools read: qs = [{q, a}], the answer may hold HTML
 const bare=h=>String(h||'').replace(/<\/(p|li|h\d)>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 export const faqLd=qs=>{const on=(qs||[]).filter(x=>bare(x.a));return on.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:on.map(x=>({'@type':'Question',name:bare(x.q),acceptedAnswer:{'@type':'Answer',text:bare(x.a)}}))}).replace(/</g,'\\u003c')}</script>`:''};
+// all questions of the FAQs page, and the short list of them on a tour or a property.
+// pick = ids of questions from the FAQs page ("visa") and / or questions of this page alone ({q, a}). None = no section.
+// Only the page's own questions go to Google from here, the shared ones are already marked up on the FAQs page
+export const FAQS=JSON.parse(fs.readFileSync(path.join(ROOT,'templates/data/faqs.json'),'utf8'));
+const picked=l=>(l||[]).map(x=>typeof x==='string'?FAQS.find(f=>f.id===x):x).filter(Boolean);
+export const faqs=(R,l)=>{const q=picked(l);return q.length?`<section class="sec fqs"><div class="fqs-h"><h2>FAQs</h2>${btn('See All FAQs',R+'faqs/')}</div><div class="fqs-l">${q.map(x=>`<details><summary><h3>${esc(x.q)}</h3>${ic('M6 9l6 6 6-6')}</summary><div><p>${esc(x.a)}</p></div></details>`).join('')}</div></section>`:''};
+export const ownFaqLd=l=>faqLd((l||[]).filter(x=>typeof x!=='string'));
 // every question of a text box that uses Details blocks
 export const details=h=>[...String(h||'').matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(m=>({q:m[1].replace(/<[^>]+>/g,'').trim(),a:m[2].trim()}));
 export const reviews=(R,h='Written References',p='Traceable references to know that you are dealing with a 100% reputable company',show=true)=>show===false?'':fill(part('reviews'),{R,H:esc(h),P:esc(p)});

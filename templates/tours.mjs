@@ -6,8 +6,9 @@
    overview    one normal text box. Heading 2 = a part of the story, a picture under it is optional.
                Heading 3 = a sheet ("Rates Include:", "Rates Exclude:"), Heading 4 = a small heading on that sheet. "Exclude" in the heading puts crosses in place of ticks
    itinerary   one normal text box. Heading 3 = "Day 2-4: Safari Vibes at Camp Okavango!", under it a list
+   faqs        questions for this tour: ids from templates/data/faqs.json and / or its own {q, a}
    map         ["https://www.google.com/maps/d/embed?mid=..."]   one or more Google maps */
-import {page,btn,esc,videos,reviews,text,parts,photo,items,rows} from './kit.mjs';
+import {page,btn,esc,videos,reviews,text,parts,photo,items,rows,faqs,ownFaqLd} from './kit.mjs';
 
 // width of each letter of Museo 700, in hundredths of an em: lets the headline fill the ticket exactly, whatever the name
 const EM={'A':67,'B':63,'C':71,'D':72,'E':58,'F':53,'G':74,'H':77,'I':34,'J':54,'K':63,'L':56,'M':87,'N':77,'O':79,'P':60,'Q':79,'R':63,'S':55,'T':65,'U':74,'V':68,'W':99,'X':61,'Y':62,'Z':59,'a':56,'b':62,'c':54,'d':62,'e':56,'f':34,'g':61,'h':64,'i':30,'j':30,'k':55,'l':29,'m':94,'n':64,'o':62,'p':62,'q':62,'r':41,'s':47,'t':37,'u':64,'v':55,'w':84,'x':51,'y':55,'z':51,' ':26,'-':43,'/':37,':':31,"'":21,'’':24,'&':65};
@@ -59,6 +60,7 @@ ${days.map(day).join('\n')}
 </section>`:''}
 ${maps.length?`<section class="t1-live sec" id="map"><h2>Interactive Map</h2><div class="t1-g${Math.min(maps.length,3)}">${maps.map((m,i)=>{const u=esc(m.replace(/ehbc=\w+/,'ehbc=1f6a69'));return`<div class="t1-frame" data-src="${u}" data-title="Interactive Map of ${esc(o.title)}${i?' '+(i+1):''}"><noscript><iframe src="${u}" title="Interactive Map of ${esc(o.title)}"></iframe></noscript></div>`}).join('')}</div></section>`:''}
 </div>
+${faqs(R,o.faqs)}
 ${videos(R,undefined,undefined,o.showVideos)}
 ${reviews(R,undefined,undefined,o.showReviews)}`};
-  return page({crumbs:[['Tours','tours/'],[o.title,`tours/${o.slug}/`]],path:`tours/${o.slug}/`,title:o.seo||o.title,desc:o.desc,og:o.og,ogAlt:o.title,css:['tour.css'],js:['tour.js'],active:'tours',main},outRoot)}
+  return page({ld:ownFaqLd(o.faqs),crumbs:[['Tours','tours/'],[o.title,`tours/${o.slug}/`]],path:`tours/${o.slug}/`,title:o.seo||o.title,desc:o.desc,og:o.og,ogAlt:o.title,css:['tour.css'],js:['tour.js'],active:'tours',main},outRoot)}

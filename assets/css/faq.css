@@ -7,7 +7,7 @@
 /* the road asks the question. --u is one pixel of the original photograph (2688 x 1512), --ox and --oy where its corner lies in the panel.
    Land, words, trees and car are all placed in that unit, so the car can never leave the track */
 .fq-hero{--P:calc(100vw - var(--in)*2);--H:max(min(100svh - var(--in)*2,var(--P)*.66),430px);--in2:calc(var(--pad) - var(--in));
-  --u:max(var(--H)/1662,(var(--P) - var(--in2))/2766,min((var(--H) - 136px)/1310,(var(--P) - var(--in2)*2)/2268));
+  --u:max(var(--P)/3308,var(--H)/1662,(var(--P) - var(--in2))/2766,min((var(--H) - 136px)/1310,(var(--P) - var(--in2)*2)/2268));
   --ox:calc(max(min(0px,var(--in2) - var(--u)*542),var(--P) - var(--u)*3308) + var(--u)*620);
   --oy:min(var(--u)*150,max(var(--H) - var(--u)*1512,100px + (var(--H) - 136px - var(--u)*1310)/2 - var(--u)*120));
   position:relative;margin:var(--in);height:var(--H);border-radius:var(--R);overflow:hidden;background:#b08a3c;isolation:isolate}

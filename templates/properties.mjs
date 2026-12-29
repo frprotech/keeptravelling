@@ -6,8 +6,9 @@
    content       one normal WordPress text box. Heading 2 = a part, one picture under it is optional.
                  A part made of lines that begin with an italic label ("LAUNDRY SERVICE – Daily, ...") becomes a tidy list by itself
    gallery       more pictures, any number                tours       the tours that stay here: {name, price, href, photo}
+   faqs          questions for this property: ids from templates/data/faqs.json and / or its own {q, a}
    showVideos, showReviews   tick boxes for Video References and Written References */
-import {page,esc,btn,icon,videos,reviews,text,parts,photo} from './kit.mjs';
+import {page,esc,btn,icon,videos,reviews,text,parts,photo,faqs,ownFaqLd} from './kit.mjs';
 const img=(R,p,o='loading="lazy"')=>`<img src="${R}${p.src}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" ${o}>`;
 const to=(R,h)=>/^https?:/.test(h)?h:R+h;
 // "<em>LABEL</em> – words" on every line
@@ -33,10 +34,11 @@ ${prose.map(c=>{const[pic,t]=photo(c.body);return`  <article${pic?'':' class="p1
 ${lists.map(c=>`  <div class="p1-f"><h2>${esc(c.head)}</h2><div><dl>${c.list.slice(0,SHOW).map(row).join('')}</dl>${c.list.length>SHOW?`<div class="rm"><div class="rm-in"><div><dl>${c.list.slice(SHOW).map(row).join('')}</dl></div></div></div>`:''}</div></div>`).join('\n')}
 </section>
 `:''}
+${faqs(R,it.faqs)}
 <section class="p1-end panel">
   <div><h2>Plan Your African Journey</h2>${btn('Contact Us',R+'contact-us/','btn-ink')}</div>${tr.length?`
   <ul>${tr.map(t=>`<li><a href="${to(R,t.href)}"><img src="${R}${t.photo}" alt="" loading="lazy"><span><b>${esc(t.name)}</b>${esc(t.price)}</span><i>${icon.out}</i></a></li>`).join('')}</ul>`:''}
 </section>
 
 ${[videos(R,undefined,undefined,it.showVideos),reviews(R,undefined,undefined,it.showReviews)].filter(Boolean).join('\n\n')}`};
-  return page({crumbs:[['Properties','properties/'],[it.name,`properties/${it.slug}/`]],path:`properties/${it.slug}/`,title:it.title,desc:it.desc,og:it.og||'og-properties.jpg',ogAlt:it.ogAlt||it.name,css:['property.css'],active:'properties',main},outRoot)}
+  return page({ld:ownFaqLd(it.faqs),crumbs:[['Properties','properties/'],[it.name,`properties/${it.slug}/`]],path:`properties/${it.slug}/`,title:it.title,desc:it.desc,og:it.og||'og-properties.jpg',ogAlt:it.ogAlt||it.name,css:['property.css'],active:'properties',main},outRoot)}
