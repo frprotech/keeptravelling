@@ -147,7 +147,7 @@ p{text-wrap:pretty}
 .acts{min-height:min(calc(100svh - 24px),860px);color:#fff;display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden;background:var(--ink);isolation:isolate}
 .stage{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transform:scale(1.040);transition:opacity 1.100s,transform 6s linear}.stage img.on{opacity:1;transform:none}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,43,49,.5),rgba(43,43,49,.04) 42%,rgba(43,43,49,.04) 60%,rgba(43,43,49,.72))}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,43,49,.68),rgba(43,43,49,.56) 20%,rgba(43,43,49,.04) 46%,rgba(43,43,49,.04) 60%,rgba(43,43,49,.72))}
 .acts-h{padding:clamp(48px,5vw,78px) 24px 0;text-align:center}.acts-h p{margin-top:16px}
 .arc{position:absolute;left:0;right:0;width:100%;height:22%;bottom:49%}
 .arc path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:1 10;stroke-linecap:round}
@@ -262,10 +262,10 @@ p{text-wrap:pretty}
   .snap{right:auto;top:auto;left:0;bottom:2%;width:25%;transform:rotate(-4deg) scale(.9)}.snap.on{transform:rotate(-4deg)}
   .about-b{grid-template-columns:1fr}.julia{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
   .acts{min-height:clamp(560px,calc(100svh - 24px),700px)}
-  .stage img:nth-child(1){object-position:92% 100%}.stage img:nth-child(2){object-position:54% 100%}.stage img:nth-child(3){object-position:11% 100%}.stage img:nth-child(4){object-position:84% 100%}.stage img:nth-child(5){object-position:74% 100%}.stage img:nth-child(6){object-position:27% 100%}
+  .stage img:nth-child(1){object-position:92% 100%}.stage img:nth-child(2){object-position:72% 100%}.stage img:nth-child(3){object-position:11% 100%}.stage img:nth-child(4){object-position:84% 100%}.stage img:nth-child(5){object-position:54% 100%}.stage img:nth-child(6){object-position:76% 100%}
   .eps{grid-template-columns:1fr 1fr}.ep:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.400fr 1fr;column-gap:26px;align-content:center}.ep:first-child .vid{grid-row:1/3}.ep:first-child h3{align-self:end;margin-top:0}
   .bgrid{grid-template-columns:1fr 1fr;row-gap:36px}.pimg{aspect-ratio:1/1.050}.bmix .pimg{aspect-ratio:1/.800}.bmix .post:first-child .pimg{aspect-ratio:auto}
-  .stage::after{background:linear-gradient(180deg,rgba(43,43,49,.5),rgba(43,43,49,.04) 40%,rgba(43,43,49,.2) 58%,rgba(43,43,49,.88))}.tabs a{opacity:.92}
+  .stage::after{background:linear-gradient(180deg,rgba(43,43,49,.68),rgba(43,43,49,.56) 20%,rgba(43,43,49,.04) 46%,rgba(43,43,49,.2) 58%,rgba(43,43,49,.88))}.tabs a{opacity:.92}
   .foot{grid-template-columns:.7fr .7fr 1.400fr 1.400fr;column-gap:18px}.foot nav a{padding:8px 0}.foot address>*:not(h3){padding:8px 0}
 }
 /* taller art whenever the screen stands upright */
@@ -286,7 +286,7 @@ p{text-wrap:pretty}
   .snap{width:33%;border-radius:15px;padding:6px 6px 8px}.snap img{border-radius:10px}.snap b{font-size:14px;padding:7px 5px 0}
   .reel-t span{height:74vw;margin-right:10px;border-radius:20px}
   .julia{grid-template-columns:1fr}.julia .gal{width:min(300px,86%)}.j-t p{margin-bottom:22px}
-  .acts{min-height:clamp(600px,calc(100svh - 16px),740px)}.stage{bottom:212px}.stage::after{inset:0 0 -1px;background:linear-gradient(180deg,rgba(43,43,49,.55),rgba(43,43,49,0) 44%,rgba(43,43,49,0) 72%,var(--ink))}
+  .acts{min-height:clamp(600px,calc(100svh - 16px),740px)}.stage{bottom:212px}.stage::after{inset:0 0 -1px;background:linear-gradient(180deg,rgba(43,43,49,.7),rgba(43,43,49,.6) 30%,rgba(43,43,49,0) 54%,rgba(43,43,49,0) 72%,var(--ink))}
   .arc,.sun{display:none}.tabs{grid-template-columns:1fr 1fr;gap:0 16px}.tabs a{padding:13px 0 15px;opacity:.85}.acts-b{padding:14px 0 24px}
   .vrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;margin:0 calc(0px - var(--pad));padding:0 var(--pad)}.vfig{flex:0 0 min(62vw,280px);scroll-snap-align:start}.vfig:nth-child(3n+2){transform:none}
   .vrow::-webkit-scrollbar,.bgrid::-webkit-scrollbar{display:none}
