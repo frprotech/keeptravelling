@@ -9,7 +9,7 @@
     if (i === now) return; now = i; up.replaceChildren(); flag.classList.remove('on'); if (i < 0) return;
     const l = lands[i], g = $('g', l), [x, y] = l.dataset.at.split(' ').map(Number), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'), b = g.getBBox();
     u.setAttribute('href', '#' + g.id); u.style.setProperty('--k', Math.min(1.7, 1 + 22 / Math.max(b.width, b.height))); up.append(u);
-    flag.firstChild.textContent = l.dataset.n; flag.style.left = x / 10.1 + '%'; flag.style.top = y / 9.3 + '%'; flag.classList.toggle('l', x > 600); void flag.offsetWidth; flag.classList.add('on');
+    $('b', flag).textContent = l.dataset.n; flag.style.left = x / 10.1 + '%'; flag.style.top = y / 9.3 + '%'; flag.classList.toggle('l', x > 600); void flag.offsetWidth; flag.classList.add('on');
   };
   lands.forEach((l, i) => { l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; raise(i); } }); l.addEventListener('pointerleave', () => held = false); });
   new IntersectionObserver(e => seen = e[0].isIntersecting).observe(sea);
@@ -21,7 +21,7 @@
   const seat = () => {
     const n = getComputedStyle(box).gridTemplateColumns.split(' ').length, on = places.filter(p => !p.hidden).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1), left = on.length % n;
     on.forEach((p, i) => { p.classList.toggle('low', i % n % 2 === 1); p.style.gridColumn = n === 2 && left && i === on.length - 1 ? '1/-1' : ''; });
-    const span = n === 2 || !left ? n : n - left; ask.style.gridColumn = 'span ' + span; ask.classList.toggle('one', span === 1);
+    if (!ask) return; const span = n === 2 || !left ? n : n - left; ask.style.gridColumn = 'span ' + span; ask.classList.toggle('one', span === 1);
   };
   const draw = () => {
     const q = form.q.value.trim().toLowerCase(), dir = form.sort.value === 'za' ? -1 : 1;

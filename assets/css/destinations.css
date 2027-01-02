@@ -41,10 +41,12 @@
 @media (hover:hover){.place.in:hover img{clip-path:var(--z);transition-duration:.7s;transition-timing-function:cubic-bezier(.2,.75,.2,1)}.place:hover h2{transform:translateX(6px)}}
 .place:focus-visible{outline-offset:6px;border-radius:24px}.place.in:focus-visible img{clip-path:var(--z)}
 .ask{position:relative;grid-column:span 3;isolation:isolate;overflow:hidden;border-radius:var(--R);background:var(--teal);padding:clamp(24px,3.200vw,46px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:28px;min-height:420px}
-.ask>svg{position:absolute;z-index:-1;right:-5%;top:7%;height:104%;width:auto;max-width:none}/* yellow = the countries Keep Travelling covers, pale = the ones it does not (yet) */
+/* the whole continent stays inside the box at every size */
+.ask>svg{--m:clamp(22px,2.400vw,36px);position:absolute;z-index:-1;right:var(--m);top:var(--m);height:calc(100% - 2*var(--m));width:auto;max-width:54%}/* yellow = the countries Keep Travelling covers, pale = the ones it does not (yet) */
 .a-on{fill:var(--yellow)}.a-off{fill:#93d5d3;stroke:var(--teal);stroke-width:2.500}
 .ask p{font-weight:500;font-size:clamp(24px,2.500vw,38px);line-height:1.12;letter-spacing:-.017em;max-width:11em;text-wrap:balance}
-.ask.one p{font-size:clamp(20px,2.100vw,28px)}.ask.one>svg{height:54%;right:-12%;top:-3%}
+.ask{container-type:inline-size}@container (min-width:480px) and (max-width:700px){.ask:not(.one)>svg{width:44%}.ask:not(.one) p{font-size:clamp(22px,2vw,28px)}}
+.ask.one p{font-size:clamp(20px,2.100vw,28px)}.ask.one>svg{--m:18px;height:auto;width:min(calc(100% - 36px),210px);max-width:none}
 
 /* the two people behind it */
 .duo{background:var(--amber);margin-top:clamp(150px,13vw,200px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,7vw,110px);padding:0 calc(var(--pad) - var(--in)) clamp(64px,6.500vw,104px);isolation:isolate}
@@ -56,7 +58,6 @@
 .duo+.vids{margin-top:var(--in)}
 
 @media (min-width:1500px){.s-map{right:calc((var(--pad) - var(--in))*.2)}}
-@media (max-width:1240px){.ask:not(.one)>svg{right:-9%}}
 @media (max-width:940px){
   .sea{height:auto;min-height:0;display:flex;flex-direction:column;padding:88px calc(var(--pad) - var(--in)) 34px}
   .s-map{position:relative;inset:auto;width:min(100%,640px);align-self:center;margin-bottom:-3.200vw}
@@ -69,7 +70,7 @@
   .sea{padding:82px 16px 26px}.s-map{width:calc(100% + 8px);margin:0 -4px -6.800vw}.s-b{font-size:14.900vw}.s-a{font-size:7.600vw}.sea>p{font-size:15.500px;margin-top:22px;line-height:1.48}
   .flag{height:46px;margin-top:-46px}.flag b{font-size:14.500px;padding:8px 19px 8px 10px}.flag.l b{padding:8px 10px 8px 19px}.rim{stroke-width:4}
   .lands{padding-top:56px;padding-bottom:64px}.seek{flex-wrap:wrap;gap:12px;border-bottom:0;padding:0;margin-bottom:34px}.seek input{flex:1 1 100%;border-bottom:2px solid var(--ink);border-radius:0;padding-bottom:12px;font-size:28px}.seek input:focus{border-color:var(--orange)}.seek .sort{flex:1}.seek .sort select{width:100%;height:52px}
-  .places{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.p-ph{border-radius:18px}.place h2{font-size:20px;margin-top:12px}.ask{min-height:490px}.ask:not(.one)>svg{height:212px;right:-10px;top:18px}.ask p{font-size:26px}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.p-ph{border-radius:18px}.place h2{font-size:20px;margin-top:12px}.ask{min-height:490px}.ask:not(.one)>svg{height:212px;right:18px;top:20px;max-width:none}.ask p{font-size:26px}
   .duo{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:130px;padding:0 20px 48px}.duo article+article{margin-top:0}.duo img{border-width:7px;border-radius:20px}.duo h2{font-size:34px;margin-top:28px}.duo p{font-size:17px;margin:14px 0 24px}
   
 }
